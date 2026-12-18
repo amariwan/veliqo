@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-12-17T12:42:38+00:00",
+  "hardware": "Apple Silicon (historical capture)",
+  "os": "macOS 27.4",
+  "temporary_filesystem": "apfs",
+  "observations": [
+    "seed 1000000000 profiles: 1192.83s, database 76344061952 bytes, peak RSS 7077888 bytes",
+    "TinyLfu probe workers=1: 109.557s, 9128 ops/s, peak RSS 25739264 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }"
+  ],
+  "limitations": "Earlier benchmark build, before multi-tile read transactions and advancing-write optimization. Exact source hash was not recorded. No concurrent writers in this probe. Other processes and a 100M benchmark were active; OS cache was not flushed. Counts are synthetic profiles, not filesystem files."
+}

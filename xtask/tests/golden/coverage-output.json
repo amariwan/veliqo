@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "target": "100% critical branch coverage (regions where LLVM emits no branches)",
+  "target_met": false,
+  "files": {
+    "crates/apfs/src/replace.rs": {
+      "status": "measured",
+      "metric": "branches",
+      "count": 4,
+      "covered": 3,
+      "percent": 75.0
+    },
+    "crates/apfs/src/compress.rs": {
+      "status": "measured_regions",
+      "metric": "regions",
+      "reason": "LLVM reported no instrumented branches; region coverage is reported instead",
+      "count": 5,
+      "covered": 5,
+      "percent": 100
+    },
+    "crates/apfs/src/dedupe.rs": {
+      "status": "unmeasured",
+      "reason": "LLVM reported no instrumented branches"
+    },
+    "crates/apfs/src/sys.rs": {
+      "status": "unmeasured"
+    },
+    "crates/apfs/src/recovery.rs": {
+      "status": "unmeasured"
+    },
+    "crates/apfs/src/runner.rs": {
+      "status": "measured",
+      "metric": "branches",
+      "count": 2,
+      "covered": 2
+    },
+    "crates/persistence/src/journal.rs": {
+      "status": "unmeasured"
+    },
+    "crates/domain/src/opstate.rs": {
+      "status": "unmeasured"
+    }
+  }
+}

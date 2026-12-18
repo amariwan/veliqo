@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "path": "a",
+      "mode": "100644",
+      "content": "one\n"
+    },
+    {
+      "path": "a.txt",
+      "mode": "100755",
+      "content": "two\n"
+    },
+    {
+      "path": "dir/x",
+      "mode": "100644",
+      "content": "three\n"
+    },
+    {
+      "path": "dir0",
+      "mode": "100644",
+      "content": "four\n"
+    },
+    {
+      "path": "z/é",
+      "mode": "100644",
+      "content": "five\n"
+    }
+  ],
+  "sha1": "cb9fe5f2c0b59d4b5a742584d5aaf8abc352ac6b",
+  "sha256": "f2af2fb449ef65273d4acdaa36e9cc37729d113d3f8afa00e385e839fd2c8981"
+}

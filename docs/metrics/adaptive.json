@@ -1,0 +1,81 @@
+{
+  "captured_utc": "2026-12-17T13:01:43+00:00",
+  "hardware": "Apple Silicon (historical capture)",
+  "os": "macOS 27.4",
+  "temporary_filesystem": "apfs",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "runs": [
+    {
+      "arguments": [
+        "1000000"
+      ],
+      "stdout": "Bypass scan workers=4 mode=separate: 0.276s, 3629522 ops/s, peak RSS 91504640 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }\nTinyLfu scan workers=4 mode=separate: 0.282s, 3552066 ops/s, peak RSS 92045312 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }\nS3Fifo scan workers=4 mode=separate: 0.253s, 3951431 ops/s, peak RSS 92110848 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }"
+    },
+    {
+      "arguments": [
+        "1000000"
+      ],
+      "stdout": "Bypass random workers=4 mode=separate: 0.634s, 1576205 ops/s, peak RSS 91979776 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }\nTinyLfu random workers=4 mode=separate: 0.728s, 1372842 ops/s, peak RSS 93323264 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }\nS3Fifo random workers=4 mode=separate: 0.918s, 1089175 ops/s, peak RSS 93601792 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }"
+    },
+    {
+      "arguments": [
+        "1000000"
+      ],
+      "stdout": "Bypass mixed workers=4 mode=separate: 0.493s, 2026974 ops/s, peak RSS 92962816 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }\nTinyLfu mixed workers=4 mode=separate: 0.353s, 2834660 ops/s, peak RSS 122847232 bytes, AccessCacheStats { bypassed: 4096, hits: 495930, misses: 499974, admissions: 32768, evictions: 0, invalidations: 0, entries: 32768 }\nS3Fifo mixed workers=4 mode=separate: 0.502s, 1990946 ops/s, peak RSS 131956736 bytes, AccessCacheStats { bypassed: 4096, hits: 495930, misses: 499974, admissions: 498182, evictions: 494650, invalidations: 0, entries: 3532 }"
+    },
+    {
+      "arguments": [
+        "1000000"
+      ],
+      "stdout": "Bypass scan-hot workers=4 mode=separate: 0.179s, 5590063 ops/s, peak RSS 79314944 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }\nTinyLfu scan-hot workers=4 mode=separate: 0.088s, 11302069 ops/s, peak RSS 93257728 bytes, AccessCacheStats { bypassed: 4096, hits: 743856, misses: 252048, admissions: 14591, evictions: 0, invalidations: 0, entries: 14591 }\nS3Fifo scan-hot workers=4 mode=separate: 0.093s, 10770238 ops/s, peak RSS 100057088 bytes, AccessCacheStats { bypassed: 4096, hits: 743856, misses: 252048, admissions: 249360, evictions: 245700, invalidations: 0, entries: 3660 }"
+    },
+    {
+      "arguments": [
+        "1000000"
+      ],
+      "stdout": "Bypass mixed workers=4 mode=shared: 0.999s, 1000812 ops/s, peak RSS 27328512 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }\nTinyLfu mixed workers=4 mode=shared: 0.783s, 1277954 ops/s, peak RSS 36159488 bytes, AccessCacheStats { bypassed: 1024, hits: 499002, misses: 499974, admissions: 8192, evictions: 0, invalidations: 0, entries: 8192 }\nS3Fifo mixed workers=4 mode=shared: 0.830s, 1204803 ops/s, peak RSS 38322176 bytes, AccessCacheStats { bypassed: 1024, hits: 499002, misses: 499974, admissions: 499526, evictions: 498643, invalidations: 0, entries: 883 }"
+    },
+    {
+      "arguments": [
+        "1000000"
+      ],
+      "stdout": "TinyLfu read-update workers=8 mode=separate: 1.383s, 723151 ops/s, peak RSS 162660352 bytes, AccessCacheStats { bypassed: 518528, hits: 131820, misses: 131028, admissions: 5763, evictions: 0, invalidations: 516, entries: 4196 }"
+    },
+    {
+      "arguments": [
+        "1000000"
+      ],
+      "stdout": "TinyLfu read-update workers=8 mode=shared: 0.786s, 1272830 ops/s, peak RSS 35422208 bytes, AccessCacheStats { bypassed: 1024, hits: 405654, misses: 374698, admissions: 8193, evictions: 1, invalidations: 0, entries: 8192 }"
+    },
+    {
+      "arguments": [
+        "100000"
+      ],
+      "stdout": "TinyLfu write-advance workers=4 mode=separate: 1.009s, 99131 ops/s, peak RSS 36601856 bytes, AccessCacheStats { bypassed: 100000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 52, entries: 0 }"
+    },
+    {
+      "arguments": [
+        "100000"
+      ],
+      "stdout": "TinyLfu write-new workers=1 mode=separate: 0.572s, 174787 ops/s, peak RSS 14827520 bytes, AccessCacheStats { bypassed: 100000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }"
+    },
+    {
+      "arguments": [
+        "1000000"
+      ],
+      "stdout": "TinyLfu probe workers=1 mode=separate: 1.356s, 737583 ops/s, peak RSS 26378240 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }"
+    },
+    {
+      "arguments": [
+        "10000000"
+      ],
+      "stdout": "TinyLfu probe workers=1 mode=separate: 2.680s, 373076 ops/s, peak RSS 26476544 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }"
+    },
+    {
+      "arguments": [
+        "100000000"
+      ],
+      "stdout": "TinyLfu probe workers=1 mode=separate: 28.886s, 34618 ops/s, peak RSS 25821184 bytes, AccessCacheStats { bypassed: 1000000, hits: 0, misses: 0, admissions: 0, evictions: 0, invalidations: 0, entries: 0 }"
+    }
+  ]
+}

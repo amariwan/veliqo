@@ -1,0 +1,387 @@
+{
+  "schema": 5,
+  "task": "VCE-01.3",
+  "date": "2026-12-17",
+  "source": {
+    "revision": "c8cc50bfff8a10c56daca2927f36eca77fcdbbed",
+    "sha256": "ba9a2e72b6a73dc911782b6e15f2fdfec859d59b268d7dddf8578dbfc9be56b3",
+    "files": 368,
+    "manifest": "verification/vce-01.3-source-manifest.json",
+    "manifest_sha256": "ff27edbd05b3729024e4746e65a90cce8ee0228300cd4610763d368a11e6edb4",
+    "live_matches_tested_snapshot": true,
+    "revision_note": "The revision is the base commit. The content digest identifies the dirty working tree. All workspace gates ran on an isolated copy with identical source inputs. Live Git metadata was unavailable; comparison used a recovered independent object store and index."
+  },
+  "verification": {
+    "workspace": {
+      "status": "PASS",
+      "source_stable_exit_code": 0,
+      "results": {
+        "fmt": {
+          "exit_code": 0,
+          "command": "cargo fmt --all -- --check",
+          "log": "verification/vce-01.3-logs/fmt.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "excerpt": false
+        },
+        "clippy": {
+          "exit_code": 0,
+          "command": "cargo clippy --workspace --all-targets --all-features -- -D warnings",
+          "log": "verification/vce-01.3-logs/clippy.log",
+          "sha256": "1499d41b7353b7792e2d1bc83552873f54c1b5e498ee7dd57223a687c73202f6",
+          "raw_log_sha256": "82a487379d00ac20a401f21dbe4b7fbcbd2c9e56fa7410974545762e420f0c9f",
+          "excerpt": false
+        },
+        "test": {
+          "exit_code": 0,
+          "command": "cargo test --workspace --all-features --locked",
+          "log": "verification/vce-01.3-logs/test.log",
+          "sha256": "dcf84a30946907470eb5d84e4792e5c4c65e418d423dac2a6672308b4c381ae0",
+          "raw_log_sha256": "d0736713695e5f8a847feab93c0c7bd6c007153c09110fa057ee56ac0ff2ef95",
+          "excerpt": false
+        },
+        "doc": {
+          "exit_code": 0,
+          "command": "cargo test --workspace --all-features --doc --locked",
+          "log": "verification/vce-01.3-logs/doc.log",
+          "sha256": "631dd275840d87e8e17dad148231ed62e6b8edfcdc09ae5023ea622ebb9bf23a",
+          "raw_log_sha256": "631dd275840d87e8e17dad148231ed62e6b8edfcdc09ae5023ea622ebb9bf23a",
+          "excerpt": false
+        },
+        "strict-rustdoc": {
+          "exit_code": 0,
+          "command": "RUSTDOCFLAGS=\"-D warnings -D missing-docs\" cargo doc --workspace --all-features --no-deps --locked",
+          "log": "verification/vce-01.3-logs/strict-rustdoc.log",
+          "sha256": "a0760096bd30027b611c3bcefef2ad71caf220420817425745ff8a00281acab8",
+          "raw_log_sha256": "b71dbfdecc5ad1f6323a3eed9ac8711955da8eedb4c8f5a25407ffbe5a1568f7",
+          "excerpt": false
+        },
+        "release": {
+          "exit_code": 0,
+          "command": "cargo build --workspace --release --locked",
+          "log": "verification/vce-01.3-logs/release.log",
+          "sha256": "33df64212d26785e4cb76b81504579a0f56914a5236f584b3be676475e67c809",
+          "raw_log_sha256": "5f221b4104ad1c8569b2f8f735375017dda5cc5fd166caf5b795bd01488fd743",
+          "excerpt": false
+        },
+        "domain-no-default": {
+          "exit_code": 0,
+          "command": "cargo test -p veliqo-domain --no-default-features --locked",
+          "log": "verification/vce-01.3-logs/domain-no-default.log",
+          "sha256": "55e561dbfa82ff2d25aa4b448f157ac84187ac7b3752627025634ec39033065f",
+          "raw_log_sha256": "2f7f5363e8e15ec72b89eda553b2b0ff4622d93d4a89ab7d04febb794e865333",
+          "excerpt": false
+        },
+        "apfs-no-default": {
+          "exit_code": 0,
+          "command": "cargo test -p veliqo-apfs --no-default-features --test crash_recovery --locked",
+          "log": "verification/vce-01.3-logs/apfs-no-default.log",
+          "sha256": "3e77cb5d5e178029e30af08690b53d8f00f8682f0f872c4cc8ccc1f3d5ede202",
+          "raw_log_sha256": "121975d398aa9dd8fa600ba5df793fe364d3b1a0c96f85208da742a2e2ccaed6",
+          "excerpt": false
+        },
+        "native-no-default": {
+          "exit_code": 0,
+          "command": "cargo test -p veliqo --no-default-features --test native_backends --locked",
+          "log": "verification/vce-01.3-logs/native-no-default.log",
+          "sha256": "01aaa7cab2056e27e22e20ebee15e547cd95bb43b591b00fcf9c23a90c6a7f76",
+          "raw_log_sha256": "45e82c5ff8206908bc25535238624b1ddf6bf2000f938a4e695443765eac8c6c",
+          "excerpt": false
+        },
+        "boundary-no-default": {
+          "exit_code": 0,
+          "command": "cargo test -p veliqo --no-default-features --test safety_boundary_required --locked",
+          "log": "verification/vce-01.3-logs/boundary-no-default.log",
+          "sha256": "198cc14390cb7a9e1eccb52ae805a3fbcdb07f67dae0060dea501d1d2de5dd64",
+          "raw_log_sha256": "db9d65b2b61ae9e98b242397d07b93a790344d0451b63dc16ab0358ff827eb81",
+          "excerpt": false
+        }
+      }
+    },
+    "native": {
+      "status": "PASS",
+      "apfs": {
+        "environment": "macOS 27.4 (26D5037g), arm64, native APFS, temporary files",
+        "results": {
+          "apfs": {
+            "exit_code": 0,
+            "command": "env VELIQO_TEST_REQUIRE_FS=apfs VELIQO_TEST_REQUIRE_DEDUPE=1 cargo test -p veliqo --test integration_fs --test native_backends --locked",
+            "log": "verification/vce-01.3-logs/apfs.log",
+            "sha256": "2672026086eb392b0c4e0857b7b83db48d680677b86f3c52d58518296b006f9c",
+            "raw_log_sha256": "c29807d474dfdda87f0bbd3176284137cd1450fe80a00c13ef0c2ee139c2179f",
+            "excerpt": false
+          },
+          "apfs-recovery": {
+            "exit_code": 0,
+            "command": "cargo test -p veliqo-apfs --test crash_recovery --locked",
+            "log": "verification/vce-01.3-logs/apfs-recovery.log",
+            "sha256": "249dcaebaa95adc1179d17b83637f83cc2fdd785587a56051d5ae214eb9058e0",
+            "raw_log_sha256": "8ae16292107f10be4f55868fa19e0523c7b7f4ded200ce0ff40c668990b4a943",
+            "excerpt": false
+          }
+        }
+      },
+      "linux": {
+        "environment": "Docker Desktop 29.10.2, LinuxKit 7.0.14-linuxkit, arm64, Debian bookworm; disposable 1 GiB loop images, Btrfs and XFS with reflink=1",
+        "image": "rust:1.100.1-bookworm@sha256:e8e9a26557403bec5a37ba8b0c3f57ec0992f984ade7dee820071ab418a86b85",
+        "result": {
+          "exit_code": 0,
+          "command": "bash scripts/verify_linux_filesystems.sh",
+          "log": "verification/vce-01.3-logs/linux.log",
+          "sha256": "99941cae43f58a188b3b1ea4a40339e4fd512cd463f7c98c064ec5816749ac74",
+          "raw_log_sha256": "99941cae43f58a188b3b1ea4a40339e4fd512cd463f7c98c064ec5816749ac74",
+          "excerpt": false
+        }
+      }
+    },
+    "formal": {
+      "status": "PASS",
+      "kani_harnesses": {
+        "safety": 7,
+        "certificate": 1
+      },
+      "verus_obligations": 7,
+      "verus_generated_sha256": "2e04afde6f47f15a6263f00caf1e4ec5ecb61c767764d56cd177f35c97b0891a",
+      "verus_model_sha256": "1852ebbb999784aebc2d4c98e4d6c36595af1d91b0377ec84a8963a3b96b11eb",
+      "results": {
+        "kani-safety": {
+          "exit_code": 0,
+          "command": "cargo kani -p veliqo-domain --harness safety::proofs",
+          "log": "verification/vce-01.3-logs/kani-safety.log",
+          "sha256": "2762659dec69ff2d69d685a30975709ce0dda960513ed5db29cf599a4c02da88",
+          "raw_log_sha256": "6e76edcc4a305d25a194e5691272f296a482ee7eec1439f0297ee37fdeb832ad",
+          "excerpt": true
+        },
+        "kani-certificate": {
+          "exit_code": 0,
+          "command": "cargo kani -p veliqo-domain --harness certificate::proofs",
+          "log": "verification/vce-01.3-logs/kani-certificate.log",
+          "sha256": "889630592bcde29a0d0c388b479ab7bcb9e254c552a98c58c92f12567243dd3f",
+          "raw_log_sha256": "ab51dd0b1d167ce71dc23c547dd007ecb19eb6a65d31b7bb314dfe640d746c9c",
+          "excerpt": true
+        },
+        "verus": {
+          "exit_code": 0,
+          "command": "cargo xtask verify safety-verus --verus <verus-binary>",
+          "log": "verification/vce-01.3-logs/verus.log",
+          "sha256": "d60b12749bfab863a82c999f402053a54f20be737b2fcada613916611c077e8b",
+          "raw_log_sha256": "d60b12749bfab863a82c999f402053a54f20be737b2fcada613916611c077e8b",
+          "excerpt": false
+        }
+      },
+      "assumptions": "Kani checks bounded production harnesses. Verus extracts production certificate, descriptor matching and recovery predicates and proves their contracts against the model. Native observations, evidence construction, hashing and collision resistance, OS and filesystem behavior, compiler, persistence and verification tools remain trusted."
+    },
+    "transitions": {
+      "status": "PASS",
+      "public_cases": 23,
+      "permit_cases": 10,
+      "covered": 33,
+      "defined": 33,
+      "manifest_sha256": "80ac98414bfbc5bc0f9dd09807714de78e5395d1adbc2ca78ddeeff31eaa39d3",
+      "result": {
+        "exit_code": 0,
+        "command": "cargo test -p veliqo-domain --lib --test safety_transitions --test safety_kernel_adversarial --locked",
+        "log": "verification/vce-01.3-logs/transitions.log",
+        "sha256": "9c9885899678bf4890e4e3326e35b4d7953725ad69d83a3acae8b013fb135988",
+        "raw_log_sha256": "bedfa9bea6d5bdfd347222bba37a073b4f7ff5d971c00999e31190d1d3da45ce",
+        "excerpt": false
+      },
+      "scope": "Defined public execution, recovery and private permit transitions. This is not instruction or filesystem coverage."
+    },
+    "fuzz": {
+      "status": "PASS",
+      "results": {
+        "safety_certificate": {
+          "exit_code": 0,
+          "executions": 1000000,
+          "binary_sha256": "96ff9a3da7242d7a01e8cc4efaf2fd1e231b514d25460f9ee15401122c9c5604",
+          "log": "verification/vce-01.3-logs/safety_certificate.log",
+          "sha256": "36abd74bbe0f8335e3fddd63093bbdec86f4f52137eec2758e10a69d9561d1db",
+          "raw_log_sha256": "5011e9a482a3e5834ef52d11adac5feac85565e11a1955e9e0a12209d4534d9f",
+          "excerpt": true
+        },
+        "safety_kernel": {
+          "exit_code": 0,
+          "executions": 1000000,
+          "binary_sha256": "26ffbe05e0b5942b746962db96b5a6881d731099a8c1a7c2933ec201589259b3",
+          "log": "verification/vce-01.3-logs/safety_kernel.log",
+          "sha256": "f1521089eb939aacf062f11d876a7c1fbfd9f8397ed43b3aaa10f566b158957f",
+          "raw_log_sha256": "b73ca2200a043488ce6d0c21e5e0edca925921ddb525b9660d79bef91ae24003",
+          "excerpt": true
+        }
+      },
+      "seed": 1313,
+      "max_len": 4096,
+      "command": "cargo +nightly fuzz build --target-dir <build-dir> <target>; <target-binary> <corpus> -runs=1000000 -seed=1313 -max_len=4096 -print_final_stats=1",
+      "source_sha256": "432887de326a2b2a9442f1499bec6111cf4371f65a1569efb0ad90d1c54ebccf",
+      "scope": "All fuzz and production inputs match the final snapshot. Only xtask sources and the unrelated integration_fs test changed."
+    },
+    "mutation": {
+      "status": "PASS",
+      "artifact": "verification/vce-01.3-mutations.json",
+      "artifact_sha256": "9f40dac03d029ceb4a7f341c1a21c40be8ffa7a0c2cc3cd507f6db852eb85620",
+      "caught": 224,
+      "unviable": 30,
+      "missed": 0,
+      "timeout": 0,
+      "total": 254,
+      "fresh_run": "cargo xtask verify safety-mutants --state <new-state-directory>",
+      "reuse": "cargo xtask verify safety-mutants --state <completed-state-directory> --reuse --output <result.json>",
+      "reuse_verification": {
+        "caught": 224,
+        "inputs_sha256": "a06bee99078285ab31ae272e6c3108d2c8f67f77dd529f58b5a3bfcb37973950",
+        "missed": 0,
+        "outcomes_sha256": "9f40dac03d029ceb4a7f341c1a21c40be8ffa7a0c2cc3cd507f6db852eb85620",
+        "qualified_module_links_only": false,
+        "raw_outcomes_sha256": "d555371caa1ed5c54efb6f7ab5c8c0f5b41563ab4ad409c37da91f09d26eeb4d",
+        "scope": "veliqo-domain safety and certificate",
+        "status": "verified",
+        "timeout": 0,
+        "unviable": 30,
+        "workspace_sha256": "c72e101ef1208ea91926978371a33864a9563f8e50c4cd6b360780cad1cab9fb"
+      },
+      "scope": "Fresh safety and certificate mutation run. Strict reuse checks the snapshot, outcome and current domain and build inputs."
+    },
+    "benchmark": {
+      "status": "PASS",
+      "artifact": "verification/vce-01.3-benchmark.json",
+      "sha256": "1b93ccec7c91c0808afb091595f2497b184756e20cf166c349eb5bf4b8b7bb0c",
+      "binary_sha256": "4945a658f9f372a0b879fccea15437fc16e0545427f1d28bc387a26e472d5673",
+      "source_sha256": "c403dee75af56a6b0673492798833859e7df499cbfb3cad3749566e708103dd9",
+      "command": "cargo bench -p veliqo-domain --bench safety_kernel --locked --no-run; node scripts/bench_safety.mjs <binary> <output>",
+      "statistics": {
+        "baseline_ns": {
+          "median": 1322211.258,
+          "p95": 1434411.33815,
+          "p99": 1570160.6042299992,
+          "mean": 1335796.9337437518,
+          "variance": 5008739348.489251
+        },
+        "authorized_ns": {
+          "median": 1318953.125,
+          "p95": 1428516.08595,
+          "p99": 1476630.07599,
+          "mean": 1332804.473520834,
+          "variance": 3774979945.697407
+        },
+        "paired_overhead_percent": {
+          "median": -0.0038375360606746067,
+          "p95": 4.076251261196504,
+          "p99": 7.937721936985409,
+          "mean": -0.12476229878760456,
+          "variance": 13.526122100210893
+        },
+        "process_median_overhead_percent": 0.11962886293829245,
+        "confidence_interval_percent": [
+          -0.30514691681546857,
+          0.4101654882301464
+        ],
+        "block_confidence_interval_percent": [
+          -0.287931010024739,
+          0.3323551408504266
+        ],
+        "paired_log_ratio_cohen_dz": -0.05093571950634412,
+        "upper_bound_below_one_percent": true
+      },
+      "environment": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "kernel": "27.4.0",
+        "cpu": "Apple M5 Max",
+        "logical_cpus": 18,
+        "controls": "AC, no reported thermal warnings, load <= 90% of logical CPUs; reject >5% frequency change when readable"
+      },
+      "scope": "Equivalent in-memory 3 x 1 MiB BLAKE3 paths, with certificate verification and execution on the authorized path. Issuance excluded. Domain and benchmark build inputs match; rebuilt binary was byte-identical to the measured binary.",
+      "limitations": "Shared host, frequency unavailable for pinning, thermal state checked without privileged instrumentation. No native I/O or tail latency guarantee."
+    },
+    "mutation_boundary": {
+      "status": "PASS",
+      "scope": "Production APFS replacement and Linux range sharing always invoke authorization, including no-default builds. Raw APFS namespace mutation helpers are crate-private. Recovery and temporary test files have separate identity and isolation checks.",
+      "result": {
+        "exit_code": 0,
+        "command": "cargo test -p veliqo --no-default-features --test safety_boundary_required --locked",
+        "log": "verification/vce-01.3-logs/boundary-no-default.log",
+        "sha256": "198cc14390cb7a9e1eccb52ae805a3fbcdb07f67dae0060dea501d1d2de5dd64",
+        "raw_log_sha256": "db9d65b2b61ae9e98b242397d07b93a790344d0451b63dc16ab0358ff827eb81",
+        "excerpt": false
+      }
+    },
+    "physical_power_loss": {
+      "status": "NOT VERIFIED",
+      "protocol": "docs/trust/physical-power-loss-protocol.md",
+      "reason": "Dedicated disposable hardware and measured power cuts are required."
+    }
+  },
+  "historical_snapshot": "verification/history/vce-01.2-schema4/manifest.json",
+  "previous_evidence_note": "Historical evidence from the earlier implementation. It is not attributed to the final source revision.",
+  "previous_evidence": {
+    "date": "2026-12-17",
+    "source_sha256": {
+      "crates/domain/src/safety.rs": "5230404fb5bac91fcdd0d1f22660d917b8199f9fe6e5650f1de244014042b256",
+      "crates/domain/src/certificate.rs": "5896dcce8e1f25e0d2f73a9a5b8cb0669ecc14f248bdfeef7465b402b0f45d10",
+      "verification/verus/evidence_model.rs": "1852ebbb999784aebc2d4c98e4d6c36595af1d91b0377ec84a8963a3b96b11eb",
+      "crates/domain/tests/fixtures/safety-transitions.json": "80ac98414bfbc5bc0f9dd09807714de78e5395d1adbc2ca78ddeeff31eaa39d3"
+    },
+    "fuzz": {
+      "certificate": {
+        "executions": 100000000,
+        "unique_seeds": 100,
+        "binary_sha256": "ca4030f8cc36764d12573603c83bc8cfa8d02bed653e55f9da65e8169ee3d00c",
+        "checkpoints": "target/safety-fuzz-current"
+      },
+      "kernel": {
+        "executions": 10000000,
+        "binary_sha256": "4077a3078fe93324a38296cd5ecc9e7ea4efbda9658a208e5e837f49298f683c",
+        "checkpoints": "target/safety-kernel-fuzz-final"
+      }
+    },
+    "mutation": {
+      "snapshot_sha256": "42a992052a8cfc2110347076f41c40247892779e4566204931fb62fbf3a02060",
+      "caught": 224,
+      "unviable": 30,
+      "missed": 0,
+      "timeouts": 0,
+      "log": "target/safety-mutants-final.log"
+    },
+    "critical_transitions": {
+      "covered": 33,
+      "defined": 33
+    },
+    "kani": {
+      "verified_harnesses": 7,
+      "log": "target/safety-kani-final.log"
+    },
+    "verus": {
+      "verified": 7,
+      "generated_sha256": "2e04afde6f47f15a6263f00caf1e4ec5ecb61c767764d56cd177f35c97b0891a",
+      "log": "target/verus-safety/verus.log",
+      "runner_sha256": "7a319a54518986d2cfe500ba1f5840aad9d20b77cf9c55bcdb3ca112ea036142"
+    },
+    "native_linux": {
+      "filesystems": [
+        "btrfs",
+        "xfs"
+      ],
+      "log": "target/safety-native-snapshot.log",
+      "source_sha256": {
+        "scripts/verify_linux_filesystems.sh": "2657bb8bdb683ba69d521913a1ed90bee70b5602e4baa080b034a6e5dcb04b2b",
+        "crates/veliqo/tests/integration_fs.rs": "dcd875918fbf784710d68426b354b0d436323b2a02a8e3c00076a1a56ef3f195",
+        "crates/veliqo/tests/native_backends.rs": "f00a9fe320e916d598083fb1a0232dc530f2f438b9b02d0835542b8fa353ba97",
+        "crates/core/src/partial.rs": "dfd9e4a441cfdd57bdfe413869e85584ef4168d272534df9c511fb3975516cae",
+        "crates/engine/src/partial.rs": "663c43be086c93780a0e4e4f86cf8a57765b0d45e0d56631702c749fcdc2e3b9",
+        "crates/system/src/backend/linux.rs": "65d8dc61f2bc4da4e2705f95c5572722d5356bc8b0f0e6c8945637d3302720b6",
+        "crates/system/src/backend/linux/safety.rs": "8a618a4321f09f696d8a25832a01561b33cf050fe7e8e7d395e4a69a12a4355f"
+      },
+      "scope": "isolated source snapshot; subsequent concurrent changes require a fresh run"
+    },
+    "benchmark": {
+      "machine": "Apple M5 Max, macOS arm64, rustc 1.100.1",
+      "cpu_baseline_median_ns": 12.79,
+      "cpu_verify_execute_median_ns": 34.66,
+      "hash_1mib_paired_overhead_median_percent": 0.573,
+      "hash_1mib_paired_overhead_p90_percent": 5.17,
+      "log": "target/safety-benchmark-paired-final.log"
+    },
+    "physical_power_loss": "not run: isolated hardware unavailable"
+  }
+}

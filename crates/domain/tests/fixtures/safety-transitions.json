@@ -1,0 +1,11 @@
+{"public": [
+  "observe_failure", "unsupported", "mapped", "unknown_content", "stale_first",
+  "first_mismatch", "revision_changed", "policy_changed", "observe_again_failure",
+  "stale_second", "mapped_second", "second_mismatch", "commit", "abort_unchanged",
+  "uncertain", "post_length", "post_content", "post_binding", "blocked",
+  "recover_original", "recover_committed", "recover_unbound", "recover_unknown"
+], "permits": [
+  "begin_blocked", "permit_foreign", "permit_invalidated", "permit_consumed",
+  "permit_stale", "permit_mapped", "permit_mismatch", "replay_exhausted",
+  "permit_counter_exhausted", "commit_foreign"
+]}

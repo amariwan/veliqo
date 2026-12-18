@@ -1,0 +1,9 @@
+{
+  "description": "Original schema 4 evidence and referenced artifacts preserved before VCE-01.3 finalization. Paths in the original document refer to the sibling files in this archive.",
+  "sha256": {
+    "vce-01.2.json": "402e3d911570ac8913fe858aac7d915137fe12184bac7dae75ef1472d1746d52",
+    "vce-01.3-benchmark.json": "1b93ccec7c91c0808afb091595f2497b184756e20cf166c349eb5bf4b8b7bb0c",
+    "vce-01.3-mutations.json": "e414e12c58dfccfae42c18a49ec7df918b176bf6252a91f76acb0e5e585d54e7",
+    "vce-01.3-source-manifest.json": "c3e83a0087e0323e4a1c097559f4d6c3a18ea7dfdc04051d4ab935d5081954ad"
+  }
+}

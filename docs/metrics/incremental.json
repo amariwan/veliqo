@@ -1,0 +1,24 @@
+{
+  "captured_utc": "2026-12-17T11:54:06+00:00",
+  "hardware": "Apple Silicon (historical capture)",
+  "os": "macOS 27.4",
+  "temporary_filesystem": "apfs",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "files": 290,
+  "mib": 149.9,
+  "workers": 18,
+  "results": [
+    {
+      "name": "Whole file",
+      "plain_ms": 10.3,
+      "cached_ms": 1.8,
+      "speedup": 5.64
+    },
+    {
+      "name": "Partial",
+      "plain_ms": 80.1,
+      "cached_ms": 14.9,
+      "speedup": 5.39
+    }
+  ]
+}

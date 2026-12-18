@@ -1,0 +1,22 @@
+[package]
+readme = "README.md"
+name = "veliqo-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+description = "Capability-gated execution of Veliqo optimization plans"
+
+[dependencies]
+veliqo-domain = { workspace = true }
+veliqo-core = { workspace = true }
+veliqo-policy = { workspace = true }
+
+[dev-dependencies]
+criterion = { workspace = true }
+
+[[bench]]
+name = "execution"
+harness = false
+

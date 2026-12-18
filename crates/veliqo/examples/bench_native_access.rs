@@ -1,0 +1,255 @@
+//! Compare native access before and after APFS compression on disposable files.
+//! Run with: cargo run --release -p veliqo --example bench_native_access
+
+#[cfg(target_os = "macos")]
+#[path = "../../core/test_support/sandbox.rs"]
+mod sandbox;
+
+#[cfg(target_os = "macos")]
+mod macos {
+    use std::fs::{self, File};
+    use std::io::{self, Read};
+    use std::os::fd::AsRawFd;
+    use std::os::unix::fs::{FileExt, MetadataExt};
+    use std::path::Path;
+    use std::process::{Command, Stdio};
+    use std::time::Instant;
+    use veliqo::{CancellationToken, OptimizeConfig, Optimizer};
+
+    fn payload() -> Vec<u8> {
+        let words = [
+            "alpha ",
+            "storage ",
+            "native ",
+            "filesystem ",
+            "return ",
+            "document ",
+        ];
+        let mut state = 0x5eed_u64;
+        let mut data = b"veliqo native access marker\n".to_vec();
+        while data.len() < 8 * 1024 * 1024 {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            data.extend_from_slice(words[(state % words.len() as u64) as usize].as_bytes());
+        }
+        data
+    }
+
+    fn distribution(label: &str, mut samples: Vec<u128>) {
+        samples.sort_unstable();
+        let at = |percent: usize| samples[(samples.len() - 1) * percent / 1000];
+        println!(
+            "{label}: p50={}ns p95={}ns p99={}ns p99.9={}ns",
+            at(500),
+            at(950),
+            at(990),
+            at(999)
+        );
+    }
+
+    fn check_mapping(file: &File, expected: &[u8]) -> io::Result<()> {
+        // The file is open and the mapping is read only for its validated length.
+        let address = unsafe {
+            libc::mmap(
+                std::ptr::null_mut(),
+                expected.len(),
+                libc::PROT_READ,
+                libc::MAP_PRIVATE,
+                file.as_raw_fd(),
+                0,
+            )
+        };
+        if address == libc::MAP_FAILED {
+            return Err(io::Error::last_os_error());
+        }
+        // mmap returned a valid readable mapping of exactly expected.len() bytes.
+        let actual = unsafe { std::slice::from_raw_parts(address.cast::<u8>(), expected.len()) };
+        let equal = actual == expected;
+        // The slice is no longer used after unmapping.
+        if unsafe { libc::munmap(address, expected.len()) } != 0 {
+            return Err(io::Error::last_os_error());
+        }
+        if !equal {
+            return Err(io::Error::other("mapped content differs"));
+        }
+        Ok(())
+    }
+
+    fn access(label: &str, path: &Path, expected: &[u8]) -> io::Result<()> {
+        let mut opens = Vec::new();
+        let mut first = Vec::new();
+        let mut random = Vec::new();
+        let mut state = 17_u64;
+        for _ in 0..2000 {
+            let start = Instant::now();
+            let file = File::open(path)?;
+            opens.push(start.elapsed().as_nanos());
+            let start = Instant::now();
+            let mut byte = [0];
+            file.read_exact_at(&mut byte, 0)?;
+            first.push(start.elapsed().as_nanos());
+            if byte[0] != expected[0] {
+                return Err(io::Error::other("first byte differs"));
+            }
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            let offset = state % (expected.len() as u64 - 4096);
+            let mut block = [0; 4096];
+            let start = Instant::now();
+            file.read_exact_at(&mut block, offset)?;
+            random.push(start.elapsed().as_nanos());
+            if block != expected[offset as usize..offset as usize + 4096] {
+                return Err(io::Error::other("random read differs"));
+            }
+        }
+        let mut bytes = Vec::new();
+        let start = Instant::now();
+        File::open(path)?.read_to_end(&mut bytes)?;
+        let elapsed = start.elapsed();
+        if bytes != expected {
+            return Err(io::Error::other("sequential read differs"));
+        }
+        check_mapping(&File::open(path)?, expected)?;
+        let status = Command::new("grep")
+            .args(["-F", "-q", "veliqo native access marker"])
+            .arg(path)
+            .stdout(Stdio::null())
+            .status()?;
+        if !status.success() {
+            return Err(io::Error::other("native grep failed"));
+        }
+        distribution(&format!("{label} open"), opens);
+        distribution(&format!("{label} first byte"), first);
+        distribution(&format!("{label} random 4KiB"), random);
+        println!(
+            "{label} sequential: {:.1} MiB/s; allocated={} bytes; mmap and grep OK",
+            expected.len() as f64 / (1024.0 * 1024.0) / elapsed.as_secs_f64(),
+            fs::metadata(path)?.blocks() * 512
+        );
+        Ok(())
+    }
+
+    pub fn run(root: &Path) -> io::Result<()> {
+        let directory = root.join("data");
+        fs::create_dir(&directory)?;
+        let path = directory.join("document.txt");
+        let data = payload();
+        let control_dir = root.join("control");
+        fs::create_dir(&control_dir)?;
+        let control = control_dir.join("document.txt");
+        fs::write(&control, &data)?;
+        File::open(&control)?.sync_all()?;
+        fs::write(&path, &data)?;
+        fs::File::open(&path)?.sync_all()?;
+        access("before", &path, &data)?;
+        let before = fs::metadata(&path)?.blocks() * 512;
+        let free_before = veliqo_system::free_space(root)?;
+        let config = OptimizeConfig {
+            paths: vec![directory.clone()],
+            dedupe: false,
+            compress: true,
+            min_size: 1,
+            durable: true,
+            use_cache: false,
+            ..Default::default()
+        };
+        let start = Instant::now();
+        let report = Optimizer::new().optimize(&config, &CancellationToken::new())?;
+        println!(
+            "optimization: {:?}, compressed_files={}",
+            start.elapsed(),
+            report.actions.compressed_files
+        );
+        if report.actions.compressed_files != 1 {
+            return Err(io::Error::other(format!(
+                "compression was skipped: {:?}",
+                report.skipped
+            )));
+        }
+        let after = fs::metadata(&path)?.blocks() * 512;
+        let free_after = veliqo_system::free_space(root)?;
+        println!(
+            "file allocation delta={} bytes (not attributable volume free space)",
+            i128::from(before) - i128::from(after)
+        );
+        println!(
+            "observed volume free bytes: before={free_before} after={free_after} delta={} (other volume activity may affect this)",
+            i128::from(free_after) - i128::from(free_before)
+        );
+        for round in 0..3 {
+            let cases = if round % 2 == 0 {
+                [("compressed", &path), ("control", &control)]
+            } else {
+                [("control", &control), ("compressed", &path)]
+            };
+            for (label, file) in cases {
+                access(&format!("{label} round {}", round + 1), file, &data)?;
+            }
+        }
+        let deoptimize = OptimizeConfig {
+            paths: vec![directory],
+            deoptimize: true,
+            use_cache: false,
+            ..Default::default()
+        };
+        let start = Instant::now();
+        let report = Optimizer::new().optimize(&deoptimize, &CancellationToken::new())?;
+        println!(
+            "deoptimization: {:?}, materialized_files={}",
+            start.elapsed(),
+            report.actions.deoptimized_files
+        );
+        if report.actions.deoptimized_files != 1 {
+            return Err(io::Error::other(format!(
+                "deoptimization was skipped: {:?}",
+                report.skipped
+            )));
+        }
+        println!(
+            "materialized allocation={} bytes",
+            fs::metadata(&path)?.blocks() * 512
+        );
+        // The materialized file was just written, so the first pass warms the
+        // cache before the measured one. Cache state is still OS-controlled.
+        access("after deoptimization warm-up", &path, &data)?;
+        access("after deoptimization", &path, &data)?;
+
+        let mut writer = fs::OpenOptions::new().append(true).open(&path)?;
+        use std::io::Write;
+        writer.write_all(b"edited\n")?;
+        writer.sync_all()?;
+        let mut edited = data;
+        edited.extend_from_slice(b"edited\n");
+        if fs::read(&path)? != edited {
+            return Err(io::Error::other("edited content differs"));
+        }
+        println!("native append and readback OK");
+        Ok(())
+    }
+}
+
+#[cfg(target_os = "macos")]
+fn main() -> std::io::Result<()> {
+    if let Some(root) = std::env::args_os().nth(1) {
+        return macos::run(std::path::Path::new(&root));
+    }
+    let sandbox = sandbox::Sandbox::new()?;
+    // Keep the journal and other application state inside the disposable fixture.
+    let status = std::process::Command::new(std::env::current_exe()?)
+        .arg(sandbox.path())
+        .env("HOME", sandbox.path().join("home"))
+        .status()?;
+    if !status.success() {
+        return Err(std::io::Error::other(format!(
+            "native benchmark failed: {status}"
+        )));
+    }
+    Ok(())
+}
+
+#[cfg(not(target_os = "macos"))]
+fn main() {
+    eprintln!("This benchmark requires macOS and an APFS temporary directory.");
+}

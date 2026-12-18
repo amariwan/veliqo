@@ -1,0 +1,9 @@
+{
+  "task_id": "example-review",
+  "status": "completed",
+  "owner": "reviewer",
+  "summary": "Reviewed the replacement path.",
+  "changes": [{ "path": "crates/apfs/src/replace.rs", "kind": "modified" }],
+  "verification": [{ "command": "cargo test -p veliqo-apfs --locked", "result": "pass" }],
+  "remaining_risks": []
+}

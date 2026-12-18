@@ -1,0 +1,28 @@
+name: Set up Rust
+description: Install a pinned Rust toolchain and restore the Cargo cache.
+
+inputs:
+  toolchain:
+    description: Rust toolchain specification
+    required: false
+    default: "1.100.1"
+  components:
+    description: Comma-separated rustup components (empty for none)
+    required: false
+    default: ""
+  cache:
+    description: Whether to restore the Cargo cache
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Install toolchain
+      uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable action
+      with:
+        toolchain: ${{ inputs.toolchain }}
+        components: ${{ inputs.components }}
+    - name: Restore Cargo cache
+      if: inputs.cache == 'true'
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3

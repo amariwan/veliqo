@@ -1,0 +1,15 @@
+# Optimizer tests acquire the same process lock in separate nextest processes.
+[test-groups]
+optimizer = { max-threads = 1 }
+
+[[profile.default.overrides]]
+filter = 'package(veliqo) | package(veliqo-cli)'
+test-group = 'optimizer'
+
+# Continuous integration emits machine-readable results and keeps running
+# after the first failure so one run reports every broken test.
+[profile.ci]
+fail-fast = false
+
+[profile.ci.junit]
+path = "junit.xml"

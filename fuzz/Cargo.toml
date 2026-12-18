@@ -1,0 +1,52 @@
+[package]
+name = "veliqo-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1"
+veliqo-domain = { path = "../crates/domain", features = ["experimental-safety-kernel"] }
+veliqo-policy = { path = "../crates/policy" }
+veliqo-persistence = { path = "../crates/persistence" }
+
+[[bin]]
+name = "policy"
+path = "fuzz_targets/policy.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "journal_recovery"
+path = "fuzz_targets/journal_recovery.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "journal"
+path = "fuzz_targets/journal.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
+
+[[bin]]
+name = "safety_certificate"
+path = "fuzz_targets/safety_certificate.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "safety_kernel"
+path = "fuzz_targets/safety_kernel.rs"
+test = false
+doc = false
+bench = false

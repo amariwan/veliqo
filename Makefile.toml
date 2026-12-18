@@ -1,0 +1,77 @@
+[tasks.default]
+alias = "check"
+
+[tasks.check]
+description = "Type-check the workspace"
+command = "cargo"
+args = ["check"]
+
+[tasks.build]
+description = "Build debug binary"
+command = "cargo"
+args = ["build"]
+
+[tasks.release]
+description = "Build release binary (Cargo release profile)"
+command = "cargo"
+args = ["build", "--release"]
+
+[tasks.run]
+description = "Run the CLI (pass paths and options after --)"
+command = "cargo"
+args = ["run", "-p", "veliqo-cli", "--", "${@}"]
+
+[tasks.dry-run]
+description = "Run a dry run (pass paths after --)"
+command = "cargo"
+args = ["run", "-p", "veliqo-cli", "--", "--dry-run", "${@}"]
+
+[tasks.test]
+description = "Run workspace tests"
+command = "cargo"
+args = ["test", "--workspace"]
+
+[tasks.test-lib]
+description = "Run unit tests only"
+command = "cargo"
+args = ["test", "--workspace", "--lib"]
+
+[tasks.test-cli]
+description = "Run public SDK integration tests"
+command = "cargo"
+args = ["test", "-p", "veliqo-cli", "--test", "sdk"]
+
+[tasks.fmt]
+description = "Format code with rustfmt"
+command = "cargo"
+args = ["fmt", "--all"]
+
+[tasks.fmt-check]
+description = "Check formatting"
+command = "cargo"
+args = ["fmt", "--all", "--", "--check"]
+
+[tasks.clippy]
+description = "Run clippy (no repo-pinned config)"
+command = "cargo"
+args = ["clippy", "--workspace", "--all-targets", "--all-features", "--", "-D", "warnings"]
+
+[tasks.diagrams]
+description = "Generate architecture diagrams"
+command = "cargo"
+args = ["xtask", "docs", "generate"]
+
+[tasks.diagrams-check]
+description = "Check generated diagrams and validate Mermaid"
+command = "cargo"
+args = ["xtask", "docs", "check"]
+
+[tasks.docs-check]
+description = "Verify documentation and Rust examples"
+command = "just"
+args = ["docs-check"]
+
+[tasks.docs-site]
+description = "Build the local documentation site"
+command = "cargo"
+args = ["xtask", "docs", "site"]

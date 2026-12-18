@@ -1,0 +1,228 @@
+schema = 1
+
+# Inferred mapping from the ten sealed candidate area titles. No canonical
+# VCE-01 through VCE-10 objective list was found in the Core and SDK documents.
+# VCE-01.3 evidence covers the safety kernel and VCE-09.3 names a gate bundle,
+# so these labels require confirmation against the original mission brief.
+# Historical release evidence is never accepted as current proof.
+[[objectives]]
+id = "VCE-01"
+name = "Architecture and code quality"
+[[objectives]]
+id = "VCE-02"
+name = "Native storage optimization"
+[[objectives]]
+id = "VCE-03"
+name = "Data integrity and crash consistency"
+[[objectives]]
+id = "VCE-04"
+name = "Recovery and failure handling"
+[[objectives]]
+id = "VCE-05"
+name = "Performance and scalability"
+[[objectives]]
+id = "VCE-06"
+name = "SQL and persistence"
+[[objectives]]
+id = "VCE-07"
+name = "Autonomous runtime"
+[[objectives]]
+id = "VCE-08"
+name = "Native platform compatibility"
+[[objectives]]
+id = "VCE-09"
+name = "Cybersecurity"
+[[objectives]]
+id = "VCE-10"
+name = "Documentation"
+
+[[tasks]]
+id = "core-contracts"
+approaches = ["Reproduce failing contract tests and repair the owning Core implementation", "Check cross-crate invariants and repair the interface boundary with regression tests"]
+owned_paths = ["crates/core/src", "crates/policy/src", "crates/engine/src", "crates/domain/src/lib.rs", "crates/core/tests", "crates/policy/tests", "crates/engine/tests"]
+requirements = ["core-contracts"]
+objectives = ["VCE-01", "VCE-09"]
+depends_on = []
+priority = "high"
+instructions = "Repair failing domain, core, policy and engine contract tests or lint. Preserve safety invariants and run core-tests, core-lint and format."
+
+[[tasks]]
+id = "integrity"
+approaches = ["Reduce the failing safety or journal case and repair the invariant", "Trace the full transition sequence and add fail-closed validation at the mutation boundary"]
+owned_paths = ["crates/domain/src/safety.rs", "crates/domain/src/certificate.rs", "crates/domain/src/opstate.rs", "crates/persistence/src/journal.rs", "fuzz/fuzz_targets", "crates/domain/tests"]
+requirements = ["integrity"]
+objectives = ["VCE-02", "VCE-03", "VCE-04", "VCE-09"]
+depends_on = []
+priority = "critical"
+instructions = "Resolve safety certificate and journal invariant failures. Add focused regression cases for each defect, then run safety-tests, journal, bounded fuzzing and mutations."
+
+[[tasks]]
+id = "formal"
+approaches = ["Inspect the first failing bounded proof and repair its production predicate", "Check the model and harness assumptions, then repair the transition mismatch without weakening assertions"]
+owned_paths = ["crates/domain/src/safety_proofs.rs", "crates/domain/src/certificate_proofs.rs", "crates/domain/src/opstate_proofs.rs", "verification/tla", "crates/core/src/chunking.rs", "crates/persistence/src/cache.rs"]
+requirements = ["formal"]
+objectives = ["VCE-03", "VCE-04", "VCE-09"]
+depends_on = []
+priority = "high"
+instructions = "Repair failing bounded Kani or TLA+ properties without weakening assertions. Run kani-domain, kani-core, kani-persistence and tla."
+
+[[tasks]]
+id = "sdk"
+approaches = ["Reproduce the failing SDK integration case and repair the public contract", "Trace the SDK adapter boundary and add a focused regression for the failing path"]
+owned_paths = ["crates/veliqo/src/lib.rs", "crates/veliqo/src/portable.rs", "crates/veliqo/tests/integration_fs.rs", "crates/veliqo/tests/portable_run.rs"]
+requirements = ["sdk"]
+objectives = ["VCE-01", "VCE-07", "VCE-08"]
+depends_on = []
+priority = "high"
+instructions = "Repair SDK integration contract failures in the Core and SDK crates, using disposable fixtures and sdk-tests."
+
+[[tasks]]
+id = "sdk-progress"
+approaches = ["Trace caller-thread progress ordering and repair event emission", "Exercise cancellation and early returns and repair the terminal event lifecycle"]
+owned_paths = ["crates/domain/src/progress.rs", "crates/veliqo/src/runtime.rs", "crates/veliqo/tests/integration_fs.rs"]
+requirements = ["sdk-progress"]
+objectives = ["VCE-07"]
+depends_on = ["sdk"]
+priority = "normal"
+instructions = "Ensure progress emits scan, plan and finish in order on the caller thread. Cover cancellation and terminal events with SDK integration tests."
+
+[[tasks]]
+id = "performance"
+approaches = ["Measure controlled baseline and isolate the largest scan bottleneck", "Compare scaling across fixed workloads and repair the dominant superlinear operation"]
+owned_paths = ["crates/system/src/performance.rs", "crates/veliqo/examples/bench_index.rs", "crates/veliqo/examples/bench_incremental.rs"]
+requirements = ["performance"]
+objectives = ["VCE-05", "VCE-07"]
+depends_on = []
+priority = "high"
+external = "An idle controlled host and representative hardware scan baseline are required."
+instructions = "Implement or repair the controlled Core and SDK benchmark comparison against the hardware baseline and scaling targets. Record workload, host, variance and regressions. Use exclusive benchmark scheduling."
+
+[[tasks]]
+id = "native-integrity"
+approaches = ["Reproduce native failure with disposable volumes and repair the unsafe transition", "Trace native interruption through recovery and fail closed at the ambiguous boundary"]
+owned_paths = ["crates/apfs/src", "crates/apfs/tests", "crates/system/src/backend"]
+requirements = ["native-integrity"]
+objectives = ["VCE-02", "VCE-03", "VCE-04", "VCE-08", "VCE-09"]
+depends_on = []
+priority = "critical"
+external = "Physical interruption and disposable native volumes are required."
+instructions = "Close native failure and concurrent-writer gaps with disposable volume fault injection. Keep unvalidated mutation backends disabled. Collect independently reviewed native interruption evidence."
+
+[[tasks]]
+id = "cross-platform"
+approaches = ["Reproduce the failing native SDK contract on the affected platform", "Check platform capability detection and repair the fallback contract with runtime tests"]
+owned_paths = ["crates/system/src/backend/windows.rs", "crates/veliqo/tests/native_backends.rs", "crates/system/tests/capabilities.rs"]
+requirements = ["cross-platform"]
+objectives = ["VCE-08"]
+depends_on = ["sdk"]
+priority = "high"
+external = "Native runtime access to every supported operating system is required."
+instructions = "Repair supported-platform SDK and native contract failures. Run matching runtime tests on each supported OS and retain source-bound evidence. Cross-compilation alone is insufficient."
+
+[[tasks]]
+id = "accounting"
+approaches = ["Trace native byte measurements through report attribution and repair uncertainty", "Reproduce snapshot or external-reference attribution and separate observed from estimated bytes"]
+owned_paths = ["crates/domain/src/report.rs", "crates/domain/src/efficiency.rs", "crates/veliqo/examples/bench_efficiency.rs"]
+requirements = ["accounting"]
+objectives = ["VCE-02", "VCE-06", "VCE-08"]
+depends_on = []
+priority = "critical"
+external = "Native filesystems with snapshots and external references are required."
+instructions = "Verify logical, allocated, estimated and observed physical bytes remain distinct under snapshots and external references. Fix misattribution and express uncertainty in SDK results."
+
+[[tasks]]
+id = "incremental"
+approaches = ["Measure live reconciliation and repair the dominant incremental planning cost", "Compare equivalent plans across unchanged trees and repair redundant index work"]
+owned_paths = ["crates/persistence/src/incremental.rs", "crates/veliqo/src/content_plan", "crates/veliqo/src/content_plan.rs", "crates/veliqo/tests/incremental_index.rs", "crates/veliqo/examples/bench_content_plan.rs"]
+requirements = ["incremental"]
+objectives = ["VCE-05", "VCE-06", "VCE-07"]
+depends_on = []
+priority = "high"
+external = "Representative mostly unchanged datasets and controlled benchmark time are required."
+instructions = "Improve live reconciliation and incremental planning where measurements justify it. Compare equivalent plans on representative workloads and measure the 10 to 100 times target under exclusive conditions."
+
+[[tasks]]
+id = "compression"
+approaches = ["Measure native reference potential and repair safe compression selection", "Trace native readability and capability checks and repair the limiting safe path"]
+owned_paths = ["crates/apfs/src/compress.rs", "crates/veliqo/examples/bench_codecs.rs"]
+requirements = ["compression"]
+objectives = ["VCE-02", "VCE-08", "VCE-09"]
+depends_on = []
+priority = "critical"
+external = "Representative native datasets and independent readability evidence are required."
+instructions = "Preserve native accessibility while improving safe compression. Measure realizable reference potential on representative disposable data and verify the 95 percent target without relaxing mutation safeguards."
+
+[[tasks]]
+id = "resources"
+approaches = ["Reproduce sustained pressure and repair resource admission or cancellation", "Measure peak memory and I/O by stage and bound the dominant allocation or write path"]
+owned_paths = ["crates/system/src/resources.rs", "crates/system/src/runtime_resources.rs", "crates/system/src/runtime_resources", "crates/veliqo/examples/bench_resources.rs"]
+requirements = ["resources"]
+objectives = ["VCE-05", "VCE-07"]
+depends_on = []
+priority = "high"
+external = "Sustained foreground, memory and I/O pressure workloads are required."
+instructions = "Repair resource admission and cancellation under sustained memory and I/O pressure. Exercise foreground protection and bounded memory on disposable workloads, recording measured peaks."
+
+[[tasks]]
+id = "access"
+approaches = ["Measure native reads and search latency percentiles and repair the worst regression", "Trace native readability after optimization and repair the failing access path"]
+owned_paths = ["crates/domain/src/access.rs", "crates/policy/src/access.rs", "crates/veliqo/tests/access_intelligence.rs", "crates/veliqo/examples/bench_native_access.rs", "crates/veliqo/examples/bench_document_access.rs"]
+requirements = ["access"]
+objectives = ["VCE-02", "VCE-05", "VCE-08"]
+depends_on = []
+priority = "high"
+external = "Representative application and search workloads on native filesystems are required."
+instructions = "Verify native read and search accessibility after permitted optimizations. Add representative p50, p95 and p99 measurement and repair regressions on disposable data."
+
+[[tasks]]
+id = "lifecycle"
+approaches = ["Inject lost events and repair index reconciliation and concurrency", "Exercise bounded pruning under concurrent updates and repair the failing lifecycle transition"]
+owned_paths = ["crates/veliqo/src/watch.rs", "crates/system/src/events.rs", "crates/system/src/events", "crates/persistence/src/index", "crates/persistence/src/index.rs"]
+requirements = ["lifecycle"]
+objectives = ["VCE-06", "VCE-07"]
+depends_on = []
+priority = "high"
+external = "Sustained native event loss and scale validation are required."
+instructions = "Repair index reconciliation, concurrent updates and pruning under dropped events. Extend bounded concurrency tests and run sustained disposable native workloads."
+
+[[tasks]]
+id = "recovery"
+approaches = ["Fault inject journal transitions and repair non-idempotent recovery", "Trace ambiguous native operations and repair fail-closed recovery classification"]
+owned_paths = ["crates/apfs/src/recovery.rs", "crates/apfs/src/faults.rs", "crates/apfs/tests/crash_recovery.rs", "crates/persistence/src/journal.rs", "crates/persistence/tests/journal_simulation.rs"]
+requirements = ["recovery"]
+objectives = ["VCE-03", "VCE-04", "VCE-06", "VCE-08"]
+depends_on = []
+priority = "critical"
+external = "Physical interruption on disposable native volumes is required."
+instructions = "Fault inject each journal transition and verify recovery is idempotent and fail-closed. Fix defects using disposable fixtures; collect native interruption evidence separately."
+
+[[tasks]]
+id = "sdk-cli"
+approaches = ["Reproduce typed SDK or CLI cancellation failures and repair the public boundary", "Exercise end-to-end command cancellation and repair lifecycle propagation"]
+owned_paths = ["crates/cli/src", "crates/cli/tests", "crates/veliqo/tests/portable_run.rs"]
+requirements = ["sdk-cli"]
+objectives = ["VCE-01", "VCE-07", "VCE-08"]
+depends_on = ["sdk", "core-contracts"]
+priority = "high"
+external = "Complete cancellation and contract validation is required on every supported platform."
+instructions = "Repair typed SDK and CLI contract or cancellation regressions. Add reproducible integration tests and validate each supported platform."
+
+[[tasks]]
+id = "engineering"
+approaches = ["Reproduce the first failing workspace gate and repair its owning implementation", "Isolate a failing fuzz, mutation or formal case and repair the underlying invariant"]
+owned_paths = ["verification/core-sdk.toml"]
+requirements = ["engineering"]
+objectives = ["VCE-01", "VCE-03", "VCE-09"]
+depends_on = ["core-contracts", "integrity", "formal"]
+priority = "high"
+instructions = "Resolve workspace gate failures and Core and SDK fuzz, mutation, concurrency or formal regressions. Record each gate against the same source revision without suppressing failures."
+
+[[tasks]]
+id = "documentation"
+approaches = ["Update Core and SDK contract documentation from the current implementations", "Reproduce the documented verification commands and correct stale evidence and limitations"]
+owned_paths = ["docs/mission/core-sdk.md"]
+requirements = ["documentation"]
+objectives = ["VCE-01", "VCE-10"]
+depends_on = []
+priority = "normal"
+instructions = "Keep Core and SDK contract documentation and reproducible evidence current. Describe measured limitations and preserve version 0.0.1 and sealed release candidates unchanged."

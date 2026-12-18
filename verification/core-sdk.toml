@@ -1,0 +1,475 @@
+schema = 1
+# Acceptance criteria follow docs/mission/core-sdk.md. Manual criteria stay open
+# until the specified independent evidence has been reviewed.
+# Hash all inputs used by the Core and SDK checks, including untracked files.
+sources = [
+  "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", ".cargo/config.toml", ".gitignore",
+  "crates/domain", "crates/core", "crates/policy", "crates/engine",
+  "crates/persistence", "crates/apfs", "crates/system", "crates/veliqo", "crates/cli",
+  "fuzz/Cargo.toml", "fuzz/Cargo.lock", "fuzz/fuzz_targets",
+  "verification/tla", "verification/core-sdk.toml", "verification/core-sdk-missions.toml",
+  "verification/core-sdk.md", "docs/mission/core-sdk.md", "xtask",
+  ".github/workflows/release.yml"
+]
+
+# Job configuration is included in the evidence key. Shared source inputs
+# contain only files that can affect every scoped command.
+shared_sources = [
+  "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", ".cargo/config.toml", ".gitignore"
+]
+
+[scopes]
+domain = ["crates/domain"]
+core = ["crates/domain", "crates/core", "crates/policy", "crates/engine"]
+persistence = ["crates/domain", "crates/persistence", "crates/core/test_support/sandbox.rs"]
+fuzz = ["crates/domain", "crates/policy", "crates/persistence", "fuzz/Cargo.toml", "fuzz/Cargo.lock", "fuzz/fuzz_targets"]
+tla = ["verification/tla", "xtask", ".github/workflows/release.yml", "verification/core-sdk.toml", "verification/core-sdk-missions.toml", "docs/mission/core-sdk.md", "verification/core-sdk.md"]
+sdk = ["crates/domain", "crates/core", "crates/policy", "crates/engine", "crates/persistence", "crates/apfs", "crates/system", "crates/veliqo"]
+cli = ["crates/domain", "crates/core", "crates/policy", "crates/engine", "crates/persistence", "crates/apfs", "crates/system", "crates/veliqo", "crates/cli"]
+
+[[requirements]]
+id = "core-contracts"
+acceptance = "Core, domain, policy and engine contract tests and lint pass."
+jobs = ["core-tests", "core-lint", "format"]
+
+[[requirements]]
+id = "integrity"
+acceptance = "Safety certificates and journal recovery pass tests, bounded fuzzing and mutation checks."
+jobs = ["safety-tests", "journal", "fuzz-safety", "fuzz-journal", "mutations"]
+
+[[requirements]]
+id = "formal"
+acceptance = "Configured bounded Kani and TLA+ checks pass."
+jobs = ["kani-domain", "kani-core", "kani-persistence", "tla"]
+
+[[requirements]]
+id = "sdk"
+acceptance = "SDK integration contracts pass on the current host."
+jobs = ["sdk-tests"]
+
+[[requirements]]
+id = "sdk-progress"
+acceptance = "SDK progress emits scan, plan and finish in order on the caller thread."
+jobs = ["sdk-tests"]
+
+[[requirements]]
+id = "performance"
+acceptance = "Controlled workloads demonstrate at least 90% of hardware scan baseline, near linear scaling and less than 5% regression at millions of entries."
+jobs = ["incremental"]
+manual = "Review controlled baseline, variance, workload scale and target attainment; a successful benchmark command alone is insufficient."
+
+[[requirements]]
+id = "native-integrity"
+acceptance = "Native filesystem failure and power loss evidence covers supported backends."
+jobs = ["journal"]
+manual = "Disposable native volumes, concurrent writers and physical interruption require independent evidence."
+
+[[requirements]]
+id = "cross-platform"
+acceptance = "SDK and native contracts pass on every supported platform."
+jobs = ["sdk-tests"]
+manual = "Collect matching evidence from the other supported operating systems."
+
+[[requirements]]
+id = "accounting"
+acceptance = "Distinguish logical, allocated, estimated and observed physical bytes with uncertainty."
+jobs = ["core-tests", "sdk-tests", "efficiency-bench"]
+manual = "Validate attribution with snapshots and external references on native filesystems."
+
+[[requirements]]
+id = "incremental"
+acceptance = "Equivalent plans achieve the mission's 10–100x improvement on mostly unchanged representative datasets."
+jobs = ["incremental-tests", "incremental", "content-plan-bench"]
+manual = "Compare measured ratios against the target on representative datasets and record the workload."
+
+[[requirements]]
+id = "compression"
+acceptance = "Preserve native accessibility and attain 95% of safely realizable reference potential."
+jobs = ["safety-tests", "sdk-tests", "codec-bench", "document-access"]
+manual = "A representative reference study and native readability evidence are required."
+
+[[requirements]]
+id = "resources"
+acceptance = "Enforce memory budgets and protect foreground workloads."
+jobs = ["core-tests", "sdk-tests", "resources-bench"]
+manual = "Sustained resource pressure and I/O measurements remain required."
+
+[[requirements]]
+id = "access"
+acceptance = "Preserve native access and measure search and read latency percentiles."
+jobs = ["sdk-tests", "native-access", "document-access"]
+manual = "Measure p50, p95 and p99 on representative workloads."
+
+[[requirements]]
+id = "lifecycle"
+acceptance = "Reconcile lost events and concurrent index updates within storage bounds."
+jobs = ["concurrency", "sdk-tests"]
+manual = "Long running loss and scale validation remain required."
+
+[[requirements]]
+id = "recovery"
+acceptance = "Fault inject journal transitions and verify recovery on disposable native volumes."
+jobs = ["recovery-tests", "journal", "concurrency", "tla"]
+manual = "Physical interruption and native volume evidence remain required."
+
+[[requirements]]
+id = "sdk-cli"
+acceptance = "Stable typed SDK and CLI contracts, cancellation and reproducible integration tests."
+jobs = ["sdk-tests", "cli-tests", "core-tests"]
+manual = "Validate the complete contract and cancellation on each supported platform."
+
+[[requirements]]
+id = "engineering"
+acceptance = "Workspace gates and Core/SDK fuzz, mutation, concurrency and formal checks pass."
+jobs = ["format", "core-tests", "core-lint", "fuzz-safety", "fuzz-journal", "mutations", "concurrency", "kani-domain", "kani-core", "kani-persistence", "tla", "workspace-format", "workspace-clippy", "workspace-tests", "workspace-build"]
+
+[[requirements]]
+id = "documentation"
+acceptance = "Document Core and SDK contracts and reproducible evidence while preserving the sealed release candidate."
+jobs = ["core-tests", "sdk-tests"]
+manual = "Review contract documentation and release boundary independently."
+
+[[jobs]]
+id = "format"
+scope = "cli"
+disk_mib = 256
+io_slots = 1
+priority = 25
+command = ["cargo", "fmt", "-p", "veliqo-domain", "-p", "veliqo-core", "-p", "veliqo-policy", "-p", "veliqo-engine", "-p", "veliqo-persistence", "-p", "veliqo", "-p", "veliqo-cli", "--", "--check"]
+cpu = 1
+memory_mib = 512
+timeout_seconds = 180
+
+[[jobs]]
+id = "core-tests"
+disk_mib = 2048
+io_slots = 2
+priority = 15
+scope = "core"
+command = ["cargo", "test", "--locked", "-p", "veliqo-domain", "-p", "veliqo-core", "-p", "veliqo-policy", "-p", "veliqo-engine"]
+cpu = 2
+memory_mib = 2048
+timeout_seconds = 3600
+min_tests = 1
+
+[[jobs]]
+id = "core-lint"
+scope = "cli"
+disk_mib = 2048
+io_slots = 2
+priority = 20
+command = ["cargo", "clippy", "--locked", "-p", "veliqo-domain", "-p", "veliqo-core", "-p", "veliqo-policy", "-p", "veliqo-engine", "-p", "veliqo-persistence", "-p", "veliqo", "-p", "veliqo-cli", "--all-targets", "--all-features", "--", "-D", "warnings"]
+cpu = 2
+memory_mib = 3072
+timeout_seconds = 3600
+
+[[jobs]]
+id = "safety-tests"
+disk_mib = 1024
+io_slots = 1
+priority = 0
+scope = "domain"
+command = ["cargo", "test", "-p", "veliqo-domain", "--features", "experimental-safety-kernel", "--test", "safety_kernel_adversarial", "--locked"]
+cpu = 2
+memory_mib = 2048
+timeout_seconds = 1800
+min_tests = 1
+
+[[jobs]]
+id = "journal"
+disk_mib = 1024
+io_slots = 2
+priority = 1
+scope = "persistence"
+command = ["cargo", "test", "-p", "veliqo-persistence", "--test", "journal_simulation", "--locked"]
+cpu = 2
+memory_mib = 2048
+timeout_seconds = 1800
+min_tests = 1
+
+[[jobs]]
+id = "concurrency"
+disk_mib = 1024
+io_slots = 1
+priority = 5
+scope = "persistence"
+command = ["cargo", "test", "-p", "veliqo-persistence", "--lib", "concurrent", "--locked"]
+cpu = 2
+memory_mib = 2048
+timeout_seconds = 1800
+min_tests = 2
+
+[[jobs]]
+id = "incremental-tests"
+scope = "sdk"
+disk_mib = 2048
+io_slots = 2
+priority = 10
+command = ["cargo", "test", "-p", "veliqo", "--test", "incremental_index", "--locked"]
+cpu = 2
+memory_mib = 2048
+timeout_seconds = 1800
+min_tests = 1
+
+[[jobs]]
+id = "recovery-tests"
+scope = "sdk"
+disk_mib = 2048
+io_slots = 2
+priority = 0
+command = ["cargo", "test", "-p", "veliqo-apfs", "--test", "crash_recovery", "--locked"]
+cpu = 2
+memory_mib = 2048
+timeout_seconds = 1800
+min_tests = 1
+
+[[jobs]]
+id = "sdk-tests"
+scope = "sdk"
+disk_mib = 2048
+io_slots = 2
+priority = 15
+command = ["cargo", "test", "-p", "veliqo", "--all-features", "--locked"]
+cpu = 2
+memory_mib = 2048
+timeout_seconds = 3600
+min_tests = 1
+required_tests = ["progress_events_are_ordered_and_finish"]
+
+[[jobs]]
+id = "cli-tests"
+scope = "cli"
+disk_mib = 2048
+io_slots = 2
+priority = 20
+command = ["cargo", "test", "-p", "veliqo-cli", "--all-features", "--locked"]
+cpu = 2
+memory_mib = 2048
+timeout_seconds = 3600
+min_tests = 1
+required_tests = ["sdk_dry_run_reports_without_mutating", "cli_binary_still_runs_json_dry_run"]
+
+[[jobs]]
+id = "fuzz-safety"
+disk_mib = 2048
+io_slots = 2
+priority = 5
+scope = "fuzz"
+command = ["cargo", "+nightly", "fuzz", "run", "--fuzz-dir", "@fuzz-project", "safety_certificate", "target/core-sdk-corpus/safety", "--", "-max_total_time=120"]
+directories = ["target/core-sdk-corpus/safety"]
+required_output = ["runs in "]
+probe = ["cargo", "+nightly", "fuzz", "--help"]
+cpu = 2
+memory_mib = 2048
+timeout_seconds = 1800
+
+[[jobs]]
+id = "fuzz-journal"
+disk_mib = 2048
+io_slots = 2
+priority = 5
+scope = "fuzz"
+command = ["cargo", "+nightly", "fuzz", "run", "--fuzz-dir", "@fuzz-project", "journal_recovery", "target/core-sdk-corpus/journal", "--", "-max_total_time=120"]
+directories = ["target/core-sdk-corpus/journal"]
+required_output = ["runs in "]
+probe = ["cargo", "+nightly", "fuzz", "--help"]
+cpu = 2
+memory_mib = 2048
+timeout_seconds = 1800
+
+[[jobs]]
+id = "mutations"
+disk_mib = 4096
+io_slots = 2
+priority = 10
+scope = "domain"
+command = ["cargo", "mutants", "--gitignore=true", "--copy-vcs=false", "--package", "veliqo-domain", "--features", "experimental-safety-kernel", "--file", "crates/domain/src/safety.rs", "--file", "crates/domain/src/certificate.rs", "--exclude-re", "proofs::", "--timeout", "120", "--no-shuffle", "--jobs", "1", "--jobserver-tasks", "2", "--output", "target/core-sdk-mutants"]
+min_mutants = 1
+directories = ["target/core-sdk-mutants"]
+probe = ["cargo", "mutants", "--version"]
+cpu = 2
+memory_mib = 3072
+timeout_seconds = 7200
+
+# These gates depend on the complete Core/SDK engineering snapshot.
+[[jobs]]
+id = "workspace-format"
+command = ["cargo", "fmt", "--all", "--", "--check"]
+cpu = 1
+memory_mib = 512
+disk_mib = 256
+io_slots = 1
+priority = 60
+timeout_seconds = 300
+
+[[jobs]]
+id = "workspace-clippy"
+command = ["cargo", "clippy", "--workspace", "--all-targets", "--all-features", "--locked", "--", "-D", "warnings"]
+cpu = 2
+memory_mib = 4096
+disk_mib = 4096
+io_slots = 2
+priority = 60
+timeout_seconds = 7200
+
+[[jobs]]
+id = "workspace-tests"
+command = ["cargo", "test", "--workspace", "--all-features", "--locked"]
+cpu = 2
+memory_mib = 4096
+disk_mib = 4096
+io_slots = 2
+priority = 60
+timeout_seconds = 7200
+
+[[jobs]]
+id = "workspace-build"
+command = ["cargo", "build", "--workspace", "--locked"]
+cpu = 2
+memory_mib = 4096
+disk_mib = 4096
+io_slots = 2
+priority = 60
+timeout_seconds = 7200
+
+[[jobs]]
+id = "kani-domain"
+disk_mib = 4096
+io_slots = 2
+priority = 10
+scope = "domain"
+command = ["cargo", "kani", "-p", "veliqo-domain", "--features", "experimental-safety-kernel"]
+min_proofs = 1
+probe = ["cargo", "kani", "--version"]
+cpu = 2
+memory_mib = 4096
+timeout_seconds = 7200
+
+[[jobs]]
+id = "kani-core"
+disk_mib = 4096
+io_slots = 2
+priority = 10
+scope = "core"
+command = ["cargo", "kani", "-p", "veliqo-core"]
+min_proofs = 1
+probe = ["cargo", "kani", "--version"]
+cpu = 2
+memory_mib = 4096
+timeout_seconds = 7200
+
+[[jobs]]
+id = "kani-persistence"
+disk_mib = 4096
+io_slots = 2
+priority = 10
+scope = "persistence"
+command = ["cargo", "kani", "-p", "veliqo-persistence", "--harness", "cache_records_round_trip"]
+min_proofs = 1
+probe = ["cargo", "kani", "--version"]
+cpu = 2
+memory_mib = 4096
+timeout_seconds = 7200
+
+[[jobs]]
+id = "tla"
+disk_mib = 1024
+io_slots = 1
+priority = 10
+scope = "tla"
+command = ["cargo", "xtask", "verify", "formal", "--output", "target/core-sdk-tla.json"]
+required_output = ["]: verified"]
+probe = ["java", "-version"]
+cpu = 2
+memory_mib = 2048
+timeout_seconds = 7200
+
+[[jobs]]
+id = "incremental"
+scope = "sdk"
+disk_mib = 4096
+io_slots = 4
+priority = 50
+exclusive = true
+command = ["cargo", "run", "--release", "--locked", "-p", "veliqo", "--example", "bench_incremental"]
+cpu = 2
+memory_mib = 3072
+timeout_seconds = 7200
+
+[[jobs]]
+id = "resources-bench"
+scope = "sdk"
+disk_mib = 1024
+io_slots = 4
+priority = 60
+exclusive = true
+command = ["cargo", "run", "--release", "--locked", "-p", "veliqo", "--example", "bench_resources"]
+required_output = ["\"contents_verified\":true", "\"loaded_warm_reads\""]
+cpu = 2
+memory_mib = 3072
+timeout_seconds = 7200
+
+[[jobs]]
+id = "native-access"
+scope = "sdk"
+disk_mib = 1024
+io_slots = 4
+priority = 60
+exclusive = true
+command = ["cargo", "run", "--release", "--locked", "-p", "veliqo", "--example", "bench_native_access"]
+required_output = ["native append and readback OK"]
+cpu = 2
+memory_mib = 3072
+timeout_seconds = 7200
+
+[[jobs]]
+id = "content-plan-bench"
+scope = "sdk"
+disk_mib = 4096
+io_slots = 4
+priority = 50
+exclusive = true
+command = ["cargo", "run", "--release", "--locked", "-p", "veliqo", "--example", "bench_content_plan"]
+required_output = ["warm_refresh_median_ms=", "snapshot_delta_ms=", "full_reconciliation_ms="]
+cpu = 2
+memory_mib = 3072
+timeout_seconds = 7200
+
+[[jobs]]
+id = "codec-bench"
+scope = "sdk"
+disk_mib = 1024
+io_slots = 4
+priority = 50
+exclusive = true
+command = ["cargo", "run", "--release", "--locked", "-p", "veliqo", "--example", "bench_codecs"]
+required_output = ["kind=2 round=2", "allocated_delta="]
+cpu = 2
+memory_mib = 3072
+timeout_seconds = 7200
+
+[[jobs]]
+id = "document-access"
+scope = "sdk"
+disk_mib = 1024
+io_slots = 4
+priority = 50
+exclusive = true
+command = ["cargo", "run", "--release", "--locked", "-p", "veliqo", "--example", "bench_document_access"]
+required_output = ["compressed Quick Look process wall time: p50=", "control Quick Look process wall time: p50=", "PDF contents and Spotlight text extraction verified"]
+cpu = 2
+memory_mib = 3072
+timeout_seconds = 7200
+
+[[jobs]]
+id = "efficiency-bench"
+scope = "sdk"
+disk_mib = 1024
+io_slots = 4
+priority = 50
+exclusive = true
+command = ["cargo", "run", "--release", "--locked", "-p", "veliqo", "--example", "bench_efficiency"]
+required_output = ["file allocation before=", "repeat:", "after materialization:"]
+cpu = 2
+memory_mib = 3072
+timeout_seconds = 7200

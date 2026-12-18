@@ -1,0 +1,13 @@
+# Veliqo policy schema (v1)
+# schema_version = 1
+# profile = "name"            # optional
+# excludes = ["substring"]    # optional
+# [[rules]]
+# id = "rule-id"              # required, stable
+# priority = 100              # higher wins
+# action = "allow|deny|exclude"
+# reason = "human explanation"
+# when = { path_prefix = "/..." } | { path_contains = "..." } | { extension = "jpg" }
+#      | { min_size_bytes = 0 } | { max_size_bytes = 0 } | { default = true }
+#      | { workload = "hot|warm|cold|unknown" }
+#      | { all = [...] } | { any = [...] } | { not = { ... } }

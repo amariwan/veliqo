@@ -1,0 +1,28 @@
+[package]
+readme = "README.md"
+name = "veliqo-persistence"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+description = "Persistent caches and operation journals for Veliqo"
+
+[dependencies]
+rusqlite = { workspace = true }
+blake3 = { workspace = true }
+serde_json = { workspace = true }
+serde = { workspace = true }
+veliqo-domain = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_IO"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

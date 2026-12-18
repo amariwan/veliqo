@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veliqo.local/schemas/handoff.schema.json",
+  "title": "Agent handoff",
+  "description": "Structured result passed between specialist agents or back to the lead.",
+  "type": "object",
+  "required": ["task_id", "status", "owner", "summary", "changes", "verification", "remaining_risks"],
+  "additionalProperties": false,
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["completed", "partial", "blocked"] },
+    "owner": { "type": "string", "minLength": 1 },
+    "base_revision": {
+      "type": "string",
+      "description": "Digest or commit the work started from; evidence is bound to it."
+    },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 600 },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["added", "modified", "removed"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "verification": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["command", "result"],
+        "additionalProperties": false,
+        "properties": {
+          "command": { "type": "string", "minLength": 1 },
+          "result": { "type": "string", "enum": ["pass", "fail", "skipped"] },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": { "type": "number" }
+    },
+    "remaining_risks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "handoff_to": {
+      "type": "string",
+      "description": "Next owner, if the task continues."
+    }
+  }
+}

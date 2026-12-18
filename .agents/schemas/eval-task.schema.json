@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veliqo.local/schemas/eval-task.schema.json",
+  "title": "Routing evaluation task",
+  "description": "One realistic engineering request used to measure skill selection.",
+  "type": "object",
+  "required": ["id", "category", "prompt", "expected_skills", "held_out"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,60}$" },
+    "category": {
+      "type": "string",
+      "enum": [
+        "bug-fix",
+        "feature",
+        "unsafe-code",
+        "filesystem-invariant",
+        "persistence",
+        "performance",
+        "cross-platform",
+        "documentation",
+        "release",
+        "concurrency",
+        "security",
+        "formal"
+      ]
+    },
+    "prompt": { "type": "string", "minLength": 30 },
+    "expected_skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "held_out": {
+      "type": "boolean",
+      "description": "Held-out tasks guard against tuning activation metadata to the visible set."
+    },
+    "files": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "notes": { "type": "string" }
+  }
+}

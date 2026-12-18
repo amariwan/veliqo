@@ -1,0 +1,3912 @@
+{
+  "protocol": "1 MiB BLAKE3, three hashes per path, certificate verification and execution included; issuance excluded",
+  "primary": "median of 20 independent process median paired overhead percentages",
+  "warmup": "8 rounds of 8 iterations per path",
+  "iterations_per_sample": 64,
+  "interval": "95% percentile bootstrap over process medians, 20000 resamples",
+  "sensitivity": "95% circular moving-block bootstrap over process medians, block length 4, 20000 resamples",
+  "environment": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "kernel": "27.4.0",
+    "cpu": "Apple M5 Max",
+    "logical_cpus": 18,
+    "controls": "AC, no reported thermal warnings, load <= 90% of logical CPUs; reject >5% frequency change when readable"
+  },
+  "statistics": {
+    "baseline_ns": {
+      "median": 1322211.258,
+      "p95": 1434411.33815,
+      "p99": 1570160.6042299992,
+      "mean": 1335796.9337437518,
+      "variance": 5008739348.489251
+    },
+    "authorized_ns": {
+      "median": 1318953.125,
+      "p95": 1428516.08595,
+      "p99": 1476630.07599,
+      "mean": 1332804.473520834,
+      "variance": 3774979945.697407
+    },
+    "paired_overhead_percent": {
+      "median": -0.0038375360606746067,
+      "p95": 4.076251261196504,
+      "p99": 7.937721936985409,
+      "mean": -0.12476229878760456,
+      "variance": 13.526122100210893
+    },
+    "process_median_overhead_percent": 0.11962886293829245,
+    "confidence_interval_percent": [
+      -0.30514691681546857,
+      0.4101654882301464
+    ],
+    "block_confidence_interval_percent": [
+      -0.287931010024739,
+      0.3323551408504266
+    ],
+    "paired_log_ratio_cohen_dz": -0.05093571950634412,
+    "upper_bound_below_one_percent": true
+  },
+  "runs": [
+    {
+      "seed": 3306350023,
+      "before": {
+        "load_average": [
+          6.66748046875,
+          10.2880859375,
+          11.93994140625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          6.66748046875,
+          10.2880859375,
+          11.93994140625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1345602.203,
+          "authorized_ns": 1344220.703,
+          "overhead_percent": -0.10266778672923804
+        },
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1364846.359,
+          "authorized_ns": 1323717.438,
+          "overhead_percent": -3.0134469516506113
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1304692.047,
+          "authorized_ns": 1379720.047,
+          "overhead_percent": 5.750629060130996
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1276761.062,
+          "authorized_ns": 1292432.281,
+          "overhead_percent": 1.227419872552482
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1327028.641,
+          "authorized_ns": 1328532.562,
+          "overhead_percent": 0.1133299578874647
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1377675.125,
+          "authorized_ns": 1362110.672,
+          "overhead_percent": -1.1297622144407993
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1348553.391,
+          "authorized_ns": 1374082.688,
+          "overhead_percent": 1.8930875981906237
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1360187.5,
+          "authorized_ns": 1361027.984,
+          "overhead_percent": 0.06179177503100597
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1353958.984,
+          "authorized_ns": 1360018.875,
+          "overhead_percent": 0.4475682846829976
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1762364.578,
+          "authorized_ns": 1388350.266,
+          "overhead_percent": -21.222300803642224
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1323430.344,
+          "authorized_ns": 1366951.828,
+          "overhead_percent": 3.2885360530920282
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1293882.172,
+          "authorized_ns": 1379905.609,
+          "overhead_percent": 6.64847532963766
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1355459.625,
+          "authorized_ns": 1356107.422,
+          "overhead_percent": 0.04779168542183854
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1326959.641,
+          "authorized_ns": 1365801.438,
+          "overhead_percent": 2.9271272312946017
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1330521.484,
+          "authorized_ns": 1357989.578,
+          "overhead_percent": 2.064460764468201
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1352015.625,
+          "authorized_ns": 1386725.266,
+          "overhead_percent": 2.5672514694495607
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1369550.781,
+          "authorized_ns": 1401526.688,
+          "overhead_percent": 2.334773375591981
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1392369.141,
+          "authorized_ns": 1379563.141,
+          "overhead_percent": -0.9197273641674331
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1340168.625,
+          "authorized_ns": 1364118.5,
+          "overhead_percent": 1.7870792192288487
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1333570.312,
+          "authorized_ns": 1363129.562,
+          "overhead_percent": 2.2165497937389533
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1363315.75,
+          "authorized_ns": 1348360.688,
+          "overhead_percent": -1.0969624608239026
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1424845.062,
+          "authorized_ns": 1365044.922,
+          "overhead_percent": -4.196957381180855
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1360331.375,
+          "authorized_ns": 1366535.812,
+          "overhead_percent": 0.45609747110331167
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1387424.484,
+          "authorized_ns": 1384059.25,
+          "overhead_percent": -0.2425525885414559
+        }
+      ]
+    },
+    {
+      "seed": 425170360,
+      "before": {
+        "load_average": [
+          6.66748046875,
+          10.2880859375,
+          11.93994140625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          6.45361328125,
+          10.18359375,
+          11.89306640625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1367727.203,
+          "authorized_ns": 1376009.766,
+          "overhead_percent": 0.6055712704867489
+        },
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1354132.812,
+          "authorized_ns": 1370236.328,
+          "overhead_percent": 1.1892124507503654
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1382718.094,
+          "authorized_ns": 1361602.219,
+          "overhead_percent": -1.5271279873770083
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1371609.375,
+          "authorized_ns": 1349872.391,
+          "overhead_percent": -1.5847794857774211
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1365056.641,
+          "authorized_ns": 1365863.922,
+          "overhead_percent": 0.059139011214104364
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1383690.109,
+          "authorized_ns": 1372710.938,
+          "overhead_percent": -0.7934703680099742
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1392163.422,
+          "authorized_ns": 1356353.516,
+          "overhead_percent": -2.5722487341719558
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1295656.891,
+          "authorized_ns": 1293374.344,
+          "overhead_percent": -0.17616909351968468
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1357289.719,
+          "authorized_ns": 1378054.047,
+          "overhead_percent": 1.529837565947112
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1369102.859,
+          "authorized_ns": 1393789.719,
+          "overhead_percent": 1.8031413664588714
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1403765.625,
+          "authorized_ns": 1404123.047,
+          "overhead_percent": 0.025461657817693606
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1409373.703,
+          "authorized_ns": 1402450.516,
+          "overhead_percent": -0.49122436336531683
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1403985.688,
+          "authorized_ns": 1403293.625,
+          "overhead_percent": -0.04929273894421771
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1395817.062,
+          "authorized_ns": 1376908.859,
+          "overhead_percent": -1.3546333194199067
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1355225.25,
+          "authorized_ns": 1399318.359,
+          "overhead_percent": 3.2535631253918895
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1326642.578,
+          "authorized_ns": 1375658.203,
+          "overhead_percent": 3.6947121864499666
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1351195.969,
+          "authorized_ns": 1348675.141,
+          "overhead_percent": -0.1865627235304479
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1347684.234,
+          "authorized_ns": 1386701.828,
+          "overhead_percent": 2.895158451486357
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1497547.531,
+          "authorized_ns": 1441819.016,
+          "overhead_percent": -3.721318612357283
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1391369.141,
+          "authorized_ns": 1410966.141,
+          "overhead_percent": 1.4084687824767572
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1390361.328,
+          "authorized_ns": 1408694.016,
+          "overhead_percent": 1.3185556610936011
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1381026.031,
+          "authorized_ns": 1436479.156,
+          "overhead_percent": 4.015356970487116
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1409361.328,
+          "authorized_ns": 1423134.766,
+          "overhead_percent": 0.9772822431239669
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1404311.859,
+          "authorized_ns": 1429546.875,
+          "overhead_percent": 1.7969666665045292
+        }
+      ]
+    },
+    {
+      "seed": 4165342561,
+      "before": {
+        "load_average": [
+          6.45361328125,
+          10.18359375,
+          11.89306640625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          6.7373046875,
+          10.18017578125,
+          11.8818359375
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1396712.891,
+          "authorized_ns": 1328996.094,
+          "overhead_percent": -4.848297558957659
+        },
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1451256.516,
+          "authorized_ns": 1415706.391,
+          "overhead_percent": -2.449610017806114
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1383479.156,
+          "authorized_ns": 1415238.281,
+          "overhead_percent": 2.295598373294183
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1393847,
+          "authorized_ns": 1439456.375,
+          "overhead_percent": 3.272193791714595
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1454236.984,
+          "authorized_ns": 1377110.031,
+          "overhead_percent": -5.303602772352544
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1430354.812,
+          "authorized_ns": 1415571.609,
+          "overhead_percent": -1.033533978840484
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1395516.281,
+          "authorized_ns": 1366472.656,
+          "overhead_percent": -2.0812100435824266
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1332625,
+          "authorized_ns": 1343264.328,
+          "overhead_percent": 0.7983737360472754
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1403812.5,
+          "authorized_ns": 1370307.938,
+          "overhead_percent": -2.3866835492631577
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1354851.562,
+          "authorized_ns": 1365920.578,
+          "overhead_percent": 0.816991049828375
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1366507.812,
+          "authorized_ns": 1366282.547,
+          "overhead_percent": -0.01648472098159104
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1398782.562,
+          "authorized_ns": 1388343.75,
+          "overhead_percent": -0.7462783911942883
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1361757.172,
+          "authorized_ns": 1404746.75,
+          "overhead_percent": 3.1569195216252455
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1349770.188,
+          "authorized_ns": 1325018.875,
+          "overhead_percent": -1.8337427526588734
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1329990.875,
+          "authorized_ns": 1334726.562,
+          "overhead_percent": 0.35606913468484436
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1322669.922,
+          "authorized_ns": 1318744.141,
+          "overhead_percent": -0.2968073088154721
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1324089.188,
+          "authorized_ns": 1296101.562,
+          "overhead_percent": -2.113726647241543
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1297442.719,
+          "authorized_ns": 1348153.656,
+          "overhead_percent": 3.9085299302527465
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1375753.25,
+          "authorized_ns": 1356922.516,
+          "overhead_percent": -1.3687580967008395
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1367318.359,
+          "authorized_ns": 1305598.312,
+          "overhead_percent": -4.513948532450007
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1298266.266,
+          "authorized_ns": 1283208.984,
+          "overhead_percent": -1.1597992179518068
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1378725.25,
+          "authorized_ns": 1349886.062,
+          "overhead_percent": -2.0917284281259163
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1339345.703,
+          "authorized_ns": 1315922.531,
+          "overhead_percent": -1.7488518421744592
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1359228.516,
+          "authorized_ns": 1350566.406,
+          "overhead_percent": -0.6372813620399431
+        }
+      ]
+    },
+    {
+      "seed": 2231104375,
+      "before": {
+        "load_average": [
+          6.7373046875,
+          10.18017578125,
+          11.8818359375
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          6.51806640625,
+          10.0771484375,
+          11.83544921875
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1316388.672,
+          "authorized_ns": 1336641.922,
+          "overhead_percent": 1.5385463602652472
+        },
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1310682.953,
+          "authorized_ns": 1321303.375,
+          "overhead_percent": 0.8102967979930709
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1334535.156,
+          "authorized_ns": 1368134.766,
+          "overhead_percent": 2.5177013770628642
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1364277.984,
+          "authorized_ns": 1390935.547,
+          "overhead_percent": 1.9539685689159425
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1312218.75,
+          "authorized_ns": 1325485.688,
+          "overhead_percent": 1.011030973303817
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1314635.422,
+          "authorized_ns": 1308643.219,
+          "overhead_percent": -0.45580720705697964
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1323507.812,
+          "authorized_ns": 1308990.875,
+          "overhead_percent": -1.0968531404482507
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1306991.531,
+          "authorized_ns": 1322288.406,
+          "overhead_percent": 1.1703882264865184
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1317977.859,
+          "authorized_ns": 1332436.859,
+          "overhead_percent": 1.0970594006010526
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1331595.062,
+          "authorized_ns": 1379358.078,
+          "overhead_percent": 3.5869024572877217
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1363101.562,
+          "authorized_ns": 1330568.359,
+          "overhead_percent": -2.3867042564507
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1308342.453,
+          "authorized_ns": 1325865.891,
+          "overhead_percent": 1.3393617213764752
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1277410.156,
+          "authorized_ns": 1310867.188,
+          "overhead_percent": 2.6191299515548883
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1271477.875,
+          "authorized_ns": 1268787.109,
+          "overhead_percent": -0.21162507448272416
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1316186.203,
+          "authorized_ns": 1307949.219,
+          "overhead_percent": -0.6258220897032096
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1369439.453,
+          "authorized_ns": 1344936.188,
+          "overhead_percent": -1.7892915927258501
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1444426.438,
+          "authorized_ns": 1349582.031,
+          "overhead_percent": -6.56623310850809
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1371691.406,
+          "authorized_ns": 1396367.844,
+          "overhead_percent": 1.7989788294992204
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1362503.906,
+          "authorized_ns": 1358113.281,
+          "overhead_percent": -0.32224678260849293
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1321752.594,
+          "authorized_ns": 1357311.203,
+          "overhead_percent": 2.690262093028273
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1324107.422,
+          "authorized_ns": 1341449.219,
+          "overhead_percent": 1.3096971372463129
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1323518.875,
+          "authorized_ns": 1336026.688,
+          "overhead_percent": 0.9450422835866279
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1314873.047,
+          "authorized_ns": 1368938.156,
+          "overhead_percent": 4.1118120964875216
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1349994.141,
+          "authorized_ns": 1314259.766,
+          "overhead_percent": -2.6470022287304107
+        }
+      ]
+    },
+    {
+      "seed": 2028885330,
+      "before": {
+        "load_average": [
+          6.51806640625,
+          10.0771484375,
+          11.83544921875
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          8.71875,
+          10.47412109375,
+          11.96484375
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1283328.125,
+          "authorized_ns": 1285048.172,
+          "overhead_percent": 0.13403018031730163
+        },
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1294164.062,
+          "authorized_ns": 1348024.094,
+          "overhead_percent": 4.161762297491478
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1308103.516,
+          "authorized_ns": 1275187.5,
+          "overhead_percent": -2.5163158417808362
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1277096.359,
+          "authorized_ns": 1323922.531,
+          "overhead_percent": 3.6666122857531347
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1309302.094,
+          "authorized_ns": 1384979.172,
+          "overhead_percent": 5.779955469925335
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1326615.875,
+          "authorized_ns": 1362934.906,
+          "overhead_percent": 2.737720216110029
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1366378.906,
+          "authorized_ns": 1385847.656,
+          "overhead_percent": 1.4248426929389435
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1437602.219,
+          "authorized_ns": 1550993.484,
+          "overhead_percent": 7.887527126862337
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1407828.125,
+          "authorized_ns": 1425658.203,
+          "overhead_percent": 1.2664953685308733
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1602608.719,
+          "authorized_ns": 1436578.781,
+          "overhead_percent": -10.359979702568934
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1544003.906,
+          "authorized_ns": 1774128.906,
+          "overhead_percent": 14.904431206795143
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1696945.312,
+          "authorized_ns": 1388348.312,
+          "overhead_percent": -18.185441676743906
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1481238.281,
+          "authorized_ns": 1392783.203,
+          "overhead_percent": -5.971698080897758
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1365385.422,
+          "authorized_ns": 1417214.844,
+          "overhead_percent": 3.795955425104869
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1423017.578,
+          "authorized_ns": 1418077.484,
+          "overhead_percent": -0.3471562176303622
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1404908.859,
+          "authorized_ns": 1420561.203,
+          "overhead_percent": 1.1141181080700946
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1381028,
+          "authorized_ns": 1379227.219,
+          "overhead_percent": -0.1303942425497473
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1421819.656,
+          "authorized_ns": 1384158.859,
+          "overhead_percent": -2.6487745362833826
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1399801.438,
+          "authorized_ns": 1371016.266,
+          "overhead_percent": -2.0563753700044485
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1390093.094,
+          "authorized_ns": 1388998.703,
+          "overhead_percent": -0.07872789273781766
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1410781.25,
+          "authorized_ns": 1394649.078,
+          "overhead_percent": -1.1434920899324408
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1415121.75,
+          "authorized_ns": 1401549.484,
+          "overhead_percent": -0.9590882197945239
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1376789.062,
+          "authorized_ns": 1356406.25,
+          "overhead_percent": -1.4804600474084717
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1423602.859,
+          "authorized_ns": 1391767.578,
+          "overhead_percent": -2.2362473353251366
+        }
+      ]
+    },
+    {
+      "seed": 2698510520,
+      "before": {
+        "load_average": [
+          8.71875,
+          10.47412109375,
+          11.96484375
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          8.6611328125,
+          10.4326171875,
+          11.94140625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1460745.453,
+          "authorized_ns": 1421891.922,
+          "overhead_percent": -2.6598426796540564
+        },
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1418523.438,
+          "authorized_ns": 1443536.469,
+          "overhead_percent": 1.763314607988864
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1440534.5,
+          "authorized_ns": 1477236.969,
+          "overhead_percent": 2.547836861942576
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1434594.406,
+          "authorized_ns": 1447281.25,
+          "overhead_percent": 0.8843505834777332
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1421024.094,
+          "authorized_ns": 1452156.25,
+          "overhead_percent": 2.190825344302705
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1447669.266,
+          "authorized_ns": 1407628.266,
+          "overhead_percent": -2.765894181799944
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1448324.875,
+          "authorized_ns": 1422671.875,
+          "overhead_percent": -1.7712186293838306
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1394829.438,
+          "authorized_ns": 1391062.5,
+          "overhead_percent": -0.27006441772561285
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1396429.688,
+          "authorized_ns": 1415807.281,
+          "overhead_percent": 1.3876526091158192
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1305196.625,
+          "authorized_ns": 1313541.672,
+          "overhead_percent": 0.6393708687378874
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1340417.969,
+          "authorized_ns": 1315649.094,
+          "overhead_percent": -1.8478471322253665
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1309961.578,
+          "authorized_ns": 1299667.969,
+          "overhead_percent": -0.7857947265686893
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1312851.562,
+          "authorized_ns": 1286186.859,
+          "overhead_percent": -2.031052387931731
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1300208.328,
+          "authorized_ns": 1359299.484,
+          "overhead_percent": 4.544745232550151
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1295837.234,
+          "authorized_ns": 1270459.641,
+          "overhead_percent": -1.9583935647275785
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1279692.719,
+          "authorized_ns": 1267655.594,
+          "overhead_percent": -0.9406262004371113
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1273052.734,
+          "authorized_ns": 1272842.438,
+          "overhead_percent": -0.016519032902828634
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1276528.641,
+          "authorized_ns": 1300445.969,
+          "overhead_percent": 1.873622512790929
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1295924.484,
+          "authorized_ns": 1291961.578,
+          "overhead_percent": -0.3057976023238651
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1302427.734,
+          "authorized_ns": 1292421.875,
+          "overhead_percent": -0.7682467701505491
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1306396.484,
+          "authorized_ns": 1312289.719,
+          "overhead_percent": 0.4511061589783205
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1362544.266,
+          "authorized_ns": 1380753.25,
+          "overhead_percent": 1.3363957747556832
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1280177.734,
+          "authorized_ns": 1275068.359,
+          "overhead_percent": -0.39911450295541107
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1323177.094,
+          "authorized_ns": 1264313.797,
+          "overhead_percent": -4.448633313478445
+        }
+      ]
+    },
+    {
+      "seed": 129823734,
+      "before": {
+        "load_average": [
+          8.6611328125,
+          10.4326171875,
+          11.94140625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          8.28759765625,
+          10.32568359375,
+          11.89453125
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1303514.969,
+          "authorized_ns": 1273792.328,
+          "overhead_percent": -2.280191766635564
+        },
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1330222,
+          "authorized_ns": 1323400.391,
+          "overhead_percent": -0.5128173342494713
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1307404.953,
+          "authorized_ns": 1304126.312,
+          "overhead_percent": -0.25077471157477493
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1324639.969,
+          "authorized_ns": 1314054.047,
+          "overhead_percent": -0.7991546569436236
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1290992.844,
+          "authorized_ns": 1307574.219,
+          "overhead_percent": 1.284389381169948
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1257327.469,
+          "authorized_ns": 1259332.672,
+          "overhead_percent": 0.15948136419821068
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1309326.828,
+          "authorized_ns": 1278801.438,
+          "overhead_percent": -2.331380473325173
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1256715.5,
+          "authorized_ns": 1255958.328,
+          "overhead_percent": -0.06025007251044823
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1259361.984,
+          "authorized_ns": 1267160.156,
+          "overhead_percent": 0.6192160871198782
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1257205.734,
+          "authorized_ns": 1256339.188,
+          "overhead_percent": -0.06892634805624187
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1302113.938,
+          "authorized_ns": 1261846.359,
+          "overhead_percent": -3.0924773804241523
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1274560.547,
+          "authorized_ns": 1277005.859,
+          "overhead_percent": 0.1918553030497927
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1332415.359,
+          "authorized_ns": 1306385.406,
+          "overhead_percent": -1.9535914851308789
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1280037.766,
+          "authorized_ns": 1274634.125,
+          "overhead_percent": -0.42214699780975806
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1298131.516,
+          "authorized_ns": 1277504.562,
+          "overhead_percent": -1.58897259220383
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1276081.375,
+          "authorized_ns": 1273981.125,
+          "overhead_percent": -0.16458589876370278
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1302768.875,
+          "authorized_ns": 1322727.859,
+          "overhead_percent": 1.5320433565009672
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1266165.375,
+          "authorized_ns": 1320899.094,
+          "overhead_percent": 4.322793853054141
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1280468.75,
+          "authorized_ns": 1258761.719,
+          "overhead_percent": -1.6952409810860214
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1315623.703,
+          "authorized_ns": 1283524.094,
+          "overhead_percent": -2.4398776737454386
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1307742.844,
+          "authorized_ns": 1285093.094,
+          "overhead_percent": -1.7319727730813694
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1271414.719,
+          "authorized_ns": 1281084.641,
+          "overhead_percent": 0.7605639493937666
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1282639.969,
+          "authorized_ns": 1293369.141,
+          "overhead_percent": 0.8364913194124801
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1303156.25,
+          "authorized_ns": 1284502.594,
+          "overhead_percent": -1.4314212896573197
+        }
+      ]
+    },
+    {
+      "seed": 3202398167,
+      "before": {
+        "load_average": [
+          8.28759765625,
+          10.32568359375,
+          11.89453125
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          8.42431640625,
+          10.31982421875,
+          11.88330078125
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1270949.875,
+          "authorized_ns": 1258037.109,
+          "overhead_percent": -1.0159933333326876
+        },
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1282094.406,
+          "authorized_ns": 1304359.375,
+          "overhead_percent": 1.7366091682331275
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1273092.453,
+          "authorized_ns": 1276646.484,
+          "overhead_percent": 0.279165192726194
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1291917.969,
+          "authorized_ns": 1275848.312,
+          "overhead_percent": -1.243860476098091
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1279412.109,
+          "authorized_ns": 1311059.25,
+          "overhead_percent": 2.4735689757333645
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1310730.469,
+          "authorized_ns": 1312128.25,
+          "overhead_percent": 0.10664137540545848
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1378802.734,
+          "authorized_ns": 1448295.562,
+          "overhead_percent": 5.040084871198114
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1331880.219,
+          "authorized_ns": 1352261.719,
+          "overhead_percent": 1.5302802541284688
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1263861.328,
+          "authorized_ns": 1287339.188,
+          "overhead_percent": 1.8576294313200181
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1313923.828,
+          "authorized_ns": 1273806.641,
+          "overhead_percent": -3.0532353660915557
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1341594.391,
+          "authorized_ns": 1351024.734,
+          "overhead_percent": 0.7029205744495393
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1339785.797,
+          "authorized_ns": 1323189.453,
+          "overhead_percent": -1.2387311492002673
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1412646.484,
+          "authorized_ns": 1353347,
+          "overhead_percent": -4.1977582269620335
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1384264.969,
+          "authorized_ns": 1408161.453,
+          "overhead_percent": 1.726294064731193
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1391038.422,
+          "authorized_ns": 1420209.641,
+          "overhead_percent": 2.0970821897254632
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1392984.375,
+          "authorized_ns": 1377628.906,
+          "overhead_percent": -1.1023432333905459
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1419958.984,
+          "authorized_ns": 1398399.078,
+          "overhead_percent": -1.5183470961440126
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1391959.625,
+          "authorized_ns": 1375669.922,
+          "overhead_percent": -1.170271228233366
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1378095.703,
+          "authorized_ns": 1334371.094,
+          "overhead_percent": -3.1728281936308944
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1347886.062,
+          "authorized_ns": 1382763.672,
+          "overhead_percent": 2.5875785040946564
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1408462.25,
+          "authorized_ns": 1418442.062,
+          "overhead_percent": 0.70856084357247
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1434852.859,
+          "authorized_ns": 1467365.234,
+          "overhead_percent": 2.2659030712500305
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1383042.312,
+          "authorized_ns": 1424179.688,
+          "overhead_percent": 2.9744119643390965
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1353266.922,
+          "authorized_ns": 1369421.875,
+          "overhead_percent": 1.1937743203036755
+        }
+      ]
+    },
+    {
+      "seed": 2263601754,
+      "before": {
+        "load_average": [
+          8.42431640625,
+          10.31982421875,
+          11.88330078125
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          8.42431640625,
+          10.31982421875,
+          11.88330078125
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1408845.047,
+          "authorized_ns": 1386459.641,
+          "overhead_percent": -1.5889189551162919
+        },
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1375992.188,
+          "authorized_ns": 1353804.047,
+          "overhead_percent": -1.6125194018906774
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1328981.766,
+          "authorized_ns": 1277800.781,
+          "overhead_percent": -3.851142755257342
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1299839.844,
+          "authorized_ns": 1331201.172,
+          "overhead_percent": 2.4127070842429044
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1282936.188,
+          "authorized_ns": 1325101.562,
+          "overhead_percent": 3.2866306519681476
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1298541.016,
+          "authorized_ns": 1290653,
+          "overhead_percent": -0.6074522023415296
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1337792.969,
+          "authorized_ns": 1305256.5,
+          "overhead_percent": -2.432100463520981
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1281218.094,
+          "authorized_ns": 1291291.656,
+          "overhead_percent": 0.7862488086278763
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1274856.766,
+          "authorized_ns": 1264992.828,
+          "overhead_percent": -0.7737291171108773
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1300375,
+          "authorized_ns": 1292162.109,
+          "overhead_percent": -0.6315786600019302
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1268046.234,
+          "authorized_ns": 1290677.734,
+          "overhead_percent": 1.7847535360449696
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1289509.766,
+          "authorized_ns": 1284192.062,
+          "overhead_percent": -0.4123818322443129
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1275111.328,
+          "authorized_ns": 1301398.438,
+          "overhead_percent": 2.0615541108266244
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1304348.297,
+          "authorized_ns": 1361946.609,
+          "overhead_percent": 4.415868992390748
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1260895.828,
+          "authorized_ns": 1268852.859,
+          "overhead_percent": 0.6310617279637665
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1259800.781,
+          "authorized_ns": 1260466.797,
+          "overhead_percent": 0.052866771480442054
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1263382.812,
+          "authorized_ns": 1260231.766,
+          "overhead_percent": -0.24941339790839345
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1269261.719,
+          "authorized_ns": 1266209.641,
+          "overhead_percent": -0.24046088795655063
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1357432.953,
+          "authorized_ns": 1266238.938,
+          "overhead_percent": -6.718122968685581
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1306209.641,
+          "authorized_ns": 1279742.188,
+          "overhead_percent": -2.026279103233164
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1270218.75,
+          "authorized_ns": 1287690.766,
+          "overhead_percent": 1.3755123674563885
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1355677.078,
+          "authorized_ns": 1315146.484,
+          "overhead_percent": -2.9896938332684586
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1310115.234,
+          "authorized_ns": 1304936.188,
+          "overhead_percent": -0.3953122493040029
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1299236.984,
+          "authorized_ns": 1309955.078,
+          "overhead_percent": 0.824952963315595
+        }
+      ]
+    },
+    {
+      "seed": 1405873797,
+      "before": {
+        "load_average": [
+          8.42431640625,
+          10.31982421875,
+          11.88330078125
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          8.31005859375,
+          10.2646484375,
+          11.8544921875
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1278421.875,
+          "authorized_ns": 1282456.375,
+          "overhead_percent": 0.31558439971155483
+        },
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1306777.344,
+          "authorized_ns": 1305171.219,
+          "overhead_percent": -0.12290731909108121
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1364392.578,
+          "authorized_ns": 1316882.812,
+          "overhead_percent": -3.482118472796325
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1268850.922,
+          "authorized_ns": 1283645.188,
+          "overhead_percent": 1.165957776716664
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1269397.141,
+          "authorized_ns": 1258382.812,
+          "overhead_percent": -0.867681881757143
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1268432.281,
+          "authorized_ns": 1297852.219,
+          "overhead_percent": 2.319393667339198
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1293744.797,
+          "authorized_ns": 1358085.297,
+          "overhead_percent": 4.97319874438884
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1365225.266,
+          "authorized_ns": 1465171.875,
+          "overhead_percent": 7.320887731065473
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1353820.312,
+          "authorized_ns": 1317772.141,
+          "overhead_percent": -2.662699819206127
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1413078.125,
+          "authorized_ns": 1329295.562,
+          "overhead_percent": -5.9290821588509175
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1309923.172,
+          "authorized_ns": 1269574.219,
+          "overhead_percent": -3.080253396723631
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1273003.906,
+          "authorized_ns": 1277628.906,
+          "overhead_percent": 0.3633138891562915
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1301806.641,
+          "authorized_ns": 1277291.672,
+          "overhead_percent": -1.8831497879876036
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1286204.422,
+          "authorized_ns": 1313986.984,
+          "overhead_percent": 2.160042488176117
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1271507.812,
+          "authorized_ns": 1292309.906,
+          "overhead_percent": 1.6360177895627492
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1273315.75,
+          "authorized_ns": 1307921.875,
+          "overhead_percent": 2.7177960376285393
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1305217.438,
+          "authorized_ns": 1299107.422,
+          "overhead_percent": -0.46812246160015114
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1354445.312,
+          "authorized_ns": 1330204.438,
+          "overhead_percent": -1.7897270406735943
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1335658.859,
+          "authorized_ns": 1264858.078,
+          "overhead_percent": -5.3008131921505885
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1270138.016,
+          "authorized_ns": 1281407.547,
+          "overhead_percent": 0.8872682226684914
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1266198.578,
+          "authorized_ns": 1278222.656,
+          "overhead_percent": 0.949620241952287
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1289407.547,
+          "authorized_ns": 1305656.906,
+          "overhead_percent": 1.260219008164376
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1279351.562,
+          "authorized_ns": 1317346.344,
+          "overhead_percent": 2.9698468449597337
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1280614.578,
+          "authorized_ns": 1290457.031,
+          "overhead_percent": 0.7685726188882969
+        }
+      ]
+    },
+    {
+      "seed": 776607270,
+      "before": {
+        "load_average": [
+          8.31005859375,
+          10.2646484375,
+          11.8544921875
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          9.88671875,
+          10.55908203125,
+          11.94873046875
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1296948.578,
+          "authorized_ns": 1299789.719,
+          "overhead_percent": 0.21906350399654162
+        },
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1309246.094,
+          "authorized_ns": 1334749.344,
+          "overhead_percent": 1.9479340146116186
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1329202.469,
+          "authorized_ns": 1315641.281,
+          "overhead_percent": -1.0202499857077885
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1270386.719,
+          "authorized_ns": 1297189.453,
+          "overhead_percent": 2.1098090525614177
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1269371.734,
+          "authorized_ns": 1269226.562,
+          "overhead_percent": -0.011436523763019846
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1285457.031,
+          "authorized_ns": 1330742.188,
+          "overhead_percent": 3.5228837610208785
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1269080.078,
+          "authorized_ns": 1295755.203,
+          "overhead_percent": 2.101926069317739
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1322753.906,
+          "authorized_ns": 1285307.938,
+          "overhead_percent": -2.8309096522146193
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1297794.922,
+          "authorized_ns": 1293278,
+          "overhead_percent": -0.3480458987340729
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1313487.625,
+          "authorized_ns": 1336815.109,
+          "overhead_percent": 1.7759957197921894
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1268348.969,
+          "authorized_ns": 1264538.422,
+          "overhead_percent": -0.3004336419340725
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1257185.547,
+          "authorized_ns": 1266352.859,
+          "overhead_percent": 0.7291932381720212
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1277806.641,
+          "authorized_ns": 1300183.594,
+          "overhead_percent": 1.751200242822959
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1295899.094,
+          "authorized_ns": 1288535.812,
+          "overhead_percent": -0.5681987150150891
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1267016.281,
+          "authorized_ns": 1296151.031,
+          "overhead_percent": 2.2994771603885855
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1294016.281,
+          "authorized_ns": 1327059.25,
+          "overhead_percent": 2.553520344772231
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1267618.484,
+          "authorized_ns": 1294492.844,
+          "overhead_percent": 2.120066908080842
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1260589.203,
+          "authorized_ns": 1261688.797,
+          "overhead_percent": 0.08722857512846183
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1262003.906,
+          "authorized_ns": 1264317.047,
+          "overhead_percent": 0.18329111257124886
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1265717.453,
+          "authorized_ns": 1267408.844,
+          "overhead_percent": 0.1336310087208803
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1312459.641,
+          "authorized_ns": 1269466.156,
+          "overhead_percent": -3.275794824993028
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1302936.859,
+          "authorized_ns": 1288205.719,
+          "overhead_percent": -1.1306104281450735
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1291013.672,
+          "authorized_ns": 1302966.156,
+          "overhead_percent": 0.9258216438160272
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1289397.797,
+          "authorized_ns": 1262138.031,
+          "overhead_percent": -2.1141470897053205
+        }
+      ]
+    },
+    {
+      "seed": 3027400683,
+      "before": {
+        "load_average": [
+          9.88671875,
+          10.55908203125,
+          11.94873046875
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          9.5751953125,
+          10.48291015625,
+          11.91357421875
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1301615.891,
+          "authorized_ns": 1275356.125,
+          "overhead_percent": -2.017474293420418
+        },
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1281671.219,
+          "authorized_ns": 1287936.188,
+          "overhead_percent": 0.4888124900618518
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1370628.25,
+          "authorized_ns": 1277539.719,
+          "overhead_percent": -6.791668784004701
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1338592.453,
+          "authorized_ns": 1377381.5,
+          "overhead_percent": 2.897748819147128
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1370106.766,
+          "authorized_ns": 1343330.078,
+          "overhead_percent": -1.9543504684802149
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1275901.688,
+          "authorized_ns": 1372981.781,
+          "overhead_percent": 7.608743989685807
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1260813.156,
+          "authorized_ns": 1284396.484,
+          "overhead_percent": 1.8704855582899693
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1302444.672,
+          "authorized_ns": 1271466.141,
+          "overhead_percent": -2.3784911302550893
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1271759.766,
+          "authorized_ns": 1286876.953,
+          "overhead_percent": 1.1886825958920877
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1291944.016,
+          "authorized_ns": 1298014.984,
+          "overhead_percent": 0.46990952586292156
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1289430.344,
+          "authorized_ns": 1306982.422,
+          "overhead_percent": 1.3612273110892525
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1335039.719,
+          "authorized_ns": 1311440.094,
+          "overhead_percent": -1.7677095792833164
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1291598.297,
+          "authorized_ns": 1263034.5,
+          "overhead_percent": -2.2115077935876193
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1268170.562,
+          "authorized_ns": 1257576.828,
+          "overhead_percent": -0.8353556152015384
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1281281.25,
+          "authorized_ns": 1300003.25,
+          "overhead_percent": 1.4611936294236738
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1351212.25,
+          "authorized_ns": 1323142.578,
+          "overhead_percent": -2.077369562035869
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1283688.797,
+          "authorized_ns": 1306950.516,
+          "overhead_percent": 1.81209955671211
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1281388.672,
+          "authorized_ns": 1284206.375,
+          "overhead_percent": 0.21989448335000272
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1323537.109,
+          "authorized_ns": 1281824.219,
+          "overhead_percent": -3.1516222489232804
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1318238.281,
+          "authorized_ns": 1267524.094,
+          "overhead_percent": -3.847118364786728
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1262350.922,
+          "authorized_ns": 1263055.328,
+          "overhead_percent": 0.055801123738552505
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1266847.656,
+          "authorized_ns": 1275679.031,
+          "overhead_percent": 0.6971142077086601
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1317550.781,
+          "authorized_ns": 1282817.703,
+          "overhead_percent": -2.636185147538539
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1313170.578,
+          "authorized_ns": 1377367.188,
+          "overhead_percent": 4.888672581879927
+        }
+      ]
+    },
+    {
+      "seed": 3186264211,
+      "before": {
+        "load_average": [
+          9.5751953125,
+          10.48291015625,
+          11.91357421875
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          9.44873046875,
+          10.44140625,
+          11.890625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1361341.797,
+          "authorized_ns": 1295654.297,
+          "overhead_percent": -4.825202615886481
+        },
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1336076.172,
+          "authorized_ns": 1317771.484,
+          "overhead_percent": -1.3700332648399427
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1316528.641,
+          "authorized_ns": 1281473.312,
+          "overhead_percent": -2.66270918142526
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1359168.625,
+          "authorized_ns": 1319162.109,
+          "overhead_percent": -2.9434549373886565
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1389893.875,
+          "authorized_ns": 1356960.297,
+          "overhead_percent": -2.369503067275547
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1421609.375,
+          "authorized_ns": 1398721.359,
+          "overhead_percent": -1.6100073903916212
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1384751.312,
+          "authorized_ns": 1409040.375,
+          "overhead_percent": 1.7540379120435157
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1400654.953,
+          "authorized_ns": 1382789.062,
+          "overhead_percent": -1.2755383445247515
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1364272.125,
+          "authorized_ns": 1407070.312,
+          "overhead_percent": 3.1370711323446487
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1398429.047,
+          "authorized_ns": 1391556,
+          "overhead_percent": -0.49148342668828837
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1401364.594,
+          "authorized_ns": 1398885.406,
+          "overhead_percent": -0.17691241883909248
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1414029.953,
+          "authorized_ns": 1397108.078,
+          "overhead_percent": -1.196712627204155
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1386572.906,
+          "authorized_ns": 1384511.719,
+          "overhead_percent": -0.14865334459376323
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1403636.062,
+          "authorized_ns": 1401659.5,
+          "overhead_percent": -0.14081727119376053
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1382888.016,
+          "authorized_ns": 1365000.656,
+          "overhead_percent": -1.2934785603059384
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1357585.938,
+          "authorized_ns": 1389491.547,
+          "overhead_percent": 2.3501723247814077
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1384026.688,
+          "authorized_ns": 1386933.594,
+          "overhead_percent": 0.21003251058695493
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1342304.031,
+          "authorized_ns": 1368904.297,
+          "overhead_percent": 1.981687113029329
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1336044.922,
+          "authorized_ns": 1424874.359,
+          "overhead_percent": 6.6486863979862365
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1318028.656,
+          "authorized_ns": 1297701.828,
+          "overhead_percent": -1.5422144205641586
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1386444,
+          "authorized_ns": 1381918.609,
+          "overhead_percent": -0.32640272524531166
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1354628.906,
+          "authorized_ns": 1351531.25,
+          "overhead_percent": -0.2286719252984848
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1308216.156,
+          "authorized_ns": 1290595.703,
+          "overhead_percent": -1.346906848626317
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1320417.328,
+          "authorized_ns": 1307447.266,
+          "overhead_percent": -0.982269902474342
+        }
+      ]
+    },
+    {
+      "seed": 1850247184,
+      "before": {
+        "load_average": [
+          9.44873046875,
+          10.44140625,
+          11.890625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          9.57275390625,
+          10.4501953125,
+          11.88525390625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1333488.281,
+          "authorized_ns": 1387819.656,
+          "overhead_percent": 4.074379638286452
+        },
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1731067.703,
+          "authorized_ns": 1417042.969,
+          "overhead_percent": -18.140522953307038
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1392060.547,
+          "authorized_ns": 1402477.219,
+          "overhead_percent": 0.748291589934702
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1372055.984,
+          "authorized_ns": 1421630.203,
+          "overhead_percent": 3.61313383550681
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1356625.656,
+          "authorized_ns": 1428496.75,
+          "overhead_percent": 5.297783783030563
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1422414.062,
+          "authorized_ns": 1428883.469,
+          "overhead_percent": 0.4548188303835854
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1416430.344,
+          "authorized_ns": 1384264.984,
+          "overhead_percent": -2.2708748182536875
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1407890.625,
+          "authorized_ns": 1401137.375,
+          "overhead_percent": -0.47967149436768386
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1940735.016,
+          "authorized_ns": 1321285.812,
+          "overhead_percent": -31.91827832718406
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1500919.922,
+          "authorized_ns": 1330868.5,
+          "overhead_percent": -11.329813103779962
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1404675.781,
+          "authorized_ns": 1359745.453,
+          "overhead_percent": -3.1986262316001324
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1434401.703,
+          "authorized_ns": 1432046.875,
+          "overhead_percent": -0.1641679590225653
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1401588.547,
+          "authorized_ns": 1376248.047,
+          "overhead_percent": -1.8079842371885424
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1378474.609,
+          "authorized_ns": 1397029.297,
+          "overhead_percent": 1.346030451258029
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1430917.328,
+          "authorized_ns": 1376284.516,
+          "overhead_percent": -3.818027144612224
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1421261.062,
+          "authorized_ns": 1385008.453,
+          "overhead_percent": -2.550735397547954
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1380095.703,
+          "authorized_ns": 1333145.188,
+          "overhead_percent": -3.401975304896654
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1316693.359,
+          "authorized_ns": 1321852.219,
+          "overhead_percent": 0.39180420898592416
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1409335.281,
+          "authorized_ns": 1338554.047,
+          "overhead_percent": -5.022313352559859
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1275527.344,
+          "authorized_ns": 1294045.562,
+          "overhead_percent": 1.4518087822349202
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1325429.688,
+          "authorized_ns": 1260716.141,
+          "overhead_percent": -4.882457936916229
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1329326.828,
+          "authorized_ns": 1348166.016,
+          "overhead_percent": 1.4171976073291237
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1361164.719,
+          "authorized_ns": 1311735.016,
+          "overhead_percent": -3.6314269911663755
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1294090.5,
+          "authorized_ns": 1329760.406,
+          "overhead_percent": 2.7563687392806013
+        }
+      ]
+    },
+    {
+      "seed": 2033123824,
+      "before": {
+        "load_average": [
+          9.57275390625,
+          10.4501953125,
+          11.88525390625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          9.52685546875,
+          10.42578125,
+          11.8681640625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1388690.766,
+          "authorized_ns": 1311169.922,
+          "overhead_percent": -5.582297074192544
+        },
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1293908.859,
+          "authorized_ns": 1308949.875,
+          "overhead_percent": 1.162447872226835
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1273904.953,
+          "authorized_ns": 1306677.078,
+          "overhead_percent": 2.5725722254884786
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1326302.094,
+          "authorized_ns": 1311085.938,
+          "overhead_percent": -1.1472617037125765
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1330367.188,
+          "authorized_ns": 1299229.812,
+          "overhead_percent": -2.340509919431366
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1561535.156,
+          "authorized_ns": 1307127.609,
+          "overhead_percent": -16.292143409161895
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1365500.656,
+          "authorized_ns": 1476468.75,
+          "overhead_percent": 8.126550032210321
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1390200.516,
+          "authorized_ns": 1378072.922,
+          "overhead_percent": -0.8723629332907046
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1314345.703,
+          "authorized_ns": 1341249.344,
+          "overhead_percent": 2.0469227341476826
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1313453.125,
+          "authorized_ns": 1348985.031,
+          "overhead_percent": 2.7052283270482036
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1338550.781,
+          "authorized_ns": 1622177.094,
+          "overhead_percent": 21.189058870677258
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1352986.328,
+          "authorized_ns": 1372174.484,
+          "overhead_percent": 1.4182076790357545
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1409319.656,
+          "authorized_ns": 1394757.172,
+          "overhead_percent": -1.0332988643138585
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1420331.391,
+          "authorized_ns": 1413871.75,
+          "overhead_percent": -0.45479815773501464
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1416304.688,
+          "authorized_ns": 1375411.453,
+          "overhead_percent": -2.8873190455753206
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1421567.703,
+          "authorized_ns": 1445766.266,
+          "overhead_percent": 1.702244849044665
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1403689.453,
+          "authorized_ns": 1367889.312,
+          "overhead_percent": -2.550431715753587
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1357264.984,
+          "authorized_ns": 1404305.344,
+          "overhead_percent": 3.465819906542289
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1332107.422,
+          "authorized_ns": 1385126.953,
+          "overhead_percent": 3.980124284601416
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1336777.984,
+          "authorized_ns": 1399803.391,
+          "overhead_percent": 4.71472508930848
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1279587.891,
+          "authorized_ns": 1278621.094,
+          "overhead_percent": -0.07555534143453002
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1297609.375,
+          "authorized_ns": 1281084.625,
+          "overhead_percent": -1.2734764651342045
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1318639.984,
+          "authorized_ns": 1339216.797,
+          "overhead_percent": 1.5604572324268373
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1353103.516,
+          "authorized_ns": 1376476.562,
+          "overhead_percent": 1.7273656984570174
+        }
+      ]
+    },
+    {
+      "seed": 2219228440,
+      "before": {
+        "load_average": [
+          9.52685546875,
+          10.42578125,
+          11.8681640625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          9.52685546875,
+          10.42578125,
+          11.8681640625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1315654.297,
+          "authorized_ns": 1356162.75,
+          "overhead_percent": 3.078958742609572
+        },
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1342794.922,
+          "authorized_ns": 1395266.938,
+          "overhead_percent": 3.907671613908592
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1412665.359,
+          "authorized_ns": 1359914.719,
+          "overhead_percent": -3.734121436752802
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1424875,
+          "authorized_ns": 1657371.75,
+          "overhead_percent": 16.31699271865954
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1390389.969,
+          "authorized_ns": 1362583.328,
+          "overhead_percent": -1.9999166866831786
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1319702.469,
+          "authorized_ns": 1307725.906,
+          "overhead_percent": -0.9075199358439701
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1308706.375,
+          "authorized_ns": 1284330.734,
+          "overhead_percent": -1.8625752472551382
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1311789.062,
+          "authorized_ns": 1306755.203,
+          "overhead_percent": -0.3837399735842517
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1364202.469,
+          "authorized_ns": 1357510.406,
+          "overhead_percent": -0.4905476387904173
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1336847.016,
+          "authorized_ns": 1311735.031,
+          "overhead_percent": -1.8784486705994308
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1405083.344,
+          "authorized_ns": 1375049.469,
+          "overhead_percent": -2.1375155522447065
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1358673.172,
+          "authorized_ns": 1375105.469,
+          "overhead_percent": 1.2094370698297663
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1336474.609,
+          "authorized_ns": 1282606.125,
+          "overhead_percent": -4.030640285811815
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1306557.281,
+          "authorized_ns": 1307539.062,
+          "overhead_percent": 0.07514259147127778
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1293297.516,
+          "authorized_ns": 1278558.594,
+          "overhead_percent": -1.1396389320831313
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1292641.281,
+          "authorized_ns": 1380163.422,
+          "overhead_percent": 6.770798850883986
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1305887.375,
+          "authorized_ns": 1320194,
+          "overhead_percent": 1.095548151692638
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1359252.594,
+          "authorized_ns": 1283871.094,
+          "overhead_percent": -5.545805123547187
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1270896.484,
+          "authorized_ns": 1267220.047,
+          "overhead_percent": -0.2892790283303581
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1331177.734,
+          "authorized_ns": 1296567.703,
+          "overhead_percent": -2.5999556720350037
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1275017.578,
+          "authorized_ns": 1316453.125,
+          "overhead_percent": 3.2498020195922406
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1272300.781,
+          "authorized_ns": 1296858.719,
+          "overhead_percent": 1.9301990823819226
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1281665.359,
+          "authorized_ns": 1285458.328,
+          "overhead_percent": 0.29594066605338476
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1280259.109,
+          "authorized_ns": 1302033.859,
+          "overhead_percent": 1.7008080510364953
+        }
+      ]
+    },
+    {
+      "seed": 455897117,
+      "before": {
+        "load_average": [
+          9.52685546875,
+          10.42578125,
+          11.8681640625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          9.484375,
+          10.40185546875,
+          11.85107421875
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1281779.953,
+          "authorized_ns": 1280194.672,
+          "overhead_percent": -0.12367809281847997
+        },
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1279774.094,
+          "authorized_ns": 1267659.5,
+          "overhead_percent": -0.9466197242776864
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1274888.672,
+          "authorized_ns": 1299979.812,
+          "overhead_percent": 1.968104396177428
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1288479.172,
+          "authorized_ns": 1276967.438,
+          "overhead_percent": -0.8934357846181684
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1280817.719,
+          "authorized_ns": 1287795.578,
+          "overhead_percent": 0.5447971945178764
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1290397.781,
+          "authorized_ns": 1297198.578,
+          "overhead_percent": 0.5270310519853494
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1351954.438,
+          "authorized_ns": 1322713.547,
+          "overhead_percent": -2.1628606836231357
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1270240.891,
+          "authorized_ns": 1279753.266,
+          "overhead_percent": 0.7488638625474664
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1260224.609,
+          "authorized_ns": 1278042.328,
+          "overhead_percent": 1.4138526475957702
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1321204.422,
+          "authorized_ns": 1327152.984,
+          "overhead_percent": 0.45023782095696685
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1297102.219,
+          "authorized_ns": 1330113.922,
+          "overhead_percent": 2.5450348103983833
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1261330.734,
+          "authorized_ns": 1278588.547,
+          "overhead_percent": 1.3682226663320307
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1299383.469,
+          "authorized_ns": 1284887.375,
+          "overhead_percent": -1.1156132385735318
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1301942.047,
+          "authorized_ns": 1281022.141,
+          "overhead_percent": -1.6068231338103423
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1313041.016,
+          "authorized_ns": 1327388.672,
+          "overhead_percent": 1.0927043272195736
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1292781.25,
+          "authorized_ns": 1301427.734,
+          "overhead_percent": 0.668828078996353
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1300910.156,
+          "authorized_ns": 1312522.781,
+          "overhead_percent": 0.8926538813184504
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1263901.703,
+          "authorized_ns": 1267526.047,
+          "overhead_percent": 0.2867583761773096
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1267568.359,
+          "authorized_ns": 1261439.453,
+          "overhead_percent": -0.48351680258373886
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1268986.984,
+          "authorized_ns": 1269762.359,
+          "overhead_percent": 0.061101887550951695
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1264380.219,
+          "authorized_ns": 1270220.047,
+          "overhead_percent": 0.46187277467997223
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1262466.141,
+          "authorized_ns": 1264375,
+          "overhead_percent": 0.15120080753119325
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1265673.188,
+          "authorized_ns": 1263387.359,
+          "overhead_percent": -0.18060183479213787
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1264320.969,
+          "authorized_ns": 1264330.719,
+          "overhead_percent": 0.0007711649366859419
+        }
+      ]
+    },
+    {
+      "seed": 4173673013,
+      "before": {
+        "load_average": [
+          9.484375,
+          10.40185546875,
+          11.85107421875
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          8.96484375,
+          10.27880859375,
+          11.798828125
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1299921.875,
+          "authorized_ns": 1313652.344,
+          "overhead_percent": 1.056253399843743
+        },
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1295923.828,
+          "authorized_ns": 1275707.688,
+          "overhead_percent": -1.5599790329651975
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1306522.781,
+          "authorized_ns": 1270447.922,
+          "overhead_percent": -2.7611350926761924
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1273522.781,
+          "authorized_ns": 1267260.422,
+          "overhead_percent": -0.491735137637872
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1262359.375,
+          "authorized_ns": 1262731.766,
+          "overhead_percent": 0.029499602678528802
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1260699.859,
+          "authorized_ns": 1263761.062,
+          "overhead_percent": 0.24281774747147988
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1336504.562,
+          "authorized_ns": 1302446.609,
+          "overhead_percent": -2.5482855777936297
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1327723.953,
+          "authorized_ns": 1266502.594,
+          "overhead_percent": -4.611000566922807
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1264215.484,
+          "authorized_ns": 1265054.688,
+          "overhead_percent": 0.0663814049599365
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1267845.047,
+          "authorized_ns": 1269574.875,
+          "overhead_percent": 0.13643843970467806
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1269715.5,
+          "authorized_ns": 1270313.141,
+          "overhead_percent": 0.04706889062944253
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1271169.266,
+          "authorized_ns": 1293728.516,
+          "overhead_percent": 1.7746849773191409
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1341244.781,
+          "authorized_ns": 1286048.172,
+          "overhead_percent": -4.115327029183047
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1265598.969,
+          "authorized_ns": 1285257.812,
+          "overhead_percent": 1.5533232470577252
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1260936.203,
+          "authorized_ns": 1258664.719,
+          "overhead_percent": -0.18014265865280432
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1258953.766,
+          "authorized_ns": 1265735.016,
+          "overhead_percent": 0.5386417025897261
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1258457.031,
+          "authorized_ns": 1263211.594,
+          "overhead_percent": 0.37780892655683296
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1260500.656,
+          "authorized_ns": 1267819.016,
+          "overhead_percent": 0.5805915264831096
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1263204.422,
+          "authorized_ns": 1265677.094,
+          "overhead_percent": 0.1957459898759062
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1287841.797,
+          "authorized_ns": 1263934.891,
+          "overhead_percent": -1.8563542552890056
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1326041.672,
+          "authorized_ns": 1329162.109,
+          "overhead_percent": 0.23531967855079383
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1316658.859,
+          "authorized_ns": 1263635.422,
+          "overhead_percent": -4.027120361326631
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1263356.125,
+          "authorized_ns": 1273839.844,
+          "overhead_percent": 0.8298308602414206
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1289395.188,
+          "authorized_ns": 1306705.734,
+          "overhead_percent": 1.342532232251492
+        }
+      ]
+    },
+    {
+      "seed": 3587764631,
+      "before": {
+        "load_average": [
+          8.96484375,
+          10.27880859375,
+          11.798828125
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          8.40673828125,
+          10.14111328125,
+          11.7412109375
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1262788.422,
+          "authorized_ns": 1266791.016,
+          "overhead_percent": 0.31696473694784455
+        },
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1268957.031,
+          "authorized_ns": 1267060.547,
+          "overhead_percent": -0.14945218424814444
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1275819.656,
+          "authorized_ns": 1269180.328,
+          "overhead_percent": -0.5203970615107023
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1273936.188,
+          "authorized_ns": 1267126.953,
+          "overhead_percent": -0.5345036167541672
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1272871.75,
+          "authorized_ns": 1272700.516,
+          "overhead_percent": -0.013452572892747039
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1307266.922,
+          "authorized_ns": 1273093.75,
+          "overhead_percent": -2.6140929159071957
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1268248.047,
+          "authorized_ns": 1261418.625,
+          "overhead_percent": -0.5384926092458664
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1262778.656,
+          "authorized_ns": 1259363.938,
+          "overhead_percent": -0.2704130279503114
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1265382.812,
+          "authorized_ns": 1269232.422,
+          "overhead_percent": 0.30422493205164436
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1263919.922,
+          "authorized_ns": 1268933.594,
+          "overhead_percent": 0.3966763964022624
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1274166.672,
+          "authorized_ns": 1271788.406,
+          "overhead_percent": -0.18665266108922607
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1270933.594,
+          "authorized_ns": 1268301.438,
+          "overhead_percent": -0.20710413293237862
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1283971.344,
+          "authorized_ns": 1294032.547,
+          "overhead_percent": 0.7836002763625505
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1260764.984,
+          "authorized_ns": 1269766.922,
+          "overhead_percent": 0.7140060292156747
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1260453.781,
+          "authorized_ns": 1261218.094,
+          "overhead_percent": 0.060637923541606575
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1267990.891,
+          "authorized_ns": 1261345.047,
+          "overhead_percent": -0.5241239544519716
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1265664.062,
+          "authorized_ns": 1265972.656,
+          "overhead_percent": 0.024381983281762665
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1274511.719,
+          "authorized_ns": 1293184.234,
+          "overhead_percent": 1.465072052428873
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1324904.953,
+          "authorized_ns": 1319931.641,
+          "overhead_percent": -0.37537122861068806
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1389044.266,
+          "authorized_ns": 1265653,
+          "overhead_percent": -8.883177377444362
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1259274.094,
+          "authorized_ns": 1258543.625,
+          "overhead_percent": -0.05800714899801829
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1268850.266,
+          "authorized_ns": 1264729.156,
+          "overhead_percent": -0.32479088434853587
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1312373.047,
+          "authorized_ns": 1285795.562,
+          "overhead_percent": -2.0251471226687023
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1274100.25,
+          "authorized_ns": 1269748.703,
+          "overhead_percent": -0.3415388231812977
+        }
+      ]
+    },
+    {
+      "seed": 4197620403,
+      "before": {
+        "load_average": [
+          8.40673828125,
+          10.14111328125,
+          11.7412109375
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "after": {
+        "load_average": [
+          9.0947265625,
+          10.2548828125,
+          11.77197265625
+        ],
+        "power": "AC Power",
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+        "frequency": "unavailable"
+      },
+      "pairs": [
+        {
+          "block": 0,
+          "authorized_first": false,
+          "baseline_ns": 1286810.547,
+          "authorized_ns": 1284148.438,
+          "overhead_percent": -0.20687652943210955
+        },
+        {
+          "block": 0,
+          "authorized_first": true,
+          "baseline_ns": 1266632.812,
+          "authorized_ns": 1278532.562,
+          "overhead_percent": 0.9394790571713107
+        },
+        {
+          "block": 1,
+          "authorized_first": false,
+          "baseline_ns": 1264054.031,
+          "authorized_ns": 1263947.266,
+          "overhead_percent": -0.008446237058035155
+        },
+        {
+          "block": 1,
+          "authorized_first": true,
+          "baseline_ns": 1497235.672,
+          "authorized_ns": 1296283.859,
+          "overhead_percent": -13.421521859118524
+        },
+        {
+          "block": 2,
+          "authorized_first": true,
+          "baseline_ns": 1300172.531,
+          "authorized_ns": 1369602.875,
+          "overhead_percent": 5.340086976502967
+        },
+        {
+          "block": 2,
+          "authorized_first": false,
+          "baseline_ns": 1293991.547,
+          "authorized_ns": 1310015.625,
+          "overhead_percent": 1.2383448745975523
+        },
+        {
+          "block": 3,
+          "authorized_first": true,
+          "baseline_ns": 1317526.047,
+          "authorized_ns": 1298631.516,
+          "overhead_percent": -1.4340916479809063
+        },
+        {
+          "block": 3,
+          "authorized_first": false,
+          "baseline_ns": 1266809.906,
+          "authorized_ns": 1273037.766,
+          "overhead_percent": 0.49161756396938205
+        },
+        {
+          "block": 4,
+          "authorized_first": false,
+          "baseline_ns": 1304248.047,
+          "authorized_ns": 1334214.844,
+          "overhead_percent": 2.297630199173306
+        },
+        {
+          "block": 4,
+          "authorized_first": true,
+          "baseline_ns": 1331263.016,
+          "authorized_ns": 1347249.359,
+          "overhead_percent": 1.2008403153896285
+        },
+        {
+          "block": 5,
+          "authorized_first": false,
+          "baseline_ns": 1459629.547,
+          "authorized_ns": 1425118.5,
+          "overhead_percent": -2.364370265793203
+        },
+        {
+          "block": 5,
+          "authorized_first": true,
+          "baseline_ns": 1470752.609,
+          "authorized_ns": 1418904.953,
+          "overhead_percent": -3.525246576666108
+        },
+        {
+          "block": 6,
+          "authorized_first": true,
+          "baseline_ns": 1395234.375,
+          "authorized_ns": 1386690.094,
+          "overhead_percent": -0.6123903734811531
+        },
+        {
+          "block": 6,
+          "authorized_first": false,
+          "baseline_ns": 1457831.391,
+          "authorized_ns": 1471173.828,
+          "overhead_percent": 0.9152249761097409
+        },
+        {
+          "block": 7,
+          "authorized_first": true,
+          "baseline_ns": 1325294.922,
+          "authorized_ns": 1360565.766,
+          "overhead_percent": 2.6613581184460333
+        },
+        {
+          "block": 7,
+          "authorized_first": false,
+          "baseline_ns": 1425845.703,
+          "authorized_ns": 1462199.219,
+          "overhead_percent": 2.5496107975436333
+        },
+        {
+          "block": 8,
+          "authorized_first": true,
+          "baseline_ns": 1347356.109,
+          "authorized_ns": 1357586.594,
+          "overhead_percent": 0.7593007469712809
+        },
+        {
+          "block": 8,
+          "authorized_first": false,
+          "baseline_ns": 1382434.891,
+          "authorized_ns": 1365054.688,
+          "overhead_percent": -1.2572167494577458
+        },
+        {
+          "block": 9,
+          "authorized_first": true,
+          "baseline_ns": 1322733.719,
+          "authorized_ns": 1432303.375,
+          "overhead_percent": 8.283576235044166
+        },
+        {
+          "block": 9,
+          "authorized_first": false,
+          "baseline_ns": 1337541.672,
+          "authorized_ns": 1324409.516,
+          "overhead_percent": -0.9818128492672495
+        },
+        {
+          "block": 10,
+          "authorized_first": true,
+          "baseline_ns": 1363982.422,
+          "authorized_ns": 1303977.219,
+          "overhead_percent": -4.399265124840445
+        },
+        {
+          "block": 10,
+          "authorized_first": false,
+          "baseline_ns": 1395977.219,
+          "authorized_ns": 1369135.406,
+          "overhead_percent": -1.9227973518957553
+        },
+        {
+          "block": 11,
+          "authorized_first": false,
+          "baseline_ns": 1379119.781,
+          "authorized_ns": 1431230.469,
+          "overhead_percent": 3.7785469194136834
+        },
+        {
+          "block": 11,
+          "authorized_first": true,
+          "baseline_ns": 1347005.203,
+          "authorized_ns": 1379291.016,
+          "overhead_percent": 2.396858818963299
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+[package]
+readme = "README.md"
+name = "veliqo-apfs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+description = "macOS APFS scanning, cloning, compression, and recovery for Veliqo"
+
+[features]
+experimental-safety-kernel = ["veliqo-domain/experimental-safety-kernel"]
+
+[dependencies]
+veliqo-domain = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+blake3 = { workspace = true }
+libc = { workspace = true }
+rayon = { workspace = true }
+clap = { workspace = true }
+veliqo-persistence = { workspace = true }
+veliqo-policy = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+loom = { workspace = true }
+veliqo-domain = { workspace = true }
+veliqo-persistence = { workspace = true }

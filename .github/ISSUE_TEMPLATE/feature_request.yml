@@ -1,0 +1,46 @@
+name: Feature request
+description: Propose a capability or behavior change.
+title: "feat: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What limitation or workflow problem are you hitting?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the smallest change that would solve the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform scope
+      multiple: true
+      options:
+        - macOS / APFS
+        - Linux / Btrfs
+        - Linux / XFS
+        - Windows / NTFS
+        - Windows / ReFS
+        - Platform independent
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and data-integrity impact
+      description: Could this change any file content, metadata, permissions or recovery behavior?
+    validations:
+      required: true

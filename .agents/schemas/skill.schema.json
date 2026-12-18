@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veliqo.local/schemas/skill.schema.json",
+  "title": "SKILL.md frontmatter",
+  "description": "Metadata parsed from the flat YAML frontmatter of a canonical skill.",
+  "type": "object",
+  "required": ["name", "description"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,40}$",
+      "description": "Stable skill identifier; must match the directory and registry entry."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 40,
+      "maxLength": 240,
+      "description": "Discriminative activation text shown in always-loaded metadata."
+    },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true,
+      "description": "Other skills or references that must be available."
+    },
+    "references": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "description": "Repository-relative or skill-relative reference documents."
+    }
+  }
+}

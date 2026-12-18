@@ -1,0 +1,227 @@
+name: CI
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  RUST_BACKTRACE: "1"
+jobs:
+  workflow-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2.3.0
+        with:
+          version: "1.7.12"
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: "1.33.1"
+          min-severity: high
+          online-audits: false
+          advanced-security: false
+          annotations: true
+
+  publication-hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+      - name: Check publication selection
+        run: cargo xtask publication check
+      - name: Build and verify publication candidate
+        run: |
+          mkdir -p .publication
+          cargo xtask publication build .publication/ci-candidate
+          cargo xtask publication verify .publication/ci-candidate
+          cargo xtask publication check-source .publication/ci-candidate
+      - name: Check crate layering
+        run: cargo xtask ci architecture
+      - name: Check agent harness registry
+        run: cargo xtask agents check
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          components: rustfmt, clippy
+      - name: Format
+        if: runner.os == 'Linux'
+        run: cargo fmt --all -- --check
+      - name: Check
+        run: cargo check --workspace --all-features --locked
+      - name: Test
+        run: cargo xtask verify isolated -- cargo test --workspace --all-features --locked
+      - name: Check generated database schema
+        if: runner.os == 'Linux'
+        run: |
+          cargo run --locked -p veliqo-persistence --example generate_schema > "$RUNNER_TEMP/veliqo-schema.md"
+          diff -u docs/architecture/schema.md "$RUNNER_TEMP/veliqo-schema.md"
+      - name: Test native NTFS capabilities
+        if: runner.os == 'Windows'
+        env:
+          VELIQO_TEST_REQUIRE_FS: ntfs
+        run: cargo test -p veliqo --test native_backends --locked
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - name: Benchmarks (compile)
+        if: runner.os == 'Linux'
+        run: cargo bench -p veliqo-core --bench planning --no-run --locked
+
+  msrv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          toolchain: "1.91.0"
+      - name: Check the declared minimum supported Rust version
+        run: cargo check --workspace --all-features --locked
+
+  feature-isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+      - name: Install cargo-hack
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-hack@0.6.48
+      - name: Check every feature in isolation
+        run: cargo hack check --workspace --all-targets --each-feature --locked
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+      - name: Install pinned verification tools
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: |
+            cargo-audit@0.23.0
+            cargo-deny@0.22.3
+            cargo-machete@0.10.1
+      - name: Dependency advisories, licenses and sources
+        run: cargo xtask security check
+      - name: Duplicate and legacy dependencies
+        run: cargo xtask deps duplicates
+      - name: Unused dependencies
+        run: cargo xtask deps unused
+
+  filesystem-integration:
+    # Exercise kernel compare-and-share on real filesystems.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - filesystem: btrfs
+            require_dedupe: "1"
+          - filesystem: xfs
+            require_dedupe: "1"
+          # ext4 has no reflink support; it still validates discovery,
+          # byte-level preservation and capability detection.
+          - filesystem: ext4
+            require_dedupe: "0"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+      - name: Install filesystem tools
+        run: |
+          # The runner image ships a Microsoft repo with no packages for this
+          # Ubuntu release; it makes apt-get update fail with 403.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list \
+            /etc/apt/sources.list.d/microsoft-prod.sources
+          sudo apt-get update
+          sudo apt-get install -y btrfs-progs xfsprogs
+      - name: Create and mount a temporary loopback volume
+        env:
+          FILESYSTEM: ${{ matrix.filesystem }}
+        run: |
+          image=$(mktemp "$RUNNER_TEMP/veliqo-${FILESYSTEM}.XXXXXX")
+          truncate -s 1G "$image"
+          case "$FILESYSTEM" in
+            btrfs) mkfs.btrfs -q "$image" ;;
+            xfs) mkfs.xfs -f -m reflink=1 "$image" ;;
+            ext4) mkfs.ext4 -q -F "$image" ;;
+            *) exit 1 ;;
+          esac
+          sudo mkdir -p /mnt/veliqo
+          sudo mount -t "$FILESYSTEM" -o loop "$image" /mnt/veliqo
+          sudo chown "$(id -u):$(id -g)" /mnt/veliqo
+      - name: Integration tests on native filesystem
+        env:
+          VELIQO_TEST_ROOT: /mnt/veliqo
+          VELIQO_TEST_REQUIRE_FS: ${{ matrix.filesystem }}
+          REQUIRE_DEDUPE: ${{ matrix.require_dedupe }}
+        run: |
+          if [ "$REQUIRE_DEDUPE" = "1" ]; then
+            export VELIQO_TEST_REQUIRE_DEDUPE=1
+          fi
+          cargo test -p veliqo --test integration_fs --test native_backends --locked
+      - name: Create Btrfs snapshot fixture
+        if: matrix.filesystem == 'btrfs'
+        run: |
+          sudo btrfs subvolume create /mnt/veliqo/test-subvol
+          sudo chown "$(id -u):$(id -g)" /mnt/veliqo/test-subvol
+          dd if=/dev/urandom of=/mnt/veliqo/test-subvol/fixture bs=1M count=1 status=none
+          sudo btrfs filesystem sync /mnt/veliqo
+          sudo btrfs subvolume snapshot -r /mnt/veliqo/test-subvol /mnt/veliqo/test-snapshot
+          sudo btrfs filesystem sync /mnt/veliqo
+          echo 'VELIQO_TEST_SUBVOL_ROOT=/mnt/veliqo/test-subvol' >> "$GITHUB_ENV"
+          echo 'VELIQO_TEST_SNAPSHOT_ROOT=/mnt/veliqo/test-snapshot' >> "$GITHUB_ENV"
+      - name: Test snapshot accounting
+        if: matrix.filesystem == 'btrfs'
+        env:
+          VELIQO_TEST_ROOT: /mnt/veliqo
+          VELIQO_TEST_REQUIRE_FS: btrfs
+        run: cargo test -p veliqo --test native_backends btrfs_snapshot_retains_shared_extents --locked
+      - name: Test privileged Btrfs extent accounting
+        if: matrix.filesystem == 'btrfs'
+        run: |
+          binary=$(cargo test -p veliqo --test native_backends --no-run --locked --message-format=json | jq -r 'select(.reason == "compiler-artifact" and .target.name == "native_backends" and .executable != null) | .executable' | tail -1)
+          test -n "$binary"
+          sudo env VELIQO_TEST_ROOT=/mnt/veliqo VELIQO_TEST_REQUIRE_FS=btrfs VELIQO_TEST_REQUIRE_BTRFS_DISK_ACCOUNTING=1 VELIQO_TEST_SUBVOL_ROOT="$VELIQO_TEST_SUBVOL_ROOT" VELIQO_TEST_SNAPSHOT_ROOT="$VELIQO_TEST_SNAPSHOT_ROOT" "$binary" btrfs_ --nocapture
+      - name: Unmount
+        if: always()
+        run: |
+          if [ "${{ matrix.filesystem }}" = btrfs ]; then
+            sudo btrfs subvolume delete /mnt/veliqo/test-snapshot 2>/dev/null || true
+            sudo btrfs subvolume delete /mnt/veliqo/test-subvol 2>/dev/null || true
+          fi
+          sudo umount /mnt/veliqo || true

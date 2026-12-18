@@ -1,0 +1,1 @@
+SELECT EXISTS(SELECT 1 FROM files WHERE volume = ?1 AND file = ?2 AND length = ?3 AND mtime_s IS ?4 AND mtime_ns IS ?5 AND ctime_s IS ?6 AND ctime_ns IS ?7 AND chunk_params = ?8 AND chunks IS NULL AND EXISTS(SELECT 1 FROM chunk_pages WHERE volume = ?1 AND file = ?2 AND page = 0))

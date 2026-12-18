@@ -1,0 +1,54 @@
+erDiagram
+  control {
+    INTEGER singleton
+    INTEGER enabled
+    INTEGER paused
+    INTEGER snapshot
+  }
+  control }o--|| snapshots : references
+  discovered_files {
+    TEXT path
+    TEXT parent
+    INTEGER snapshot
+    INTEGER bytes
+  }
+  discovered_files }o--|| snapshots : references
+  discovery {
+    TEXT path
+    INTEGER snapshot
+    INTEGER pending
+  }
+  discovery }o--|| snapshots : references
+  jobs {
+    INTEGER id
+    TEXT path
+    INTEGER snapshot
+    TEXT state
+    INTEGER attempts
+    INTEGER due
+    INTEGER updated
+    INTEGER cancel
+    TEXT error
+  }
+  jobs }o--|| snapshots : references
+  observations {
+    TEXT path
+    INTEGER snapshot
+    INTEGER priority
+    INTEGER zero_runs
+    INTEGER completed
+  }
+  observations }o--|| snapshots : references
+  priority_hints {
+    TEXT path
+    INTEGER snapshot
+    INTEGER priority
+    INTEGER expires
+  }
+  priority_hints }o--|| snapshots : references
+  snapshots {
+    INTEGER id
+    TEXT digest
+    TEXT config
+    TEXT policy
+  }

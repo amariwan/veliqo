@@ -1,0 +1,13 @@
+[package]
+readme = "README.md"
+name = "veliqo-policy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+description = "Versioned policy parsing and deterministic decisions for Veliqo"
+[dependencies]
+serde = { workspace = true }
+toml = { workspace = true }
+veliqo-domain = { workspace = true }

@@ -1,0 +1,146 @@
+use super::*;
+#[test]
+fn policy_rejects_private_and_traversal() {
+    for name in [
+        ".publication/rc/file",
+        ".agents/skills/a/SKILL.md",
+        "../Cargo.toml",
+        "/Cargo.toml",
+        "crates/core/src/../../secret",
+    ] {
+        assert!(!public(name), "{name}");
+    }
+    assert!(public("xtask/src/main.rs"));
+    assert!(public("crates/domain/src/lib.rs"));
+    assert!(public("verification/core-sdk-missions.toml"));
+    assert!(public("verification/vce-01.3-source-manifest.json"));
+    assert!(public("scripts/verify_linux_filesystems.sh"));
+    assert!(public("veliqo-brand/horizontal-dark.svg"));
+    assert!(!public("veliqo-brand/private.svg"));
+}
+#[test]
+fn detects_secrets_without_exposing_values() {
+    let token = ["ghp_", &"a".repeat(30)].concat();
+    assert_eq!(inspect("test", token.as_bytes()), ["GitHub token"]);
+    assert!(inspect("test", b"ordinary text").is_empty());
+}
+#[test]
+fn indexed_snapshot_requires_matching_metadata_and_blobs() {
+    let hash = sha256(b"example");
+    let files = vec![Entry {
+        path: "Cargo.toml".into(),
+        mode: "100644".into(),
+        bytes: 7,
+        sha256: hash.clone(),
+    }];
+    let source = digest(&files);
+    let manifest = Manifest {
+        schema: 1,
+        release: "v0.0.1".into(),
+        policy: "xtask/src/publication.rs".into(),
+        file_count: 1,
+        bytes: 7,
+        source_sha256: source.clone(),
+        revision: None,
+        files,
+        excluded: Vec::new(),
+        note: String::new(),
+    };
+    let mut indexed = BTreeMap::from([("Cargo.toml".into(), ("100644".into(), hash, 7))]);
+    let generated = BTreeMap::from([
+        (
+            "RELEASE_MANIFEST.json".into(),
+            serde_json::to_vec(&manifest).unwrap(),
+        ),
+        (
+            ".release-candidate".into(),
+            format!("{source}\n").into_bytes(),
+        ),
+    ]);
+    assert!(validate_index_snapshot(&indexed, &generated).is_ok());
+    indexed.get_mut("Cargo.toml").unwrap().2 = 8;
+    assert!(validate_index_snapshot(&indexed, &generated).is_err());
+    assert!(
+        validate_index_snapshot(
+            &indexed,
+            &BTreeMap::from([(".release-candidate".into(), b"invalid".to_vec()),])
+        )
+        .is_err()
+    );
+}
+#[test]
+fn public_logs_remove_host_paths() {
+    let log = public_log(
+        concat!(
+            "/Users/",
+            "example/work/a /Users/",
+            "example/tool /private/var/folders/ab/c/T/file"
+        )
+        .as_bytes(),
+        Path::new(concat!("/Users/", "example/work")),
+        Some(Path::new(concat!("/Users/", "example"))),
+        Path::new("/tmp/example"),
+    );
+    assert_eq!(log, b"$WORKSPACE/a $HOME/tool $TEMP");
+}
+#[cfg(unix)]
+#[test]
+fn mutation_copy_is_writable_and_preserves_the_candidate() {
+    let source = tempfile::tempdir().unwrap();
+    let destination = tempfile::tempdir().unwrap();
+    std::fs::write(source.path().join("Cargo.toml"), b"example").unwrap();
+    let files = vec![Entry {
+        path: "Cargo.toml".into(),
+        mode: "100644".into(),
+        bytes: 7,
+        sha256: sha256(b"example"),
+    }];
+    let hash = digest(&files);
+    let manifest = Manifest {
+        schema: 2,
+        release: "v0.0.1".into(),
+        policy: "test".into(),
+        file_count: 1,
+        bytes: 7,
+        source_sha256: hash.clone(),
+        revision: None,
+        files,
+        excluded: Vec::new(),
+        note: String::new(),
+    };
+    let manifest_bytes = serde_json::to_vec(&manifest).unwrap();
+    std::fs::write(source.path().join("RELEASE_MANIFEST.json"), &manifest_bytes).unwrap();
+    std::fs::write(
+        source.path().join(".release-candidate"),
+        format!("{hash}\n{}\n", sha256(&manifest_bytes)),
+    )
+    .unwrap();
+    copy_for_mutation(source.path(), destination.path()).unwrap();
+    assert!(copy_for_mutation(source.path(), destination.path()).is_err());
+    std::fs::write(destination.path().join("Cargo.toml"), b"mutated").unwrap();
+    assert_eq!(
+        std::fs::read(source.path().join("Cargo.toml")).unwrap(),
+        b"example"
+    );
+    verify_snapshot(source.path()).unwrap();
+    let mut changed_manifest: Manifest = serde_json::from_slice(&manifest_bytes).unwrap();
+    changed_manifest.revision = Some("changed".into());
+    std::fs::write(
+        source.path().join("RELEASE_MANIFEST.json"),
+        serde_json::to_vec(&changed_manifest).unwrap(),
+    )
+    .unwrap();
+    assert!(verify_snapshot(source.path()).is_err());
+    std::fs::write(source.path().join("RELEASE_MANIFEST.json"), manifest_bytes).unwrap();
+    std::fs::write(source.path().join("Cargo.toml"), b"changed").unwrap();
+    assert!(copy_for_mutation(source.path(), tempfile::tempdir().unwrap().path()).is_err());
+}
+#[cfg(unix)]
+#[test]
+fn does_not_follow_links() {
+    use std::os::unix::fs::symlink;
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::write(dir.path().join("real"), b"x").unwrap();
+    symlink("real", dir.path().join("link")).unwrap();
+    assert!(read_at(dir.path(), "link").is_err());
+}

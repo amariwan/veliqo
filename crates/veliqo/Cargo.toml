@@ -1,0 +1,98 @@
+[package]
+readme = "README.md"
+name = "veliqo"
+autoexamples = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+description = "Universal storage optimization engine with safe deduplication and compression"
+
+[features]
+experimental-safety-kernel = ["veliqo-domain/experimental-safety-kernel", "veliqo-system/experimental-safety-kernel", "veliqo-apfs/experimental-safety-kernel"]
+
+[dependencies]
+notify = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+blake3 = { workspace = true }
+rayon = { workspace = true }
+veliqo-core = { workspace = true }
+veliqo-domain = { workspace = true }
+veliqo-engine = { workspace = true }
+veliqo-persistence = { workspace = true }
+veliqo-policy = { workspace = true }
+veliqo-system = { workspace = true }
+
+[dev-dependencies]
+rusqlite = { workspace = true }
+memmap2 = { workspace = true }
+foldhash = { workspace = true }
+
+[target.'cfg(any(target_os = "macos", target_os = "linux"))'.dev-dependencies]
+libc = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = { workspace = true }
+veliqo-apfs = { workspace = true }
+
+[target.'cfg(target_os = "windows")'.dev-dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Ioctl"] }
+
+[[example]]
+name = "bench_access_engine"
+path = "examples/bench_access_engine.rs"
+
+[[example]]
+name = "bench_codecs"
+path = "examples/bench_codecs.rs"
+
+[[example]]
+name = "bench_content_plan"
+path = "examples/bench_content_plan.rs"
+
+[[example]]
+name = "bench_document_access"
+path = "examples/bench_document_access.rs"
+
+[[example]]
+name = "bench_efficiency"
+path = "examples/bench_efficiency.rs"
+
+[[example]]
+name = "bench_incremental"
+path = "examples/bench_incremental.rs"
+
+[[example]]
+name = "bench_index"
+path = "examples/bench_index.rs"
+
+[[example]]
+name = "bench_native_access"
+path = "examples/bench_native_access.rs"
+
+[[example]]
+name = "bench_native_writes"
+path = "examples/bench_native_writes.rs"
+
+[[example]]
+name = "bench_partial"
+path = "examples/bench_partial.rs"
+
+[[example]]
+name = "bench_plan_store"
+path = "examples/bench_plan_store.rs"
+
+[[example]]
+name = "bench_resources"
+path = "examples/bench_resources.rs"
+
+[[example]]
+name = "bench_runtime"
+path = "examples/bench_runtime.rs"
+
+[[example]]
+name = "bench_telemetry"
+path = "examples/bench_telemetry.rs"

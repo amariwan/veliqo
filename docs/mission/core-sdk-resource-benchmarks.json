@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "command": "VELIQO_BENCH_RESOURCE_SECONDS=30 cargo run --release -p veliqo --example bench_resources --locked",
+  "source_before": {
+    "revision": "2e5212b04b8416cbc380d9521cf18a6098ea8c15",
+    "sha256": "cb2958e0a53e98e8282c325dc694cc316f8cd1f29f5afddcec9e3d5b752b3741",
+    "files": 363
+  },
+  "source_after": {
+    "revision": "2e5212b04b8416cbc380d9521cf18a6098ea8c15",
+    "sha256": "dbd1caea699fb1bdea34823dd2c8cd9f660e15f4caa8f1204fbf74daf9032f8b",
+    "files": 363
+  },
+  "source_stable": false,
+  "result": {
+    "baseline_warm_reads": {
+      "p50_ns": 667,
+      "p95_ns": 917,
+      "p99_ns": 1208,
+      "samples": 65536
+    },
+    "contents_verified": true,
+    "duration_seconds": 30,
+    "load": "one duty-cycled CPU thread and one bounded scratch-file writer",
+    "loaded_warm_reads": {
+      "p50_ns": 708,
+      "p95_ns": 1041,
+      "p99_ns": 1500,
+      "samples": 65536
+    },
+    "samples": [
+      {
+        "available_memory_bytes": 17338662912,
+        "elapsed_ms": 256,
+        "pressure": null,
+        "resident_kib": 11456,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 17268932608,
+        "elapsed_ms": 1225,
+        "pressure": null,
+        "resident_kib": 13264,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 17268932608,
+        "elapsed_ms": 2108,
+        "pressure": null,
+        "resident_kib": 13776,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 16914776064,
+        "elapsed_ms": 3168,
+        "pressure": null,
+        "resident_kib": 13904,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 16836755456,
+        "elapsed_ms": 4107,
+        "pressure": null,
+        "resident_kib": 13936,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 16930684928,
+        "elapsed_ms": 5031,
+        "pressure": null,
+        "resident_kib": 13968,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 20461961216,
+        "elapsed_ms": 6229,
+        "pressure": null,
+        "resident_kib": 14064,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 19564265472,
+        "elapsed_ms": 7110,
+        "pressure": null,
+        "resident_kib": 14064,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 18336497664,
+        "elapsed_ms": 8185,
+        "pressure": null,
+        "resident_kib": 14064,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 17670373376,
+        "elapsed_ms": 9092,
+        "pressure": null,
+        "resident_kib": 14096,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 17654022144,
+        "elapsed_ms": 10016,
+        "pressure": null,
+        "resident_kib": 14112,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 16864395264,
+        "elapsed_ms": 11142,
+        "pressure": null,
+        "resident_kib": 14128,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 17421647872,
+        "elapsed_ms": 12084,
+        "pressure": null,
+        "resident_kib": 14128,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 17901010944,
+        "elapsed_ms": 13164,
+        "pressure": null,
+        "resident_kib": 14128,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 17870880768,
+        "elapsed_ms": 14140,
+        "pressure": null,
+        "resident_kib": 14128,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 17561763840,
+        "elapsed_ms": 15191,
+        "pressure": null,
+        "resident_kib": 14128,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 17479188480,
+        "elapsed_ms": 16200,
+        "pressure": null,
+        "resident_kib": 14128,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 17563140096,
+        "elapsed_ms": 17206,
+        "pressure": null,
+        "resident_kib": 14128,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 17537040384,
+        "elapsed_ms": 18241,
+        "pressure": null,
+        "resident_kib": 14176,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 17186226176,
+        "elapsed_ms": 19245,
+        "pressure": null,
+        "resident_kib": 14176,
+        "workers": 3
+      },
+      {
+        "available_memory_bytes": 16783523840,
+        "elapsed_ms": 20181,
+        "pressure": null,
+        "resident_kib": 14176,
+        "workers": 3
+      },
+      {
+        "available_memory_bytes": 16599859200,
+        "elapsed_ms": 21258,
+        "pressure": null,
+        "resident_kib": 13360,
+        "workers": 3
+      },
+      {
+        "available_memory_bytes": 16599859200,
+        "elapsed_ms": 22019,
+        "pressure": null,
+        "resident_kib": 13376,
+        "workers": 3
+      },
+      {
+        "available_memory_bytes": 16370499584,
+        "elapsed_ms": 23018,
+        "pressure": null,
+        "resident_kib": 13376,
+        "workers": 3
+      },
+      {
+        "available_memory_bytes": 16485810176,
+        "elapsed_ms": 24011,
+        "pressure": null,
+        "resident_kib": 13392,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 18969083904,
+        "elapsed_ms": 25560,
+        "pressure": null,
+        "resident_kib": 13392,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 18969083904,
+        "elapsed_ms": 26321,
+        "pressure": null,
+        "resident_kib": 13392,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 18512314368,
+        "elapsed_ms": 27260,
+        "pressure": null,
+        "resident_kib": 13392,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 18646220800,
+        "elapsed_ms": 28093,
+        "pressure": null,
+        "resident_kib": 13392,
+        "workers": 4
+      },
+      {
+        "available_memory_bytes": 18363695104,
+        "elapsed_ms": 29075,
+        "pressure": "high system load",
+        "resident_kib": 13392,
+        "workers": 1
+      },
+      {
+        "available_memory_bytes": 18006867968,
+        "elapsed_ms": 30513,
+        "pressure": "high system load",
+        "resident_kib": 13392,
+        "workers": 1
+      }
+    ],
+    "schema": 1,
+    "sdk_plans": 110
+  },
+  "limitations": [
+    "Synthetic CPU and scratch I/O load on this host; no controlled memory pressure or representative foreground application workload.",
+    "Source digest covers the workspace, including unrelated changes."
+  ]
+}

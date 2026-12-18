@@ -1,0 +1,1505 @@
+{
+  "schema": 1,
+  "source_date_epoch": 0,
+  "candidate": {
+    "name": "Veliqo",
+    "version": "0.0.1",
+    "release": "v0.0.1",
+    "snapshot": ".publication/vce-09-3-final-r22-v0.0.1",
+    "decision": "NOT READY FOR RELEASE"
+  },
+  "decision_note": "Local engineering gates are bound to the sealed source digest. Independent review, native runners and publication authorization remain outstanding.",
+  "environment": {
+    "host": "Recorded per verification run",
+    "toolchain": "Rust 1.91 minimum; pinned toolchain in rust-toolchain.toml",
+    "snapshot_policy": "Allowlisted source files; generated release documents are outside the source digest."
+  },
+  "authorization": {
+    "repository_url": "none",
+    "version": "0.0.1",
+    "commit": "not authorized",
+    "tag": "not authorized",
+    "push": "not authorized"
+  },
+  "gates": [
+    {
+      "id": "fmt",
+      "command": "cargo fmt --all -- --check",
+      "result": ".publication/vce-09-3-r22-evidence/fmt.json",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ]
+    },
+    {
+      "id": "clippy",
+      "command": "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings",
+      "result": ".publication/vce-09-3-r22-evidence/clippy.json",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ]
+    },
+    {
+      "id": "test",
+      "command": "cargo test --workspace --all-features --locked",
+      "result": ".publication/vce-09-3-r22-evidence/test.json",
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ]
+    },
+    {
+      "id": "doc",
+      "command": "cargo test --workspace --all-features --doc --locked",
+      "result": ".publication/vce-09-3-r22-evidence/doc.json",
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--doc",
+        "--locked"
+      ]
+    },
+    {
+      "id": "build",
+      "command": "cargo build --workspace --release --all-features --locked",
+      "result": ".publication/vce-09-3-r22-evidence/build.json",
+      "argv": [
+        "cargo",
+        "build",
+        "--workspace",
+        "--release",
+        "--all-features",
+        "--locked"
+      ]
+    },
+    {
+      "id": "rustdoc",
+      "command": "env RUSTDOCFLAGS=-D warnings -D missing-docs cargo doc --workspace --all-features --no-deps --locked",
+      "result": ".publication/vce-09-3-r22-evidence/rustdoc.json",
+      "argv": [
+        "env",
+        "RUSTDOCFLAGS=-D warnings -D missing-docs",
+        "cargo",
+        "doc",
+        "--workspace",
+        "--all-features",
+        "--no-deps",
+        "--locked"
+      ]
+    },
+    {
+      "id": "docs-check",
+      "command": "just docs-check",
+      "result": ".publication/vce-09-3-r22-evidence/docs-check.json",
+      "argv": [
+        "just",
+        "docs-check"
+      ]
+    },
+    {
+      "id": "audit",
+      "command": "cargo audit --deny warnings",
+      "result": ".publication/vce-09-3-r22-evidence/audit.json",
+      "argv": [
+        "cargo",
+        "audit",
+        "--deny",
+        "warnings"
+      ]
+    },
+    {
+      "id": "deny",
+      "command": "cargo deny check",
+      "result": ".publication/vce-09-3-r22-evidence/deny.json",
+      "argv": [
+        "cargo",
+        "deny",
+        "check"
+      ]
+    },
+    {
+      "id": "tool-parity",
+      "command": "cargo test -p xtask --locked",
+      "result": ".publication/vce-09-3-r22-evidence/tool-parity.json",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "xtask",
+        "--locked"
+      ]
+    },
+    {
+      "id": "safety-mutants",
+      "command": "cargo xtask verify safety-mutants --state ../../target/vce-01.3/mutants-final29 --reuse --output ../../.publication/vce-09-3-r22-evidence/mutation-outcomes.json",
+      "result": ".publication/vce-09-3-r22-evidence/safety-mutants.json",
+      "argv": [
+        "cargo",
+        "xtask",
+        "verify",
+        "safety-mutants",
+        "--state",
+        "../../target/vce-01.3/mutants-final29",
+        "--reuse",
+        "--output",
+        "../../.publication/vce-09-3-r22-evidence/mutation-outcomes.json"
+      ],
+      "artifact": ".publication/vce-09-3-r22-evidence/mutation-outcomes.json"
+    },
+    {
+      "id": "actionlint",
+      "command": "actionlint",
+      "result": ".publication/vce-09-3-r22-evidence/actionlint.json",
+      "argv": [
+        "actionlint"
+      ]
+    },
+    {
+      "id": "msrv",
+      "command": "cargo +1.91.0 check --workspace --all-features --locked",
+      "result": ".publication/vce-09-3-r22-evidence/msrv.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "check",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ]
+    },
+    {
+      "id": "native-apfs",
+      "command": "env VELIQO_TEST_REQUIRE_FS=apfs VELIQO_TEST_REQUIRE_DEDUPE=1 cargo test -p veliqo --test integration_fs --test native_backends --locked",
+      "result": ".publication/vce-09-3-r22-evidence/native-apfs.json",
+      "argv": [
+        "env",
+        "VELIQO_TEST_REQUIRE_FS=apfs",
+        "VELIQO_TEST_REQUIRE_DEDUPE=1",
+        "cargo",
+        "test",
+        "-p",
+        "veliqo",
+        "--test",
+        "integration_fs",
+        "--test",
+        "native_backends",
+        "--locked"
+      ]
+    },
+    {
+      "id": "sbom",
+      "command": "Generate and compare two locked SBOMs",
+      "result": ".publication/vce-09-3-r22-evidence/sbom.json",
+      "argv": [
+        "sh",
+        "-c",
+        "set -eu\ncargo xtask verify sbom --output ../../.publication/vce-09-3-r22-evidence/sbom.cdx.json\ncargo xtask verify sbom --output ../../.publication/vce-09-3-r22-evidence/sbom-repeat.cdx.json\ncmp ../../.publication/vce-09-3-r22-evidence/sbom.cdx.json ../../.publication/vce-09-3-r22-evidence/sbom-repeat.cdx.json\n"
+      ],
+      "artifact": ".publication/vce-09-3-r22-evidence/sbom.cdx.json"
+    },
+    {
+      "id": "repro",
+      "artifact": ".publication/vce-09-3-r22-evidence/repro-artifact.json",
+      "command": "cargo xtask release repro --output ../../.publication/vce-09-3-r22-evidence/repro-artifact.json",
+      "result": ".publication/vce-09-3-r22-evidence/repro.json",
+      "argv": [
+        "cargo",
+        "xtask",
+        "release",
+        "repro",
+        "--output",
+        "../../.publication/vce-09-3-r22-evidence/repro-artifact.json"
+      ]
+    },
+    {
+      "id": "package",
+      "command": "cargo package --workspace --allow-dirty --no-verify --locked",
+      "result": ".publication/vce-09-3-r22-evidence/package.json",
+      "argv": [
+        "cargo",
+        "package",
+        "--workspace",
+        "--allow-dirty",
+        "--no-verify",
+        "--locked"
+      ]
+    },
+    {
+      "id": "package-verify",
+      "command": "cargo xtask release package-verify",
+      "result": ".publication/vce-09-3-r22-evidence/package-verify.json",
+      "argv": [
+        "cargo",
+        "xtask",
+        "release",
+        "package-verify"
+      ]
+    },
+    {
+      "id": "dist-plan",
+      "command": "set -eu; cargo xtask release dist-repository -- dist plan --tag=v0.0.1 --allow-dirty --output-format=json --no-local-paths > ../../.publication/vce-09-3-r22-evidence/dist-plan.json",
+      "argv": [
+        "sh",
+        "-c",
+        "set -eu; cargo xtask release dist-repository -- dist plan --tag=v0.0.1 --allow-dirty --output-format=json --no-local-paths > ../../.publication/vce-09-3-r22-evidence/dist-plan.json"
+      ],
+      "result": ".publication/vce-09-3-r22-evidence/dist-plan-gate.json",
+      "artifact": ".publication/vce-09-3-r22-evidence/dist-plan.json",
+      "scope": "Local release plan for version 0.0.1. No tag or publication is created."
+    },
+    {
+      "id": "dist-build",
+      "command": "set -eu; cargo xtask release dist-repository -- cargo xtask release build -- dist build --tag=v0.0.1 --artifacts=local --target=aarch64-apple-darwin --allow-dirty --print=linkage --output-format=json --no-local-paths > ../../.publication/vce-09-3-r22-evidence/dist-build.json; cargo xtask release artifacts target/distrib; cargo xtask release artifacts target/distrib --checksums; mkdir -p ../../.publication/vce-09-3-r22-evidence/distrib; cp target/distrib/*.tar.xz target/distrib/*.sha256 ../../.publication/vce-09-3-r22-evidence/distrib/",
+      "argv": [
+        "sh",
+        "-c",
+        "set -eu; cargo xtask release dist-repository -- cargo xtask release build -- dist build --tag=v0.0.1 --artifacts=local --target=aarch64-apple-darwin --allow-dirty --print=linkage --output-format=json --no-local-paths > ../../.publication/vce-09-3-r22-evidence/dist-build.json; cargo xtask release artifacts target/distrib; cargo xtask release artifacts target/distrib --checksums; mkdir -p ../../.publication/vce-09-3-r22-evidence/distrib; cp target/distrib/*.tar.xz target/distrib/*.sha256 ../../.publication/vce-09-3-r22-evidence/distrib/"
+      ],
+      "result": ".publication/vce-09-3-r22-evidence/dist-build-gate.json",
+      "artifact": ".publication/vce-09-3-r22-evidence/dist-build.json",
+      "scope": "Native aarch64 macOS distribution archive and checksum verification. Other targets require their native runners."
+    },
+    {
+      "id": "linux-native",
+      "command": "bash scripts/verify_linux_filesystems.sh",
+      "result": ".publication/vce-09-3-r22-evidence/linux-native.json",
+      "argv": [
+        "bash",
+        "scripts/verify_linux_filesystems.sh"
+      ],
+      "scope": "Disposable Btrfs and XFS volumes in a pinned Linux container."
+    },
+    {
+      "id": "windows-native",
+      "command": "CI Windows NTFS job",
+      "status": "NOT VERIFIED"
+    },
+    {
+      "id": "refs-native",
+      "command": "CI self-hosted ReFS job",
+      "status": "NOT VERIFIED"
+    },
+    {
+      "id": "service-install",
+      "command": "veliqo runtime enable/disable against a disposable user session",
+      "status": "NOT VERIFIED"
+    },
+    {
+      "id": "independent-security-review",
+      "command": "cargo xtask release check --tag v0.0.1",
+      "status": "NOT VERIFIED"
+    },
+    {
+      "id": "independent-reproduction",
+      "command": "cargo xtask release check --tag v0.0.1",
+      "status": "NOT VERIFIED"
+    },
+    {
+      "id": "lifecycle",
+      "command": "cargo xtask release install-test",
+      "argv": [
+        "cargo",
+        "xtask",
+        "release",
+        "install-test"
+      ],
+      "result": ".publication/vce-09-3-r22-evidence/lifecycle.json",
+      "scope": "Install 0.0.0, upgrade to 0.0.1, verify versions and uninstall in a disposable directory."
+    },
+    {
+      "id": "ci-local",
+      "command": "Applicable local CI commands (see argv)",
+      "argv": [
+        "sh",
+        "-c",
+        "set -eu\ncargo xtask publication check\ncargo check --workspace --all-features --locked\ncargo build --workspace --locked\ncargo bench -p veliqo-core --bench planning --no-run --locked\ncargo xtask security check\ncargo xtask deps check\ncargo xtask deps unused\nschema=$(mktemp)\ntrap 'rm -f \"$schema\"' EXIT\ncargo run --quiet --locked -p veliqo-persistence --example generate_schema > \"$schema\"\ndiff -u docs/architecture/schema.md \"$schema\"\ncargo test -p veliqo-persistence --test journal_simulation --locked\ncargo test -p veliqo-apfs --lib runner::tests::loom_explores_payload_reservations --locked\nnpm audit --prefix tools/diagrams --omit=optional\ncargo xtask docs site\nnode scripts/docs_site_check.cjs\n"
+      ],
+      "result": ".publication/vce-09-3-r22-evidence/ci-local.json",
+      "scope": "Local macOS execution of applicable CI commands; hosted Linux, Windows and scheduled jobs require their own runners."
+    },
+    {
+      "id": "candidate-integrity",
+      "command": "cargo xtask publication verify .",
+      "argv": [
+        "cargo",
+        "xtask",
+        "publication",
+        "verify",
+        "."
+      ],
+      "result": ".publication/vce-09-3-r22-evidence/candidate-integrity.json"
+    },
+    {
+      "id": "nextest",
+      "command": "cargo nextest run --workspace --all-features --locked",
+      "result": ".publication/vce-09-3-r22-evidence/nextest.json",
+      "argv": [
+        "cargo",
+        "nextest",
+        "run",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "scope": "Linux trust workflow workspace runner, executed natively on macOS."
+    },
+    {
+      "id": "loom",
+      "command": "cargo test -p veliqo-apfs --lib runner::tests::loom_explores_payload_reservations --locked",
+      "result": ".publication/vce-09-3-r22-evidence/loom.json",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "veliqo-apfs",
+        "--lib",
+        "runner::tests::loom_explores_payload_reservations",
+        "--locked"
+      ],
+      "scope": "Native payload reservation interleavings."
+    },
+    {
+      "id": "journal-simulation",
+      "command": "cargo test -p veliqo-persistence --test journal_simulation --locked",
+      "result": ".publication/vce-09-3-r22-evidence/journal-simulation.json",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "veliqo-persistence",
+        "--test",
+        "journal_simulation",
+        "--locked"
+      ],
+      "scope": "Deterministic journal crash simulation."
+    },
+    {
+      "id": "formal-tla",
+      "command": "cargo xtask verify formal --output ../../.publication/vce-09-3-r22-evidence/tla.json",
+      "result": ".publication/vce-09-3-r22-evidence/formal-tla.json",
+      "argv": [
+        "cargo",
+        "xtask",
+        "verify",
+        "formal",
+        "--output",
+        "../../.publication/vce-09-3-r22-evidence/tla.json"
+      ],
+      "scope": "TLA+ journal model checking with the pinned checker.",
+      "artifact": ".publication/vce-09-3-r22-evidence/tla.json"
+    },
+    {
+      "id": "kani-domain",
+      "command": "cargo kani -p veliqo-domain",
+      "result": ".publication/vce-09-3-r22-evidence/kani-domain.json",
+      "argv": [
+        "cargo",
+        "kani",
+        "-p",
+        "veliqo-domain"
+      ],
+      "scope": "Kani proof harnesses from the trust workflow."
+    },
+    {
+      "id": "kani-safety",
+      "command": "cargo kani -p veliqo-domain --features experimental-safety-kernel",
+      "result": ".publication/vce-09-3-r22-evidence/kani-safety.json",
+      "argv": [
+        "cargo",
+        "kani",
+        "-p",
+        "veliqo-domain",
+        "--features",
+        "experimental-safety-kernel"
+      ],
+      "scope": "Kani proof harnesses from the trust workflow."
+    },
+    {
+      "id": "kani-core",
+      "command": "cargo kani -p veliqo-core",
+      "result": ".publication/vce-09-3-r22-evidence/kani-core.json",
+      "argv": [
+        "cargo",
+        "kani",
+        "-p",
+        "veliqo-core"
+      ],
+      "scope": "Kani proof harnesses from the trust workflow."
+    },
+    {
+      "id": "kani-persistence",
+      "command": "cargo kani -p veliqo-persistence --harness cache_records_round_trip",
+      "result": ".publication/vce-09-3-r22-evidence/kani-persistence.json",
+      "argv": [
+        "cargo",
+        "kani",
+        "-p",
+        "veliqo-persistence",
+        "--harness",
+        "cache_records_round_trip"
+      ],
+      "scope": "Kani proof harnesses from the trust workflow."
+    },
+    {
+      "id": "miri",
+      "command": "cargo +nightly-2026-12-15 miri test -p veliqo-domain --lib opstate::tests --locked -- --skip transitions_are_monotonic",
+      "result": ".publication/vce-09-3-r22-evidence/miri.json",
+      "argv": [
+        "cargo",
+        "+nightly-2026-12-15",
+        "miri",
+        "test",
+        "-p",
+        "veliqo-domain",
+        "--lib",
+        "opstate::tests",
+        "--locked",
+        "--",
+        "--skip",
+        "transitions_are_monotonic"
+      ],
+      "scope": "State transition tests under the pinned Miri toolchain."
+    },
+    {
+      "id": "fuzz-policy",
+      "command": "cargo +nightly-2026-12-15 fuzz run policy (isolated corpus)",
+      "result": ".publication/vce-09-3-r22-evidence/fuzz-policy.json",
+      "argv": [
+        "sh",
+        "-c",
+        "set -eu; tmp=$(mktemp -d); trap 'rm -rf \"$tmp\"' EXIT; cp -R fuzz/corpus/policy \"$tmp/corpus\"; mkdir \"$tmp/artifacts\"; cargo +nightly-2026-12-15 fuzz run policy \"$tmp/corpus\" -- -runs=100000 -max_len=65536 -artifact_prefix=\"$tmp/artifacts/\""
+      ],
+      "scope": "100,000 executions with an isolated copy of the seed corpus."
+    },
+    {
+      "id": "fuzz-journal",
+      "command": "cargo +nightly-2026-12-15 fuzz run journal (isolated corpus)",
+      "result": ".publication/vce-09-3-r22-evidence/fuzz-journal.json",
+      "argv": [
+        "sh",
+        "-c",
+        "set -eu; tmp=$(mktemp -d); trap 'rm -rf \"$tmp\"' EXIT; cp -R fuzz/corpus/journal \"$tmp/corpus\"; mkdir \"$tmp/artifacts\"; cargo +nightly-2026-12-15 fuzz run journal \"$tmp/corpus\" -- -runs=100000 -max_len=65536 -artifact_prefix=\"$tmp/artifacts/\""
+      ],
+      "scope": "100,000 executions with an isolated copy of the seed corpus."
+    },
+    {
+      "id": "fuzz-journal-recovery",
+      "command": "cargo +nightly-2026-12-15 fuzz run journal_recovery (isolated corpus)",
+      "result": ".publication/vce-09-3-r22-evidence/fuzz-journal-recovery.json",
+      "argv": [
+        "sh",
+        "-c",
+        "set -eu; tmp=$(mktemp -d); trap 'rm -rf \"$tmp\"' EXIT; cp -R fuzz/corpus/journal_recovery \"$tmp/corpus\"; mkdir \"$tmp/artifacts\"; cargo +nightly-2026-12-15 fuzz run journal_recovery \"$tmp/corpus\" -- -runs=100000 -max_len=65536 -artifact_prefix=\"$tmp/artifacts/\""
+      ],
+      "scope": "100,000 executions with an isolated copy of the seed corpus."
+    },
+    {
+      "id": "coverage",
+      "command": "env RUSTUP_TOOLCHAIN=nightly-2026-12-15 cargo xtask verify coverage --output ../../.publication/vce-09-3-r22-evidence/coverage",
+      "result": ".publication/vce-09-3-r22-evidence/coverage.json",
+      "argv": [
+        "env",
+        "RUSTUP_TOOLCHAIN=nightly-2026-12-15",
+        "cargo",
+        "xtask",
+        "verify",
+        "coverage",
+        "--output",
+        "../../.publication/vce-09-3-r22-evidence/coverage"
+      ],
+      "scope": "Native LLVM branch instrumentation and critical-branch report.",
+      "artifact": ".publication/vce-09-3-r22-evidence/coverage/critical-branches.json"
+    },
+    {
+      "id": "mutants-opstate",
+      "command": "cargo xtask verify mutation -- cargo mutants --gitignore=true --copy-vcs=false --package veliqo-domain --features experimental-safety-kernel --file crates/domain/src/opstate.rs --exclude-re proofs:: --timeout 120 --no-shuffle --jobs 4 --output ../../.publication/vce-09-3-r22-evidence/mutants-opstate",
+      "result": ".publication/vce-09-3-r22-evidence/mutants-opstate.json",
+      "argv": [
+        "cargo",
+        "xtask",
+        "verify",
+        "mutation",
+        "--",
+        "cargo",
+        "mutants",
+        "--gitignore=true",
+        "--copy-vcs=false",
+        "--package",
+        "veliqo-domain",
+        "--features",
+        "experimental-safety-kernel",
+        "--file",
+        "crates/domain/src/opstate.rs",
+        "--exclude-re",
+        "proofs::",
+        "--timeout",
+        "120",
+        "--no-shuffle",
+        "--jobs",
+        "4",
+        "--output",
+        "../../.publication/vce-09-3-r22-evidence/mutants-opstate"
+      ],
+      "scope": "Trust workflow mutation scope. Safety and certificate results are coordinated separately with VCE-01.",
+      "artifact": ".publication/vce-09-3-r22-evidence/mutants-opstate/mutants.out/outcomes.json"
+    },
+    {
+      "id": "mutants-core",
+      "command": "cargo xtask verify mutation -- cargo mutants --gitignore=true --copy-vcs=false --package veliqo-core --file crates/core/src/chunking.rs --exclude-re proofs:: --timeout 180 --no-shuffle --jobs 4 --output ../../.publication/vce-09-3-r22-evidence/mutants-core",
+      "result": ".publication/vce-09-3-r22-evidence/mutants-core.json",
+      "argv": [
+        "cargo",
+        "xtask",
+        "verify",
+        "mutation",
+        "--",
+        "cargo",
+        "mutants",
+        "--gitignore=true",
+        "--copy-vcs=false",
+        "--package",
+        "veliqo-core",
+        "--file",
+        "crates/core/src/chunking.rs",
+        "--exclude-re",
+        "proofs::",
+        "--timeout",
+        "180",
+        "--no-shuffle",
+        "--jobs",
+        "4",
+        "--output",
+        "../../.publication/vce-09-3-r22-evidence/mutants-core"
+      ],
+      "scope": "Trust workflow mutation scope. Safety and certificate results are coordinated separately with VCE-01.",
+      "artifact": ".publication/vce-09-3-r22-evidence/mutants-core/mutants.out/outcomes.json"
+    },
+    {
+      "id": "benchmark",
+      "command": "cargo xtask benchmark trust --output ../../.publication/vce-09-3-r22-evidence/benchmark.json",
+      "result": ".publication/vce-09-3-r22-evidence/benchmark.json",
+      "argv": [
+        "cargo",
+        "xtask",
+        "benchmark",
+        "trust",
+        "--output",
+        "../../.publication/vce-09-3-r22-evidence/benchmark.json"
+      ],
+      "scope": "Synthetic native APFS workload. Results have the limitations recorded in the artifact.",
+      "artifact": ".publication/vce-09-3-r22-evidence/benchmark.json"
+    },
+    {
+      "id": "apfs-volume",
+      "command": "cargo xtask benchmark apfs-volume --output ../../.publication/vce-09-3-r22-evidence/apfs-volume.json",
+      "result": ".publication/vce-09-3-r22-evidence/apfs-volume.json",
+      "argv": [
+        "cargo",
+        "xtask",
+        "benchmark",
+        "apfs-volume",
+        "--output",
+        "../../.publication/vce-09-3-r22-evidence/apfs-volume.json"
+      ],
+      "scope": "Synthetic native APFS workload. Results have the limitations recorded in the artifact.",
+      "artifact": ".publication/vce-09-3-r22-evidence/apfs-volume.json"
+    },
+    {
+      "id": "planning-benchmark",
+      "command": "cargo xtask benchmark planning-evidence --output ../../.publication/vce-09-3-r22-evidence/planning-benchmark.json",
+      "result": ".publication/vce-09-3-r22-evidence/planning-benchmark-gate.json",
+      "argv": [
+        "cargo",
+        "xtask",
+        "benchmark",
+        "planning-evidence",
+        "--output",
+        "../../.publication/vce-09-3-r22-evidence/planning-benchmark.json"
+      ],
+      "scope": "Synthetic whole-file and partial planning measurements, compared with historical summaries.",
+      "artifact": ".publication/vce-09-3-r22-evidence/planning-benchmark.json"
+    }
+  ],
+  "areas": [
+    {
+      "id": 1,
+      "title": "Architecture and code quality",
+      "items": [
+        {
+          "id": "AQ-1",
+          "criterion": "Workspace builds with all features on the locked graph",
+          "gate": "build",
+          "evidence": "Isolated candidate release build",
+          "repro": "cargo build --workspace --release --all-features --locked",
+          "limitations": "macOS host only",
+          "blocking": "No"
+        },
+        {
+          "id": "AQ-2",
+          "criterion": "Formatting and lints are clean with warnings denied",
+          "gate": "fmt",
+          "evidence": "fmt and clippy both pass",
+          "repro": "cargo fmt --all -- --check && cargo clippy --workspace --all-targets --all-features --locked -- -D warnings",
+          "limitations": "None",
+          "blocking": "No"
+        },
+        {
+          "id": "AQ-3",
+          "criterion": "Workspace tests pass",
+          "gate": "test",
+          "evidence": "Full workspace suite in the snapshot",
+          "repro": "cargo test --workspace --all-features --locked",
+          "limitations": "Native-only paths depend on APFS",
+          "blocking": "No"
+        },
+        {
+          "id": "AQ-4",
+          "criterion": "Public API documentation has no warnings",
+          "gate": "rustdoc",
+          "evidence": "Rustdoc with -D warnings",
+          "repro": "RUSTDOCFLAGS='-D warnings' cargo doc --workspace --all-features --no-deps --locked",
+          "limitations": "None",
+          "blocking": "No"
+        },
+        {
+          "id": "AQ-5",
+          "criterion": "Minimum supported Rust version is real",
+          "gate": "msrv",
+          "evidence": "Compiles with 1.91.0",
+          "repro": "cargo +1.91.0 check --workspace --all-features --locked",
+          "limitations": "Check only, not full tests",
+          "blocking": "No"
+        },
+        {
+          "id": "AQ-6",
+          "criterion": "100% critical branch coverage",
+          "gate": "coverage",
+          "evidence": "Branch/region measurements in the evidence directory",
+          "repro": "RUSTUP_TOOLCHAIN=nightly cargo xtask verify coverage --output <evidence>/coverage",
+          "limitations": "Configured gate is non-blocking; the documented target is unmet",
+          "blocking": "No"
+        },
+        {
+          "id": "AQ-7",
+          "criterion": "Safety and certificate logic is mutation-tested",
+          "gate": "safety-mutants",
+          "evidence": "VCE-01 mutation outcomes with matching domain and workspace inputs",
+          "repro": "cargo xtask verify safety-mutants --state <VCE-01-state> --reuse",
+          "limitations": "Safety and certificate modules only",
+          "blocking": "No"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Native storage optimization",
+      "items": [
+        {
+          "id": "NS-1",
+          "criterion": "APFS capabilities, cloning, compression and metadata are validated natively",
+          "gate": "native-apfs",
+          "evidence": "integration_fs and native_backends on APFS",
+          "repro": "VELIQO_TEST_REQUIRE_FS=apfs VELIQO_TEST_REQUIRE_DEDUPE=1 cargo test -p veliqo --test integration_fs --test native_backends --locked",
+          "limitations": "Synthetic files only",
+          "blocking": "No"
+        },
+        {
+          "id": "NS-2",
+          "criterion": "Isolated APFS volume shows real space sharing",
+          "gate": "apfs-volume",
+          "evidence": "Disposable sparse image measurement",
+          "repro": "cargo xtask benchmark apfs-volume --output <evidence>/apfs-volume.json",
+          "limitations": "Volume free delta is not device-level recovery",
+          "blocking": "No"
+        },
+        {
+          "id": "NS-3",
+          "criterion": "Linux Btrfs/XFS compare-and-share",
+          "gate": "linux-native",
+          "evidence": "No Linux host in this environment",
+          "repro": "CI filesystem-integration matrix",
+          "limitations": "Cross compilation is not native validation",
+          "blocking": "Yes"
+        },
+        {
+          "id": "NS-4",
+          "criterion": "Windows NTFS/ReFS behavior",
+          "gate": "windows-native",
+          "evidence": "No Windows host in this environment",
+          "repro": "CI Windows and ReFS jobs",
+          "limitations": "ReFS needs a dedicated runner",
+          "blocking": "Yes"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Data integrity and crash consistency",
+      "items": [
+        {
+          "id": "DI-1",
+          "criterion": "Content and metadata survive every mutation",
+          "gate": "native-apfs",
+          "evidence": "Unconditional byte-equality assertions and metadata tests",
+          "repro": "cargo test -p veliqo --test integration_fs --all-features",
+          "limitations": "Synthetic data",
+          "blocking": "No"
+        },
+        {
+          "id": "DI-2",
+          "description": "",
+          "criterion": "Process-crash recovery is consistent",
+          "gate": "test",
+          "evidence": "crash_recovery and fault-injection tests in the workspace suite",
+          "repro": "cargo test -p veliqo-apfs --test crash_recovery",
+          "limitations": "Power loss is not simulated",
+          "blocking": "No"
+        },
+        {
+          "id": "DI-3",
+          "criterion": "Power-loss durability",
+          "status": "NOT VERIFIED",
+          "evidence": "Requires storage hardware testing",
+          "repro": "Hardware power-cut test",
+          "limitations": "Explicitly not claimed",
+          "blocking": "No"
+        },
+        {
+          "id": "DI-4",
+          "criterion": "Corrupt journal lines never cause data loss",
+          "gate": "test",
+          "evidence": "Journal parser and recovery tests",
+          "repro": "cargo test -p veliqo-persistence --all-features",
+          "limitations": "None",
+          "blocking": "No"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Recovery and failure handling",
+      "items": [
+        {
+          "id": "RF-1",
+          "criterion": "Recovery classifies in-flight operations and never deletes ambiguous files",
+          "gate": "test",
+          "evidence": "Recovery tests for Retry/Complete/Blocked and artifacts",
+          "repro": "cargo test -p veliqo-apfs recovery",
+          "limitations": "Identity equality is the proof",
+          "blocking": "No"
+        },
+        {
+          "id": "RF-2",
+          "criterion": "Inspection and apply are safe and idempotent",
+          "gate": "test",
+          "evidence": "recover and apply_recovery tests",
+          "repro": "cargo test -p veliqo-apfs",
+          "limitations": "Blocked findings need manual review",
+          "blocking": "No"
+        },
+        {
+          "id": "RF-3",
+          "criterion": "Autonomous mutation is gated on recovery state",
+          "gate": "test",
+          "evidence": "Runtime recovery gate tests",
+          "repro": "cargo test -p veliqo runtime",
+          "limitations": "None",
+          "blocking": "No"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Performance and scalability",
+      "items": [
+        {
+          "id": "PF-1",
+          "criterion": "Native optimization performance is measured on the candidate",
+          "gate": "benchmark",
+          "evidence": "Native benchmark data in the evidence directory",
+          "repro": "cargo xtask benchmark trust --output <evidence>/benchmark.json",
+          "limitations": "Synthetic data, warm cache",
+          "blocking": "No"
+        },
+        {
+          "id": "PF-2",
+          "criterion": "Whole-file and partial planning ratios are measured on the candidate",
+          "evidence": "Current synthetic measurements and historical ratios are recorded separately.",
+          "repro": "cargo xtask benchmark planning-evidence --output <evidence>/planning-benchmark.json",
+          "limitations": "Historical harnesses and hosts may differ. Timings are not performance guarantees.",
+          "blocking": "No",
+          "gate": "planning-benchmark"
+        },
+        {
+          "id": "PF-2",
+          "criterion": "Isolated APFS optimization remains efficient",
+          "gate": "apfs-volume",
+          "evidence": "Disposable image benchmark",
+          "repro": "cargo xtask benchmark apfs-volume --output <evidence>/apfs-volume.json",
+          "limitations": "Volume free space includes other activity",
+          "blocking": "No"
+        },
+        {
+          "id": "PF-3",
+          "criterion": "Supported operating envelope is defined",
+          "gate": "benchmark",
+          "evidence": "Workloads up to 100,000 files are measured; larger scales are not advertised for this release",
+          "repro": "See benchmark output",
+          "limitations": "No billion-file claim",
+          "blocking": "No"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "SQL and persistence",
+      "items": [
+        {
+          "id": "SQ-1",
+          "criterion": "SQLite integrity, migrations and bounded queries pass",
+          "gate": "test",
+          "evidence": "Persistence tests and CLI db tests",
+          "repro": "cargo test -p veliqo-persistence --all-features",
+          "limitations": "None",
+          "blocking": "No"
+        },
+        {
+          "id": "SQ-2",
+          "criterion": "Generated schema documentation matches the exporter",
+          "gate": "docs-check",
+          "evidence": "docs pipeline regenerates and compares the schema",
+          "repro": "just docs-check",
+          "limitations": "None",
+          "blocking": "No"
+        },
+        {
+          "id": "SQ-3",
+          "criterion": "Write batching is effective",
+          "gate": "benchmark",
+          "evidence": "SQL micro benchmark in the native benchmark output",
+          "repro": "cargo run --release -p veliqo-persistence --example bench_sql",
+          "limitations": "Machine-specific numbers",
+          "blocking": "No"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Autonomous runtime",
+      "items": [
+        {
+          "id": "RT-1",
+          "criterion": "Every runtime subcommand dispatches",
+          "gate": "test",
+          "evidence": "Regression test runtime_subcommands_dispatch_without_paths",
+          "repro": "cargo test -p veliqo-cli --test db runtime_subcommands_dispatch_without_paths",
+          "limitations": "Fixed in this assessment",
+          "blocking": "No"
+        },
+        {
+          "id": "RT-2",
+          "criterion": "Queue, pause/resume, run-once, cancel and recovery work",
+          "gate": "test",
+          "evidence": "Runtime SDK and persistence tests",
+          "repro": "cargo test -p veliqo runtime",
+          "limitations": "None",
+          "blocking": "No"
+        },
+        {
+          "id": "RT-3",
+          "criterion": "User-service install, execution, shutdown and removal",
+          "gate": "service-install",
+          "evidence": "Not run against the live login session",
+          "repro": "veliqo runtime enable --config <file>; veliqo runtime disable",
+          "limitations": "Would modify the user's service manager",
+          "blocking": "Conditional"
+        },
+        {
+          "id": "RT-4",
+          "criterion": "Watch mode runs and stops cooperatively",
+          "gate": "test",
+          "evidence": "Watch tests; SIGINT exits 130",
+          "repro": "cargo test -p veliqo watch",
+          "limitations": "Foreground only",
+          "blocking": "No"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Native platform compatibility",
+      "items": [
+        {
+          "id": "NP-1",
+          "criterion": "macOS APFS is validated natively",
+          "gate": "native-apfs",
+          "evidence": "Native APFS integration tests in the isolated candidate",
+          "repro": "VELIQO_TEST_REQUIRE_FS=apfs cargo test -p veliqo --test integration_fs --test native_backends",
+          "limitations": "Synthetic files",
+          "blocking": "No"
+        },
+        {
+          "id": "NP-2",
+          "criterion": "Linux is validated natively",
+          "gate": "linux-native",
+          "evidence": "No Linux host",
+          "repro": "CI matrix",
+          "limitations": "Cross compilation is not equivalent",
+          "blocking": "Yes"
+        },
+        {
+          "id": "NP-3",
+          "criterion": "Windows is validated natively",
+          "gate": "windows-native",
+          "evidence": "No Windows host",
+          "repro": "CI Windows jobs",
+          "limitations": "Requires native runners",
+          "blocking": "Yes"
+        },
+        {
+          "id": "NP-4",
+          "criterion": "Windows ReFS is validated on a dedicated runner",
+          "gate": "refs-native",
+          "evidence": "No ReFS runner",
+          "repro": "refs-integration workflow_dispatch",
+          "limitations": "Dedicated infrastructure",
+          "blocking": "Yes"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Cybersecurity",
+      "items": [
+        {
+          "id": "CY-1",
+          "criterion": "No vulnerable dependencies",
+          "gate": "audit",
+          "evidence": "RustSec advisories",
+          "repro": "cargo audit --deny warnings",
+          "limitations": "Database as of the run",
+          "blocking": "No"
+        },
+        {
+          "id": "CY-2",
+          "criterion": "License, source and advisory policy holds",
+          "gate": "deny",
+          "evidence": "cargo-deny",
+          "repro": "cargo deny check",
+          "limitations": "None",
+          "blocking": "No"
+        },
+        {
+          "id": "CY-3",
+          "criterion": "Untrusted parsers resist fuzzing",
+          "gate": "fuzz-policy",
+          "evidence": "100,000 executions; the journal target is a separate gate",
+          "repro": "cargo +nightly fuzz run policy fuzz/corpus/policy -- -runs=100000",
+          "limitations": "Time-bounded, corpus-dependent",
+          "blocking": "No"
+        },
+        {
+          "id": "CY-4",
+          "criterion": "Journal parser resists fuzzing",
+          "gate": "fuzz-journal",
+          "evidence": "100,000 executions",
+          "repro": "cargo +nightly fuzz run journal fuzz/corpus/journal -- -runs=100000",
+          "limitations": "Time-bounded",
+          "blocking": "No"
+        },
+        {
+          "id": "CY-5",
+          "criterion": "Deterministic state transitions have no UB under Miri",
+          "gate": "miri",
+          "evidence": "Miri on opstate tests",
+          "repro": "cargo +nightly miri test -p veliqo-domain --lib opstate::tests",
+          "limitations": "Selected code only",
+          "blocking": "No"
+        },
+        {
+          "id": "CY-6",
+          "criterion": "Operation state machine is model-checked",
+          "gate": "kani-domain",
+          "evidence": "Kani operation-state harnesses in the kani-domain log",
+          "repro": "cargo kani -p veliqo-domain",
+          "limitations": "State machine only",
+          "blocking": "No"
+        },
+        {
+          "id": "CY-7",
+          "criterion": "Independent security review",
+          "gate": "independent-security-review",
+          "evidence": "No external reviewer or digest-bound report",
+          "repro": "cargo xtask release check --tag v0.0.1",
+          "limitations": "External dependency",
+          "blocking": "Yes"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Documentation",
+      "items": [
+        {
+          "id": "DO-1",
+          "criterion": "Documentation pipeline passes",
+          "gate": "docs-check",
+          "evidence": "Generated docs, examples, package docs, rustdoc, site and browser check",
+          "repro": "just docs-check",
+          "limitations": "Four mdBook browser warnings",
+          "blocking": "No"
+        },
+        {
+          "id": "DO-2",
+          "criterion": "Generated documentation matches its sources",
+          "gate": "docs-check",
+          "evidence": "cargo xtask docs check",
+          "repro": "cargo xtask docs check",
+          "limitations": "None",
+          "blocking": "No"
+        },
+        {
+          "id": "DO-3",
+          "criterion": "Workflows are syntactically valid",
+          "gate": "actionlint",
+          "evidence": "actionlint",
+          "repro": "actionlint",
+          "limitations": "Static only",
+          "blocking": "No"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Supply-chain security",
+      "items": [
+        {
+          "id": "SC-1",
+          "criterion": "Locked dependency graph and policy",
+          "gate": "deny",
+          "evidence": "All gates use --locked; cargo-deny passes",
+          "repro": "cargo deny check",
+          "limitations": "None",
+          "blocking": "No"
+        },
+        {
+          "id": "SC-2",
+          "criterion": "SBOM is deterministic",
+          "gate": "sbom",
+          "evidence": "Two independent generations are compared",
+          "repro": "cargo xtask verify sbom --output <file>",
+          "limitations": "Union of CLI dependencies for all targets",
+          "blocking": "No"
+        },
+        {
+          "id": "SC-3",
+          "criterion": "Build provenance and artifact attestations",
+          "gate": "dist-build",
+          "evidence": "Requires the GitHub release environment",
+          "repro": "gh attestation verify <artifact> --repo <owner>/<repo>",
+          "limitations": "No repository exists",
+          "blocking": "Yes"
+        },
+        {
+          "id": "SC-4",
+          "criterion": "Signed and notarized artifacts",
+          "status": "NOT VERIFIED",
+          "evidence": "Not claimed and not produced",
+          "repro": "codesign -dv --verbose=4 <artifact>",
+          "limitations": "Distribution decision",
+          "blocking": "Yes"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Packaging and distribution",
+      "items": [
+        {
+          "id": "PD-1",
+          "criterion": "Every crate packages",
+          "gate": "package",
+          "evidence": "cargo package for the workspace",
+          "repro": "cargo package --workspace --allow-dirty --no-verify --locked",
+          "limitations": "No repository metadata in manifests",
+          "blocking": "No"
+        },
+        {
+          "id": "PD-2",
+          "criterion": "Every packaged workspace crate builds independently",
+          "gate": "package-verify",
+          "evidence": "Cargo verifies all ten package archives",
+          "repro": "cargo package --workspace --allow-dirty --locked",
+          "limitations": "Local package verification; no registry publication",
+          "blocking": "No"
+        },
+        {
+          "id": "PD-3",
+          "criterion": "Distribution plan builds all artifacts and installers",
+          "gate": "dist-build",
+          "evidence": "dist plan fails without a repository URL",
+          "repro": "dist plan --tag=v0.0.1",
+          "limitations": "External CI",
+          "blocking": "Yes"
+        },
+        {
+          "id": "PD-4",
+          "criterion": "Release artifacts are reproducible and checksummed",
+          "gate": "repro",
+          "evidence": "Two clean path-normalized builds compare equal",
+          "repro": "cargo xtask release repro --output <file>",
+          "limitations": "Same host and fixed paths only",
+          "blocking": "No"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Installation, upgrade, rollback and uninstall",
+      "items": [
+        {
+          "id": "IU-1",
+          "criterion": "Fresh install from source",
+          "gate": "lifecycle",
+          "evidence": "Installed into an isolated root",
+          "repro": "cargo xtask release install-test",
+          "limitations": "Not the distributed installer",
+          "blocking": "No"
+        },
+        {
+          "id": "IU-2",
+          "criterion": "Upgrade replaces an existing install",
+          "gate": "lifecycle",
+          "evidence": "Disposable install of 0.0.0 upgraded to 0.0.1; both versions verified",
+          "repro": "cargo xtask release install-test",
+          "limitations": "Synthetic previous version from the candidate source",
+          "blocking": "No"
+        },
+        {
+          "id": "IU-3",
+          "criterion": "Uninstall removes the binary",
+          "gate": "lifecycle",
+          "evidence": "cargo uninstall",
+          "repro": "cargo xtask release install-test",
+          "limitations": "None",
+          "blocking": "No"
+        },
+        {
+          "id": "IU-4",
+          "criterion": "Rollback to a previous release",
+          "status": "NOT VERIFIED",
+          "evidence": "No previous release or second artifact exists",
+          "repro": "Install vX then vY and roll back",
+          "limitations": "Initial release has no historical upgrade scenario",
+          "blocking": "Yes"
+        },
+        {
+          "id": "IU-5",
+          "criterion": "Distributed shell/PowerShell installers",
+          "gate": "dist-build",
+          "evidence": "Installers are generated by cargo-dist",
+          "repro": "Run the generated installer",
+          "limitations": "External CI",
+          "blocking": "Yes"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Final release approval",
+      "items": [
+        {
+          "id": "FA-1",
+          "criterion": "Every mandatory local gate passes",
+          "evidence": "Computed from every mandatory candidate gate.",
+          "repro": "See sections above",
+          "limitations": "Native cross-platform gates unavailable",
+          "blocking": "No"
+        },
+        {
+          "id": "FA-2",
+          "criterion": "Zero unresolved release blockers",
+          "status": "FAIL",
+          "evidence": "Independent review, native runners and publication authorization remain outstanding.",
+          "repro": "See the blocker register",
+          "limitations": "External dependencies",
+          "blocking": "Yes"
+        },
+        {
+          "id": "FA-3",
+          "criterion": "Evidence is bound to an immutable revision",
+          "evidence": "Bound to the deterministic source digest and recorded Git HEAD",
+          "repro": "cargo xtask publication verify .",
+          "limitations": "Uncommitted source is identified by its digest",
+          "blocking": "Yes",
+          "gate": "candidate-integrity"
+        },
+        {
+          "id": "FA-4",
+          "criterion": "Stable release review gate",
+          "gate": "independent-security-review",
+          "evidence": "Requires a tag and VELIQO_STABLE_REVIEW with independent reports",
+          "repro": "cargo xtask release check --tag v0.0.1",
+          "limitations": "External reviewers and secret",
+          "blocking": "Yes"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Final engineering completion matrix",
+      "items": [
+        {
+          "id": "VCE-09.3-fmt",
+          "criterion": "Formatting",
+          "gate": "fmt",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-clippy",
+          "criterion": "Strict Clippy",
+          "gate": "clippy",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-test",
+          "criterion": "Workspace tests",
+          "gate": "test",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-rustdoc",
+          "criterion": "Rustdoc",
+          "gate": "rustdoc",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-doc",
+          "criterion": "Documentation tests",
+          "gate": "doc",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-docs-check",
+          "criterion": "Documentation validation",
+          "gate": "docs-check",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-msrv",
+          "criterion": "Rust 1.91",
+          "gate": "msrv",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-audit",
+          "criterion": "Dependency audit",
+          "gate": "audit",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-deny",
+          "criterion": "Cargo deny",
+          "gate": "deny",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-actionlint",
+          "criterion": "Actionlint",
+          "gate": "actionlint",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-tool-parity",
+          "criterion": "Engineering tool parity",
+          "gate": "tool-parity",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-safety-mutants",
+          "criterion": "Mutation testing",
+          "gate": "safety-mutants",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-repro",
+          "criterion": "Reproducible builds",
+          "gate": "repro",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-package",
+          "criterion": "Package creation",
+          "gate": "package",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-package-verify",
+          "criterion": "Package verification",
+          "gate": "package-verify",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-lifecycle",
+          "criterion": "Installation, upgrade and uninstallation",
+          "gate": "lifecycle",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-ci-local",
+          "criterion": "Applicable local CI commands",
+          "gate": "ci-local",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-native-apfs",
+          "criterion": "Native APFS tests",
+          "gate": "native-apfs",
+          "evidence": "Revision bound gate result and log.",
+          "limitations": "Gate has no verified result for this candidate."
+        },
+        {
+          "id": "VCE-09.3-candidate-integrity",
+          "criterion": "Candidate integrity and revision bound evidence",
+          "gate": "candidate-integrity",
+          "evidence": "Manifest verification with before and after source digest checks.",
+          "limitations": "No signed release or committed revision."
+        }
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "id": "release-authorization",
+      "blocker": "Publication is not authorized",
+      "resolution": "Obtain explicit authorization and use the release workflow on a clean revision."
+    },
+    {
+      "id": "independent-review",
+      "blocker": "Independent security review and reproduction are unverified",
+      "resolution": "Obtain genuine independent review and reproduction evidence."
+    },
+    {
+      "id": "native-runners",
+      "blocker": "Windows and ReFS verification require native runners",
+      "resolution": "Run the applicable native CI jobs on their designated runners."
+    }
+  ],
+  "external_blockers": [
+    "Independent security review and reproduction require independent reviewers.",
+    "Windows and ReFS verification require native runners."
+  ],
+  "native_platforms": {
+    "macos-apfs": "NOT VERIFIED",
+    "macos-non-apfs": "NOT VERIFIED",
+    "linux-btrfs": "NOT VERIFIED",
+    "linux-xfs": "NOT VERIFIED",
+    "linux-zfs-read-only": "NOT VERIFIED",
+    "windows-ntfs": "NOT VERIFIED",
+    "windows-refs": "NOT VERIFIED",
+    "windows-usn-checkpoint": "NOT VERIFIED"
+  },
+  "security": {
+    "advisories": "See the audit gate",
+    "license_source_policy": "See the deny gate",
+    "fuzzing": "See the fuzz gates",
+    "miri": "See the miri gate",
+    "kani": "See the kani-domain, kani-safety, kani-core and kani-persistence gates.",
+    "mutation_testing": "See safety-mutants; VCE-01 results reused after verifying identical inputs.",
+    "independent_security_review": "NOT VERIFIED",
+    "independent_reproduction": "NOT VERIFIED"
+  },
+  "benchmarks": {
+    "scope": "Historical performance evidence is not asserted for this candidate; see VCE-01.3 evidence for its own revision."
+  },
+  "artifacts": {
+    "sbom": ".publication/vce-09-3-r22-evidence/sbom.cdx.json",
+    "reproducibility": ".publication/vce-09-3-r22-evidence/repro-artifact.json",
+    "candidate_manifest": ".publication/vce-09-3-final-r22-v0.0.1/RELEASE_MANIFEST.json",
+    "build_provenance": null,
+    "provenance_note": "No GitHub attestation exists without a repository and release workflow.",
+    "planning_benchmark": ".publication/vce-09-3-r22-evidence/planning-benchmark.json"
+  },
+  "known_limitations": [
+    "Power loss durability and unavailable native platforms remain unverified.",
+    "Volume free space does not establish device level recovery.",
+    "Local verification does not establish hosted CI execution."
+  ],
+  "mandatory_gates": [
+    "fmt",
+    "clippy",
+    "test",
+    "doc",
+    "build",
+    "rustdoc",
+    "docs-check",
+    "audit",
+    "deny",
+    "tool-parity",
+    "safety-mutants",
+    "actionlint",
+    "msrv",
+    "native-apfs",
+    "sbom",
+    "repro",
+    "package",
+    "package-verify",
+    "lifecycle",
+    "ci-local",
+    "candidate-integrity",
+    "linux-native",
+    "nextest",
+    "loom",
+    "journal-simulation",
+    "formal-tla",
+    "kani-domain",
+    "kani-safety",
+    "kani-core",
+    "kani-persistence",
+    "miri",
+    "fuzz-policy",
+    "fuzz-journal",
+    "fuzz-journal-recovery",
+    "coverage",
+    "mutants-opstate",
+    "mutants-core",
+    "benchmark",
+    "apfs-volume",
+    "dist-plan",
+    "dist-build",
+    "planning-benchmark"
+  ]
+}

@@ -1,0 +1,362 @@
+# Canonical index of the repository-local agent harness.
+# Descriptions live only in each SKILL.md frontmatter; this registry owns
+# activation metadata, scope and priority used by deterministic routing.
+
+schema_version = 1
+
+[harness]
+name = "veliqo-agent-harness"
+version = "1.0.0"
+root_instructions = "AGENTS.md"
+invariants = "INVARIANTS.md"
+skills_dir = ".agents/skills"
+rules_dir = ".agents/rules"
+workflows_dir = ".agents/workflows"
+evals_dir = ".agents/evals"
+schemas_dir = ".agents/schemas"
+
+[[skills]]
+name = "filesystem-safety"
+path = ".agents/skills/filesystem-safety/SKILL.md"
+scope = "repo"
+priority = 95
+paths = [
+  "crates/apfs",
+  "crates/engine",
+  "crates/persistence/src",
+  "crates/system/src/backend",
+]
+activation = [
+  "filesystem mutation",
+  "apfs",
+  "file identity",
+  "metadata preservation",
+  "journal recovery",
+  "crash recovery",
+  "clone replacement",
+  "transparent compression",
+  "data loss",
+  "toctou",
+  "concurrent modification",
+  "shared block",
+  "safe replacement",
+]
+references = ["references/mutation-checklist.md"]
+
+[[skills]]
+name = "persistence"
+path = ".agents/skills/persistence/SKILL.md"
+scope = "repo"
+priority = 90
+paths = ["crates/persistence"]
+activation = [
+  "sqlite",
+  "rusqlite",
+  "database",
+  "schema migration",
+  "transaction",
+  "durability",
+  "crash consistency",
+  "write ahead log",
+  "journal",
+  "cache record",
+  "sql migration",
+]
+references = []
+
+[[skills]]
+name = "cybersecurity"
+path = ".agents/skills/cybersecurity/SKILL.md"
+scope = "repo"
+priority = 88
+paths = ["crates/system/src/backend", "crates/apfs/src"]
+activation = [
+  "security",
+  "threat model",
+  "vulnerability",
+  "path traversal",
+  "symlink attack",
+  "untrusted input",
+  "privilege",
+  "sandbox",
+  "secret handling",
+  "injection",
+  "permission boundary",
+]
+
+[[skills]]
+name = "rust-engineering"
+path = ".agents/skills/rust-engineering/SKILL.md"
+scope = "repo"
+priority = 80
+paths = ["crates/domain", "crates/core"]
+activation = [
+  "rust",
+  "cargo",
+  "clippy",
+  "borrow checker",
+  "lifetime",
+  "ownership",
+  "trait",
+  "rustfmt",
+  "compiler error",
+  "type system",
+  "serde",
+  "unsafe rust",
+]
+references = ["references/quality-gates.md"]
+
+[[skills]]
+name = "testing"
+path = ".agents/skills/testing/SKILL.md"
+scope = "repo"
+priority = 78
+paths = ["crates/*/tests", "fuzz"]
+activation = [
+  "test",
+  "regression test",
+  "coverage",
+  "proptest",
+  "fuzz",
+  "integration test",
+  "unit test",
+  "test plan",
+  "verification record",
+  "test failure",
+]
+
+[[skills]]
+name = "formal-verification"
+path = ".agents/skills/formal-verification/SKILL.md"
+scope = "repo"
+priority = 76
+paths = ["verification", "crates/*/src/proofs"]
+activation = [
+  "formal verification",
+  "kani",
+  "tla",
+  "proof",
+  "model check",
+  "smt",
+  "loom",
+  "exhaustive",
+  "verification harness",
+  "state machine",
+]
+
+[[skills]]
+name = "performance"
+path = ".agents/skills/performance/SKILL.md"
+scope = "repo"
+priority = 74
+paths = ["crates/apfs/src", "crates/core/src"]
+activation = [
+  "performance",
+  "slow",
+  "optimize",
+  "throughput",
+  "latency",
+  "allocation",
+  "profil",
+  "hot loop",
+  "performance regression",
+  "memory usage",
+]
+
+[[skills]]
+name = "benchmarking"
+path = ".agents/skills/benchmarking/SKILL.md"
+scope = "repo"
+priority = 72
+paths = ["crates/core/benches", "crates/engine/benches", "scripts/bench*"]
+activation = [
+  "benchmark",
+  "sample size",
+  "statistical",
+  "variance",
+  "flamegraph",
+  "baseline measurement",
+  "criterion",
+  "wall clock",
+  "measure performance",
+  "bench harness",
+]
+
+[[skills]]
+name = "architecture"
+path = ".agents/skills/architecture/SKILL.md"
+scope = "repo"
+priority = 70
+paths = ["crates/veliqo", "crates/cli", "docs/adr"]
+activation = [
+  "architecture",
+  "module boundary",
+  "crate boundary",
+  "dependency direction",
+  "separation of concerns",
+  "design decision",
+  "adr",
+  "deep module",
+  "workspace layout",
+  "interface design",
+]
+
+[[skills]]
+name = "implementation"
+path = ".agents/skills/implementation/SKILL.md"
+scope = "repo"
+priority = 68
+activation = [
+  "implement",
+  "add feature",
+  "write code",
+  "wire up",
+  "end to end",
+  "acceptance criteria",
+  "make the change",
+  "build the feature",
+  "complete behavior",
+]
+
+[[skills]]
+name = "code-simplification"
+path = ".agents/skills/code-simplification/SKILL.md"
+scope = "repo"
+priority = 66
+activation = [
+  "simplify",
+  "refactor",
+  "dead code",
+  "duplication",
+  "over engineering",
+  "reduce complexity",
+  "clean up",
+  "yagni",
+  "too long",
+  "unnecessary abstraction",
+]
+
+[[skills]]
+name = "cross-platform"
+path = ".agents/skills/cross-platform/SKILL.md"
+scope = "repo"
+priority = 64
+paths = ["crates/system"]
+activation = [
+  "cross platform",
+  "linux",
+  "windows",
+  "macos",
+  "portability",
+  "cfg target",
+  "platform support",
+  "native backend",
+  "compile on",
+  "target triple",
+]
+
+[[skills]]
+name = "documentation"
+path = ".agents/skills/documentation/SKILL.md"
+scope = "repo"
+priority = 62
+paths = ["docs", "README.md"]
+activation = [
+  "documentation",
+  "readme",
+  "rustdoc",
+  "docs check",
+  "changelog",
+  "markdown",
+  "doc comment",
+  "user guide",
+  "document behavior",
+  "missing docs",
+]
+
+[[skills]]
+name = "release-engineering"
+path = ".agents/skills/release-engineering/SKILL.md"
+scope = "release"
+priority = 60
+paths = ["release", "dist-workspace.toml", "dependency-exceptions.toml", "scripts/release"]
+activation = [
+  "release",
+  "cargo dist",
+  "version bump",
+  "release artifact",
+  "sbom",
+  "reproducible build",
+  "release evidence",
+  "signing",
+  "publish crate",
+  "tag the release",
+  "dependency upgrade",
+  "dependency freshness",
+  "msrv",
+  "cargo outdated",
+  "cargo audit",
+  "cargo deny",
+  "duplicate dependency",
+]
+references = ["references/release-gates.md"]
+
+[[skills]]
+name = "publication-safety"
+path = ".agents/skills/publication-safety/SKILL.md"
+scope = "release"
+priority = 58
+paths = ["xtask/src/publication.rs"]
+activation = [
+  "publication",
+  "public repo",
+  "allowlist",
+  "private path",
+  "source archive",
+  "gitignore",
+  "redact",
+  "confidential",
+  "leak",
+  "publish source",
+]
+references = ["references/allowlist.md"]
+
+[[skills]]
+name = "scientific-research"
+path = ".agents/skills/scientific-research/SKILL.md"
+scope = "review"
+priority = 50
+paths = ["docs/research"]
+activation = [
+  "research",
+  "paper",
+  "arxiv",
+  "literature",
+  "citation",
+  "hypothesis",
+  "experiment design",
+  "scientific",
+  "source quality",
+  "reproduce study",
+]
+
+[[skills]]
+name = "code-discovery"
+path = ".agents/skills/code-discovery/SKILL.md"
+scope = "repo"
+priority = 85
+paths = ["xtask/src", ".graphifyignore"]
+activation = [
+  "code discovery",
+  "code navigation",
+  "knowledge graph",
+  "graphify",
+  "find symbol",
+  "symbol lookup",
+  "where is defined",
+  "token budget",
+  "context window",
+  "search codebase",
+  "incremental index",
+]
+references = []

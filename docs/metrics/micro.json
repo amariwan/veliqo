@@ -1,0 +1,38 @@
+{
+  "captured_utc": "2026-12-17T13:13:50+00:00",
+  "hardware": "Apple Silicon (historical capture)",
+  "os": "macOS 27.4",
+  "temporary_filesystem": "apfs",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "chunking": {
+    "mib": 64,
+    "seconds": 0.035,
+    "mib_per_second": 1834.4,
+    "chunks": 7152,
+    "mean_bytes": 9383,
+    "p50_bytes": 9254,
+    "p95_bytes": 13942,
+    "p99_bytes": 17142,
+    "matching_percent": 99.9
+  },
+  "sql": {
+    "legacy_update_ms": 5.646,
+    "prepare_ns": 3011.5,
+    "cached_ns": 1104.0,
+    "held_ns": 1024.5,
+    "individual_write_ms": 89.1,
+    "batch_write_ms": 0.6
+  },
+  "processes": {
+    "chunking": {
+      "max_rss_bytes": 137150464,
+      "user_seconds": 0.23,
+      "system_seconds": 0.01
+    },
+    "sql": {
+      "max_rss_bytes": 9486336,
+      "user_seconds": 2.45,
+      "system_seconds": 1.64
+    }
+  }
+}

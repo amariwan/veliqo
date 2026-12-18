@@ -1,0 +1,363 @@
+
+# =============================================================================
+# Veliqo — Repository Hygiene & Publication Safety
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Rust build artifacts
+# -----------------------------------------------------------------------------
+target/
+dist/
+*.rlib
+*.rmeta
+*.dSYM/
+*.pdb
+*.ilk
+*.exp
+*.obj
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+.cargo-cache/
+
+# -----------------------------------------------------------------------------
+# Generated documentation
+# -----------------------------------------------------------------------------
+/book/
+/docs-book/
+/site/
+/docs/generated-local/
+/docs/.cache/
+.rustdoc/
+
+# -----------------------------------------------------------------------------
+# Code discovery index (generated, never published)
+# -----------------------------------------------------------------------------
+/graphify-out/
+
+# -----------------------------------------------------------------------------
+# Package managers and local dependencies
+# -----------------------------------------------------------------------------
+node_modules/
+.npm/
+.pnpm-store/
+.bun/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+.npmrc.local
+
+# -----------------------------------------------------------------------------
+# Environment and credentials
+# -----------------------------------------------------------------------------
+.env
+.env.*
+.envrc.local
+!.env.example
+!.env.template
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.kdbx
+
+credentials.json
+credentials.local.json
+secrets.json
+secrets.local.*
+auth.json
+.netrc
+.npmrc.private
+
+/.secrets/
+/secrets/
+/credentials/
+/.cargo/credentials
+/.cargo/credentials.toml
+/.cargo/config.local.toml
+
+# -----------------------------------------------------------------------------
+# AI agents — local runtime state
+# -----------------------------------------------------------------------------
+/.agents/runtime/
+/.agents/cache/
+/.agents/logs/
+/.agents/sessions/
+/.agents/local/
+/.agents/state/
+/.agents/memory/
+/.agents/checkpoints/
+/.agents/handoffs/
+/.agents/telemetry/
+/.agents/evals/results/
+/.agents/evals/fixtures/**/target/
+
+/.codex/config.toml
+/.codex/auth.json
+/.codex/log/
+/.codex/logs/
+/.codex/local/
+/.codex/cache/
+/.codex/sessions/
+/.codex/history.jsonl
+/.codex/memories/
+/.codex/tmp/
+
+/.claude/
+/.opencode/cache/
+/.opencode/logs/
+/.opencode/sessions/
+/.opencode/local/
+/.opencode/auth.json
+/.cursor/local/
+/.aider*
+/.github/copilot-memories.jsonl
+
+# Local model artifacts
+/models/
+/model-cache/
+/.ollama/
+*.gguf
+*.safetensors
+*.onnx
+
+# -----------------------------------------------------------------------------
+# Publication and release preparation
+# -----------------------------------------------------------------------------
+/.publication/
+/.release/
+/.release-candidates/
+/release/local/
+/release/staging/
+/release/private/
+/artifacts/
+/dist-artifacts/
+/release-artifacts/
+/release-evidence/local/
+/RELEASE_READINESS.local.md
+/RELEASE_EVIDENCE.local.json
+
+# -----------------------------------------------------------------------------
+# Private research and strategic planning
+# -----------------------------------------------------------------------------
+/VISION*.md
+/ROADMAP.private.md
+/STRATEGY.private.md
+/RESEARCH_AGENDA.private.md
+
+/docs/research/
+/docs/benchmarks/
+/research/private/
+/research/unpublished/
+/research/results/
+/research/experiments/
+/research/datasets/
+/datasets/private/
+/tools/merkle-lab/
+/experiments/
+/prototypes/
+/.simulations/
+
+# -----------------------------------------------------------------------------
+# Native filesystem testing
+# -----------------------------------------------------------------------------
+/.test-volumes/
+/.test-mounts/
+/.test-data/
+/.test-runtime/
+/.test-snapshots/
+/test-results/
+/test-artifacts/
+
+*.sparseimage
+*.sparsebundle/
+*.qcow2
+*.vhd
+*.vhdx
+*.vmdk
+*.img
+*.dmg
+*.core
+*.crash
+*.ips
+core.[0-9]*
+
+# -----------------------------------------------------------------------------
+# Runtime databases and persistent state
+# -----------------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+*.mdb
+*.lmdb
+
+/.veliqo/
+/.runtime/
+/.cache/
+/state/local/
+
+# Veliqo runtime recovery artifacts
+.veliqo-tmp.*
+*.veliqo-changed
+
+# -----------------------------------------------------------------------------
+# Formal verification
+# -----------------------------------------------------------------------------
+/verification/tla/states/
+/verification/tla/lib/
+/verification/tla/*_TTrace_*
+/verification/results/
+/verification/cache/
+/verification/artifacts/
+/kani-results/
+
+# -----------------------------------------------------------------------------
+# Fuzzing
+# -----------------------------------------------------------------------------
+/fuzz/corpus/*/*
+/fuzz/artifacts/
+/fuzz/coverage/
+/fuzz/target/
+
+# Preserve curated regression seeds
+!/fuzz/corpus/policy/default.toml
+!/fuzz/corpus/journal/started.json
+!/fuzz/corpus/journal_recovery/started.json
+
+# -----------------------------------------------------------------------------
+# Coverage, profiling and benchmark output
+# -----------------------------------------------------------------------------
+coverage/
+*.profraw
+*.profdata
+*.gcda
+*.gcno
+lcov.info
+*.trace
+*.heapprofile
+*.cpuprofile
+
+/criterion/
+/benchmark-results/
+/benchmark-artifacts/
+/flamegraphs/
+/profiles/
+
+# -----------------------------------------------------------------------------
+# Python — legacy and external tooling
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+*.egg-info/
+.coverage
+.codex
+note
+.graphifyignore
+# -----------------------------------------------------------------------------
+# Archives and distribution binaries
+# -----------------------------------------------------------------------------
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.tgz
+*.zip
+*.7z
+*.rar
+*.msi
+*.pkg
+*.deb
+*.rpm
+*.AppImage
+
+# -----------------------------------------------------------------------------
+# Logs, temporary files and backups
+# -----------------------------------------------------------------------------
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.pid
+*.patch
+*.swp
+*.swo
+*~
+
+/tmp/
+/temp/
+/logs/
+/backups/
+
+# -----------------------------------------------------------------------------
+# Editors and IDEs
+# -----------------------------------------------------------------------------
+.idea/
+.vscode/
+.fleet/
+.history/
+*.iml
+*.sublime-workspace
+
+# -----------------------------------------------------------------------------
+# macOS
+# -----------------------------------------------------------------------------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.DocumentRevisions-V100
+.TemporaryItems
+.AppleDouble
+.LSOverride
+
+# -----------------------------------------------------------------------------
+# Windows
+# -----------------------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# -----------------------------------------------------------------------------
+# Linux
+# -----------------------------------------------------------------------------
+.directory
+.Trash-*
+.nfs*
+
+# -----------------------------------------------------------------------------
+# Explicitly preserve canonical project files
+# -----------------------------------------------------------------------------
+!/Cargo.lock
+!/Cargo.toml
+!/rust-toolchain.toml
+!/.cargo/config.toml
+!/AGENTS.md
+!/INVARIANTS.md
+!/LICENSE
+!/SECURITY.md
+!/CONTRIBUTING.md
+!/TRUST.md
+!/README.md
+!/justfile
+!/deny.toml
+!/dependency-exceptions.toml
+!/dist-workspace.toml

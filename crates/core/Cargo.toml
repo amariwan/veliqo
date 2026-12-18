@@ -1,0 +1,36 @@
+[package]
+readme = "README.md"
+name = "veliqo-core"
+autoexamples = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+description = "Portable discovery, hashing, planning, and report assembly for Veliqo"
+
+[dependencies]
+veliqo-domain = { workspace = true }
+veliqo-policy = { workspace = true }
+blake3 = { workspace = true }
+
+[dev-dependencies]
+criterion = { workspace = true }
+
+[target.'cfg(unix)'.dev-dependencies]
+libc = { workspace = true }
+
+[[bench]]
+name = "planning"
+harness = false
+
+[[example]]
+name = "bench_chunking"
+path = "examples/bench_chunking.rs"
+
+[[example]]
+name = "bench_metrics"
+path = "examples/bench_metrics.rs"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

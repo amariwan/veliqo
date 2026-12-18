@@ -1,0 +1,18 @@
+schema_version = 1
+# Default policy: allow everything; safety invariants are enforced by the APFS engine.
+excludes = []
+
+# Example rules:
+# [[rules]]
+# id = "skip-photos"
+# priority = 100
+# action = "exclude"
+# reason = "Do not touch Photos library"
+# when = { path_contains = "Photos Library.photoslibrary" }
+#
+# [[rules]]
+# id = "archive-cold-data"
+# priority = 50
+# action = "allow"
+# reason = "Cold files may get the strongest optimization"
+# when = { workload = "cold" }

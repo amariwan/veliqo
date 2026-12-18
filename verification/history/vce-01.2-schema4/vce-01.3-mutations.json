@@ -1,0 +1,3573 @@
+{
+  "caught": 245,
+  "missed": 0,
+  "raw_outcomes_sha256": "97bc5cd0cb1e0ced083169158a4c60abd07073cb59976d2fa75e2ef18d213203",
+  "scenarios": [
+    {
+      "file": null,
+      "span": null,
+      "summary": "Success"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 73,
+          "line": 44
+        },
+        "start": {
+          "column": 9,
+          "line": 44
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 73,
+          "line": 44
+        },
+        "start": {
+          "column": 9,
+          "line": 44
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 41,
+          "line": 44
+        },
+        "start": {
+          "column": 39,
+          "line": 44
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 30,
+          "line": 44
+        },
+        "start": {
+          "column": 28,
+          "line": 44
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 64
+        },
+        "start": {
+          "column": 9,
+          "line": 64
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 65,
+          "line": 44
+        },
+        "start": {
+          "column": 63,
+          "line": 44
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 32,
+          "line": 64
+        },
+        "start": {
+          "column": 5,
+          "line": 59
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 32,
+          "line": 64
+        },
+        "start": {
+          "column": 5,
+          "line": 59
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 62
+        },
+        "start": {
+          "column": 9,
+          "line": 62
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 63
+        },
+        "start": {
+          "column": 9,
+          "line": 63
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 60
+        },
+        "start": {
+          "column": 9,
+          "line": 60
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 61
+        },
+        "start": {
+          "column": 9,
+          "line": 61
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 25,
+          "line": 61
+        },
+        "start": {
+          "column": 23,
+          "line": 61
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 30,
+          "line": 64
+        },
+        "start": {
+          "column": 28,
+          "line": 64
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 76
+        },
+        "start": {
+          "column": 5,
+          "line": 69
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 76
+        },
+        "start": {
+          "column": 5,
+          "line": 69
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 47,
+          "line": 70
+        },
+        "start": {
+          "column": 45,
+          "line": 70
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 36,
+          "line": 71
+        },
+        "start": {
+          "column": 34,
+          "line": 71
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 45,
+          "line": 73
+        },
+        "start": {
+          "column": 43,
+          "line": 73
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 47,
+          "line": 74
+        },
+        "start": {
+          "column": 45,
+          "line": 74
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 37,
+          "line": 157
+        },
+        "start": {
+          "column": 9,
+          "line": 148
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 179
+        },
+        "start": {
+          "column": 9,
+          "line": 173
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 13,
+          "line": 173
+        },
+        "start": {
+          "column": 12,
+          "line": 173
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 26,
+          "line": 184
+        },
+        "start": {
+          "column": 9,
+          "line": 184
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 28,
+          "line": 189
+        },
+        "start": {
+          "column": 9,
+          "line": 189
+        }
+      },
+      "summary": "Unviable"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 225
+        },
+        "start": {
+          "column": 9,
+          "line": 202
+        }
+      },
+      "summary": "Unviable"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 13,
+          "line": 202
+        },
+        "start": {
+          "column": 12,
+          "line": 202
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 25,
+          "line": 205
+        },
+        "start": {
+          "column": 23,
+          "line": 205
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 209
+        },
+        "start": {
+          "column": 13,
+          "line": 209
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 35,
+          "line": 210
+        },
+        "start": {
+          "column": 17,
+          "line": 210
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 38,
+          "line": 219
+        },
+        "start": {
+          "column": 36,
+          "line": 219
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 31,
+          "line": 216
+        },
+        "start": {
+          "column": 29,
+          "line": 216
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 21,
+          "line": 240
+        },
+        "start": {
+          "column": 5,
+          "line": 238
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 46,
+          "line": 254
+        },
+        "start": {
+          "column": 9,
+          "line": 254
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 40,
+          "line": 264
+        },
+        "start": {
+          "column": 9,
+          "line": 264
+        }
+      },
+      "summary": "Unviable"
+    },
+    {
+      "file": "crates/domain/src/certificate.rs",
+      "span": {
+        "end": {
+          "column": 38,
+          "line": 259
+        },
+        "start": {
+          "column": 9,
+          "line": 259
+        }
+      },
+      "summary": "Unviable"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 13,
+          "line": 90
+        },
+        "start": {
+          "column": 9,
+          "line": 89
+        }
+      },
+      "summary": "Unviable"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 21,
+          "line": 95
+        },
+        "start": {
+          "column": 9,
+          "line": 95
+        }
+      },
+      "summary": "Unviable"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 19,
+          "line": 100
+        },
+        "start": {
+          "column": 9,
+          "line": 100
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 19,
+          "line": 100
+        },
+        "start": {
+          "column": 9,
+          "line": 100
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 105
+        },
+        "start": {
+          "column": 9,
+          "line": 105
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 24,
+          "line": 110
+        },
+        "start": {
+          "column": 9,
+          "line": 110
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 24,
+          "line": 110
+        },
+        "start": {
+          "column": 9,
+          "line": 110
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 115
+        },
+        "start": {
+          "column": 9,
+          "line": 115
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 115
+        },
+        "start": {
+          "column": 9,
+          "line": 115
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 120
+        },
+        "start": {
+          "column": 9,
+          "line": 120
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 120
+        },
+        "start": {
+          "column": 9,
+          "line": 120
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 120
+        },
+        "start": {
+          "column": 9,
+          "line": 120
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 120
+        },
+        "start": {
+          "column": 9,
+          "line": 120
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 120
+        },
+        "start": {
+          "column": 9,
+          "line": 120
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 120
+        },
+        "start": {
+          "column": 9,
+          "line": 120
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 120
+        },
+        "start": {
+          "column": 9,
+          "line": 120
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 120
+        },
+        "start": {
+          "column": 9,
+          "line": 120
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 120
+        },
+        "start": {
+          "column": 9,
+          "line": 120
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 125
+        },
+        "start": {
+          "column": 9,
+          "line": 125
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 120
+        },
+        "start": {
+          "column": 9,
+          "line": 120
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 125
+        },
+        "start": {
+          "column": 9,
+          "line": 125
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 125
+        },
+        "start": {
+          "column": 9,
+          "line": 125
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 125
+        },
+        "start": {
+          "column": 9,
+          "line": 125
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 125
+        },
+        "start": {
+          "column": 9,
+          "line": 125
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 125
+        },
+        "start": {
+          "column": 9,
+          "line": 125
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 125
+        },
+        "start": {
+          "column": 9,
+          "line": 125
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 125
+        },
+        "start": {
+          "column": 9,
+          "line": 125
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 125
+        },
+        "start": {
+          "column": 9,
+          "line": 125
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 125
+        },
+        "start": {
+          "column": 9,
+          "line": 125
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 26,
+          "line": 130
+        },
+        "start": {
+          "column": 9,
+          "line": 130
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 26,
+          "line": 130
+        },
+        "start": {
+          "column": 9,
+          "line": 130
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 13,
+          "line": 172
+        },
+        "start": {
+          "column": 9,
+          "line": 171
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 177
+        },
+        "start": {
+          "column": 9,
+          "line": 177
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 182
+        },
+        "start": {
+          "column": 9,
+          "line": 182
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 182
+        },
+        "start": {
+          "column": 9,
+          "line": 182
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 26,
+          "line": 187
+        },
+        "start": {
+          "column": 9,
+          "line": 187
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 26,
+          "line": 187
+        },
+        "start": {
+          "column": 9,
+          "line": 187
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 192
+        },
+        "start": {
+          "column": 9,
+          "line": 192
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 37,
+          "line": 291
+        },
+        "start": {
+          "column": 9,
+          "line": 275
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 192
+        },
+        "start": {
+          "column": 9,
+          "line": 192
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 329
+        },
+        "start": {
+          "column": 9,
+          "line": 329
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 21,
+          "line": 334
+        },
+        "start": {
+          "column": 9,
+          "line": 334
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 364
+        },
+        "start": {
+          "column": 9,
+          "line": 364
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 21,
+          "line": 334
+        },
+        "start": {
+          "column": 9,
+          "line": 334
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 16,
+          "line": 339
+        },
+        "start": {
+          "column": 9,
+          "line": 339
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 21,
+          "line": 369
+        },
+        "start": {
+          "column": 9,
+          "line": 369
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 21,
+          "line": 369
+        },
+        "start": {
+          "column": 9,
+          "line": 369
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 20,
+          "line": 374
+        },
+        "start": {
+          "column": 9,
+          "line": 374
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 380
+        },
+        "start": {
+          "column": 9,
+          "line": 380
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 10,
+          "line": 394
+        },
+        "start": {
+          "column": 9,
+          "line": 385
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 31,
+          "line": 387
+        },
+        "start": {
+          "column": 29,
+          "line": 387
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 10,
+          "line": 394
+        },
+        "start": {
+          "column": 9,
+          "line": 385
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 27,
+          "line": 389
+        },
+        "start": {
+          "column": 25,
+          "line": 389
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 386
+        },
+        "start": {
+          "column": 27,
+          "line": 386
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 27,
+          "line": 391
+        },
+        "start": {
+          "column": 25,
+          "line": 391
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 390
+        },
+        "start": {
+          "column": 27,
+          "line": 390
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 33,
+          "line": 392
+        },
+        "start": {
+          "column": 31,
+          "line": 392
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 28,
+          "line": 393
+        },
+        "start": {
+          "column": 26,
+          "line": 393
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 21,
+          "line": 399
+        },
+        "start": {
+          "column": 9,
+          "line": 399
+        }
+      },
+      "summary": "Unviable"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 35,
+          "line": 405
+        },
+        "start": {
+          "column": 9,
+          "line": 405
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 19,
+          "line": 428
+        },
+        "start": {
+          "column": 5,
+          "line": 421
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 35,
+          "line": 405
+        },
+        "start": {
+          "column": 9,
+          "line": 405
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 19,
+          "line": 428
+        },
+        "start": {
+          "column": 5,
+          "line": 421
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 428
+        },
+        "start": {
+          "column": 9,
+          "line": 428
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 427
+        },
+        "start": {
+          "column": 9,
+          "line": 427
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 425
+        },
+        "start": {
+          "column": 9,
+          "line": 425
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 426
+        },
+        "start": {
+          "column": 9,
+          "line": 426
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 423
+        },
+        "start": {
+          "column": 9,
+          "line": 423
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 424
+        },
+        "start": {
+          "column": 9,
+          "line": 424
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 422
+        },
+        "start": {
+          "column": 9,
+          "line": 422
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 25,
+          "line": 423
+        },
+        "start": {
+          "column": 23,
+          "line": 423
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 59,
+          "line": 468
+        },
+        "start": {
+          "column": 57,
+          "line": 468
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 42,
+          "line": 468
+        },
+        "start": {
+          "column": 40,
+          "line": 468
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 472
+        },
+        "start": {
+          "column": 5,
+          "line": 466
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 23,
+          "line": 468
+        },
+        "start": {
+          "column": 21,
+          "line": 468
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 10,
+          "line": 495
+        },
+        "start": {
+          "column": 9,
+          "line": 491
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 10,
+          "line": 486
+        },
+        "start": {
+          "column": 9,
+          "line": 482
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 13,
+          "line": 556
+        },
+        "start": {
+          "column": 9,
+          "line": 555
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 10,
+          "line": 495
+        },
+        "start": {
+          "column": 9,
+          "line": 491
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 54,
+          "line": 595
+        },
+        "start": {
+          "column": 9,
+          "line": 588
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 583
+        },
+        "start": {
+          "column": 9,
+          "line": 569
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 583
+        },
+        "start": {
+          "column": 9,
+          "line": 569
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 54,
+          "line": 595
+        },
+        "start": {
+          "column": 9,
+          "line": 588
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 594
+        },
+        "start": {
+          "column": 13,
+          "line": 594
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 595
+        },
+        "start": {
+          "column": 13,
+          "line": 595
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 593
+        },
+        "start": {
+          "column": 13,
+          "line": 593
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 592
+        },
+        "start": {
+          "column": 13,
+          "line": 592
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 590
+        },
+        "start": {
+          "column": 13,
+          "line": 590
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 589
+        },
+        "start": {
+          "column": 13,
+          "line": 589
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 591
+        },
+        "start": {
+          "column": 13,
+          "line": 591
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 27,
+          "line": 588
+        },
+        "start": {
+          "column": 25,
+          "line": 588
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 32,
+          "line": 590
+        },
+        "start": {
+          "column": 30,
+          "line": 590
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 36,
+          "line": 589
+        },
+        "start": {
+          "column": 34,
+          "line": 589
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 34,
+          "line": 591
+        },
+        "start": {
+          "column": 32,
+          "line": 591
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 30,
+          "line": 592
+        },
+        "start": {
+          "column": 28,
+          "line": 592
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 32,
+          "line": 593
+        },
+        "start": {
+          "column": 30,
+          "line": 593
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 30,
+          "line": 594
+        },
+        "start": {
+          "column": 28,
+          "line": 594
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 36,
+          "line": 595
+        },
+        "start": {
+          "column": 34,
+          "line": 595
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 17,
+          "line": 611
+        },
+        "start": {
+          "column": 5,
+          "line": 601
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 17,
+          "line": 611
+        },
+        "start": {
+          "column": 5,
+          "line": 601
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 22,
+          "line": 602
+        },
+        "start": {
+          "column": 20,
+          "line": 602
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 17,
+          "line": 611
+        },
+        "start": {
+          "column": 5,
+          "line": 601
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 34,
+          "line": 607
+        },
+        "start": {
+          "column": 33,
+          "line": 607
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 37,
+          "line": 608
+        },
+        "start": {
+          "column": 36,
+          "line": 608
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 34,
+          "line": 607
+        },
+        "start": {
+          "column": 33,
+          "line": 607
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 37,
+          "line": 608
+        },
+        "start": {
+          "column": 36,
+          "line": 608
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 33,
+          "line": 608
+        },
+        "start": {
+          "column": 32,
+          "line": 608
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 609
+        },
+        "start": {
+          "column": 28,
+          "line": 609
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 609
+        },
+        "start": {
+          "column": 28,
+          "line": 609
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 33,
+          "line": 608
+        },
+        "start": {
+          "column": 32,
+          "line": 608
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 24,
+          "line": 609
+        },
+        "start": {
+          "column": 23,
+          "line": 609
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 24,
+          "line": 609
+        },
+        "start": {
+          "column": 23,
+          "line": 609
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 16,
+          "line": 677
+        },
+        "start": {
+          "column": 9,
+          "line": 677
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 658
+        },
+        "start": {
+          "column": 9,
+          "line": 654
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 10,
+          "line": 672
+        },
+        "start": {
+          "column": 9,
+          "line": 662
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 19,
+          "line": 682
+        },
+        "start": {
+          "column": 9,
+          "line": 682
+        }
+      },
+      "summary": "Unviable"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 28,
+          "line": 687
+        },
+        "start": {
+          "column": 9,
+          "line": 687
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 28,
+          "line": 687
+        },
+        "start": {
+          "column": 9,
+          "line": 687
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 692
+        },
+        "start": {
+          "column": 9,
+          "line": 692
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 692
+        },
+        "start": {
+          "column": 9,
+          "line": 692
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 77,
+          "line": 701
+        },
+        "start": {
+          "column": 9,
+          "line": 701
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 52,
+          "line": 707
+        },
+        "start": {
+          "column": 50,
+          "line": 707
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 10,
+          "line": 711
+        },
+        "start": {
+          "column": 9,
+          "line": 707
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 707
+        },
+        "start": {
+          "column": 27,
+          "line": 707
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 71,
+          "line": 707
+        },
+        "start": {
+          "column": 69,
+          "line": 707
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 52,
+          "line": 716
+        },
+        "start": {
+          "column": 9,
+          "line": 716
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 74,
+          "line": 729
+        },
+        "start": {
+          "column": 9,
+          "line": 725
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 74,
+          "line": 729
+        },
+        "start": {
+          "column": 9,
+          "line": 725
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 16,
+          "line": 725
+        },
+        "start": {
+          "column": 15,
+          "line": 725
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 16,
+          "line": 725
+        },
+        "start": {
+          "column": 15,
+          "line": 725
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 16,
+          "line": 725
+        },
+        "start": {
+          "column": 15,
+          "line": 725
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 26,
+          "line": 728
+        },
+        "start": {
+          "column": 25,
+          "line": 728
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 26,
+          "line": 728
+        },
+        "start": {
+          "column": 25,
+          "line": 728
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 34,
+          "line": 729
+        },
+        "start": {
+          "column": 32,
+          "line": 729
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 17,
+          "line": 729
+        },
+        "start": {
+          "column": 16,
+          "line": 729
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 17,
+          "line": 729
+        },
+        "start": {
+          "column": 16,
+          "line": 729
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 67,
+          "line": 729
+        },
+        "start": {
+          "column": 66,
+          "line": 729
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 17,
+          "line": 729
+        },
+        "start": {
+          "column": 16,
+          "line": 729
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 72,
+          "line": 729
+        },
+        "start": {
+          "column": 70,
+          "line": 729
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 67,
+          "line": 729
+        },
+        "start": {
+          "column": 66,
+          "line": 729
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 756
+        },
+        "start": {
+          "column": 9,
+          "line": 738
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 26,
+          "line": 741
+        },
+        "start": {
+          "column": 25,
+          "line": 741
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 26,
+          "line": 741
+        },
+        "start": {
+          "column": 25,
+          "line": 741
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 57,
+          "line": 729
+        },
+        "start": {
+          "column": 55,
+          "line": 729
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 41,
+          "line": 750
+        },
+        "start": {
+          "column": 39,
+          "line": 750
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 21,
+          "line": 742
+        },
+        "start": {
+          "column": 19,
+          "line": 742
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 39,
+          "line": 745
+        },
+        "start": {
+          "column": 37,
+          "line": 745
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 30,
+          "line": 745
+        },
+        "start": {
+          "column": 28,
+          "line": 745
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 36,
+          "line": 750
+        },
+        "start": {
+          "column": 35,
+          "line": 750
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 36,
+          "line": 750
+        },
+        "start": {
+          "column": 35,
+          "line": 750
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 35,
+          "line": 753
+        },
+        "start": {
+          "column": 32,
+          "line": 753
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 821
+        },
+        "start": {
+          "column": 9,
+          "line": 766
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 13,
+          "line": 769
+        },
+        "start": {
+          "column": 12,
+          "line": 769
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 32,
+          "line": 775
+        },
+        "start": {
+          "column": 30,
+          "line": 775
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 25,
+          "line": 766
+        },
+        "start": {
+          "column": 23,
+          "line": 766
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 30,
+          "line": 772
+        },
+        "start": {
+          "column": 28,
+          "line": 772
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 47,
+          "line": 778
+        },
+        "start": {
+          "column": 45,
+          "line": 778
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 61,
+          "line": 778
+        },
+        "start": {
+          "column": 59,
+          "line": 778
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 25,
+          "line": 778
+        },
+        "start": {
+          "column": 23,
+          "line": 778
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 13,
+          "line": 791
+        },
+        "start": {
+          "column": 11,
+          "line": 791
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 13,
+          "line": 782
+        },
+        "start": {
+          "column": 12,
+          "line": 782
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 783
+        },
+        "start": {
+          "column": 27,
+          "line": 783
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 31,
+          "line": 784
+        },
+        "start": {
+          "column": 29,
+          "line": 784
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 27,
+          "line": 786
+        },
+        "start": {
+          "column": 25,
+          "line": 786
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 33,
+          "line": 789
+        },
+        "start": {
+          "column": 31,
+          "line": 789
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 27,
+          "line": 788
+        },
+        "start": {
+          "column": 25,
+          "line": 788
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 787
+        },
+        "start": {
+          "column": 27,
+          "line": 787
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 28,
+          "line": 790
+        },
+        "start": {
+          "column": 26,
+          "line": 790
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 35,
+          "line": 798
+        },
+        "start": {
+          "column": 33,
+          "line": 798
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 872
+        },
+        "start": {
+          "column": 9,
+          "line": 830
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 34,
+          "line": 795
+        },
+        "start": {
+          "column": 32,
+          "line": 795
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 791
+        },
+        "start": {
+          "column": 14,
+          "line": 791
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 28,
+          "line": 833
+        },
+        "start": {
+          "column": 26,
+          "line": 833
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 25,
+          "line": 830
+        },
+        "start": {
+          "column": 23,
+          "line": 830
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 39,
+          "line": 833
+        },
+        "start": {
+          "column": 37,
+          "line": 833
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 68,
+          "line": 833
+        },
+        "start": {
+          "column": 66,
+          "line": 833
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 30,
+          "line": 842
+        },
+        "start": {
+          "column": 28,
+          "line": 842
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 846
+        },
+        "start": {
+          "column": 27,
+          "line": 846
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 25,
+          "line": 839
+        },
+        "start": {
+          "column": 23,
+          "line": 839
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 13,
+          "line": 845
+        },
+        "start": {
+          "column": 12,
+          "line": 845
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 27,
+          "line": 849
+        },
+        "start": {
+          "column": 25,
+          "line": 849
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 31,
+          "line": 847
+        },
+        "start": {
+          "column": 29,
+          "line": 847
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 29,
+          "line": 850
+        },
+        "start": {
+          "column": 27,
+          "line": 850
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 27,
+          "line": 851
+        },
+        "start": {
+          "column": 25,
+          "line": 851
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 894
+        },
+        "start": {
+          "column": 9,
+          "line": 881
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 28,
+          "line": 853
+        },
+        "start": {
+          "column": 26,
+          "line": 853
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 33,
+          "line": 881
+        },
+        "start": {
+          "column": 31,
+          "line": 881
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 33,
+          "line": 852
+        },
+        "start": {
+          "column": 31,
+          "line": 852
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 886
+        },
+        "start": {
+          "column": 13,
+          "line": 886
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 887
+        },
+        "start": {
+          "column": 13,
+          "line": 887
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 53,
+          "line": 884
+        },
+        "start": {
+          "column": 51,
+          "line": 884
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 885
+        },
+        "start": {
+          "column": 13,
+          "line": 885
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 30,
+          "line": 886
+        },
+        "start": {
+          "column": 28,
+          "line": 886
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 36,
+          "line": 885
+        },
+        "start": {
+          "column": 34,
+          "line": 885
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 31,
+          "line": 887
+        },
+        "start": {
+          "column": 29,
+          "line": 887
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 13,
+          "line": 888
+        },
+        "start": {
+          "column": 12,
+          "line": 888
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 17,
+          "line": 982
+        },
+        "start": {
+          "column": 9,
+          "line": 960
+        }
+      },
+      "summary": "Unviable"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 25,
+          "line": 920
+        },
+        "start": {
+          "column": 23,
+          "line": 920
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 10,
+          "line": 944
+        },
+        "start": {
+          "column": 9,
+          "line": 920
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 33,
+          "line": 904
+        },
+        "start": {
+          "column": 9,
+          "line": 903
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 23,
+          "line": 967
+        },
+        "start": {
+          "column": 21,
+          "line": 967
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 23,
+          "line": 966
+        },
+        "start": {
+          "column": 21,
+          "line": 966
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 23,
+          "line": 965
+        },
+        "start": {
+          "column": 21,
+          "line": 965
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 23,
+          "line": 964
+        },
+        "start": {
+          "column": 21,
+          "line": 964
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 30,
+          "line": 963
+        },
+        "start": {
+          "column": 28,
+          "line": 963
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 42,
+          "line": 966
+        },
+        "start": {
+          "column": 40,
+          "line": 966
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 40,
+          "line": 965
+        },
+        "start": {
+          "column": 38,
+          "line": 965
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 33,
+          "line": 972
+        },
+        "start": {
+          "column": 31,
+          "line": 972
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 39,
+          "line": 967
+        },
+        "start": {
+          "column": 37,
+          "line": 967
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 33,
+          "line": 973
+        },
+        "start": {
+          "column": 31,
+          "line": 973
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 27,
+          "line": 974
+        },
+        "start": {
+          "column": 25,
+          "line": 974
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 6,
+          "line": 1002
+        },
+        "start": {
+          "column": 5,
+          "line": 988
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 52,
+          "line": 1008
+        },
+        "start": {
+          "column": 5,
+          "line": 1008
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 40,
+          "line": 1008
+        },
+        "start": {
+          "column": 39,
+          "line": 1008
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 40,
+          "line": 1008
+        },
+        "start": {
+          "column": 39,
+          "line": 1008
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 21,
+          "line": 1008
+        },
+        "start": {
+          "column": 20,
+          "line": 1008
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 21,
+          "line": 1008
+        },
+        "start": {
+          "column": 20,
+          "line": 1008
+        }
+      },
+      "summary": "CaughtMutant"
+    },
+    {
+      "file": "crates/domain/src/safety.rs",
+      "span": {
+        "end": {
+          "column": 15,
+          "line": 1008
+        },
+        "start": {
+          "column": 13,
+          "line": 1008
+        }
+      },
+      "summary": "CaughtMutant"
+    }
+  ],
+  "schema": 1,
+  "scope": "veliqo-domain safety and certificate",
+  "timeout": 0,
+  "total_mutants": 254,
+  "unviable": 9
+}

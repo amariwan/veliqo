@@ -1,0 +1,40 @@
+[package]
+readme = "README.md"
+name = "veliqo-system"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+description = "Runtime filesystem detection and native backend integration for Veliqo"
+
+[features]
+experimental-safety-kernel = ["veliqo-domain/experimental-safety-kernel", "veliqo-apfs/experimental-safety-kernel"]
+
+[target.'cfg(target_os = "macos")'.dependencies]
+veliqo-apfs = { workspace = true }
+veliqo-core = { workspace = true }
+veliqo-policy = { workspace = true }
+rayon = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[dependencies]
+veliqo-domain = { workspace = true }
+veliqo-persistence = { workspace = true }
+serde_json = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+blake3 = { workspace = true }
+
+[build-dependencies]
+cc = { workspace = true }
+
+[package.metadata.cargo-machete]
+# build.rs compiles the macOS support code with cc; machete does not inspect build scripts.
+ignored = ["cc"]
+
+[target.'cfg(target_os = "windows")'.dependencies]
+blake3 = { workspace = true }
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System", "Win32_System_SystemInformation", "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_SystemServices", "Win32_System_Threading", "Win32_System_Power", "Win32_System_Performance", "Win32_UI_WindowsAndMessaging"] }

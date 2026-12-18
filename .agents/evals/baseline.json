@@ -1,0 +1,11 @@
+{
+  "captured": "2026-12-17",
+  "description": "Pre-harness context baseline measured from the repository state before the agentic harness consolidation: one 5.5 KB AGENTS.md, three project skills and three Codex review agent definitions.",
+  "method": "token estimate = ceil(characters / 4)",
+  "root_instructions_tokens": 1390,
+  "skill_metadata_tokens": 116,
+  "skill_count": 3,
+  "all_skill_bodies_tokens": 709,
+  "codex_agent_instructions_tokens": 419,
+  "always_loaded_tokens": 1506
+}

@@ -1,0 +1,25 @@
+/* Veliqo documentation theme: extends mdBook's built-in themes. */
+.content main table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--table-border-color, #8995a5);
+  border-radius: .65rem;
+  overflow: hidden;
+  width: 100%;
+}
+.content main table th {
+  font-weight: 650;
+  letter-spacing: .025em;
+}
+.content main table td, .content main table th {
+  padding: .65rem .85rem;
+}
+.content main h1 {
+  letter-spacing: -.035em;
+}
+.content main .mermaid {
+  border: 1px solid var(--table-border-color, #8995a5);
+  border-radius: .8rem;
+  padding: 1rem;
+  background: var(--quote-bg, transparent);
+}

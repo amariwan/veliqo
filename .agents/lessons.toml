@@ -1,0 +1,64 @@
+# Versioned registry of recurring agent failures and verified mitigations.
+# Add an entry only with evidence; retire rather than accumulate. Max 20.
+
+schema_version = 1
+
+[[lessons]]
+id = "L-001"
+failure = "Declaring work complete without running the verification gate."
+mitigation = "The output contract requires each command and result; verification rules own the gate order."
+evidence = ".agents/rules/verification.md"
+status = "mitigated"
+created = "2026-12-17"
+review_after = "2027-06-30"
+observations = 1
+
+[[lessons]]
+id = "L-002"
+failure = "Duplicating the same instructions in every agent runtime file."
+mitigation = "One canonical harness under .agents; adapters point to it and may only translate format."
+evidence = ".agents/rules/core.md"
+status = "mitigated"
+created = "2026-12-17"
+review_after = "2027-06-30"
+observations = 1
+
+[[lessons]]
+id = "L-003"
+failure = "Skill sprawl where several skills claim the same activation phrase."
+mitigation = "The registry checker rejects duplicate phrases and flags tokens shared by three or more skills."
+evidence = "xtask/src/agents.rs"
+status = "mitigated"
+created = "2026-12-17"
+review_after = "2027-06-30"
+observations = 1
+
+[[lessons]]
+id = "L-004"
+failure = "Claiming a performance win from a single benchmark run."
+mitigation = "The benchmarking skill fixes the protocol, sample size and variance before interpreting results."
+evidence = ".agents/skills/benchmarking/SKILL.md"
+status = "mitigated"
+created = "2026-12-17"
+review_after = "2027-06-30"
+observations = 1
+
+[[lessons]]
+id = "L-005"
+failure = "Using a cached hash or policy decision to authorize a filesystem mutation."
+mitigation = "INV-008 and the filesystem-safety skill require identity and metadata revalidation immediately before mutation."
+evidence = "INVARIANTS.md"
+status = "mitigated"
+created = "2026-12-17"
+review_after = "2027-06-30"
+observations = 1
+
+[[lessons]]
+id = "L-006"
+failure = "Reusing release evidence after the workspace changed."
+mitigation = "Evidence is bound to a revision digest and recaptured when the digest differs."
+evidence = ".agents/workflows/release.md"
+status = "mitigated"
+created = "2026-12-17"
+review_after = "2027-06-30"
+observations = 1

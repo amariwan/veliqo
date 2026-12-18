@@ -1,0 +1,35 @@
+{
+  "task_id": "INV-004-identity-revalidation",
+  "status": "completed",
+  "owner": "veliqo_safety",
+  "base_revision": "3ba12eacd1158ec24feba4941b6d6a14750974636d48c26ad22ab2b6118a91bf",
+  "summary": "Reviewed the APFS replacement path; identity and metadata are revalidated immediately before the swap.",
+  "changes": [
+    {
+      "path": "crates/apfs/src/replace.rs",
+      "kind": "modified",
+      "note": "Review only; no edit by this agent."
+    }
+  ],
+  "verification": [
+    {
+      "command": "cargo test -p veliqo-apfs --locked",
+      "result": "pass",
+      "evidence": "all tests passed"
+    },
+    {
+      "command": "native APFS volume test",
+      "result": "skipped",
+      "evidence": "no scratch volume on this host"
+    }
+  ],
+  "metrics": {
+    "findings_blocker": 0,
+    "findings_high": 1
+  },
+  "remaining_risks": [
+    "Concurrent truncation between the final fstat and rename is covered by the descriptor-relative swap but not fault-injected."
+  ],
+  "blockers": [],
+  "handoff_to": "lead"
+}

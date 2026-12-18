@@ -1,0 +1,34 @@
+[package]
+readme = "README.md"
+name = "veliqo-domain"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+description = "Platform-independent types, configuration, filesystem contracts, and reports for Veliqo"
+
+[features]
+experimental-safety-kernel = []
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+criterion = { workspace = true }
+blake3 = { workspace = true }
+
+[[bench]]
+name = "safety_kernel"
+harness = false
+
+[[test]]
+name = "safety_kernel_adversarial"
+
+[[test]]
+name = "safety_transitions"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

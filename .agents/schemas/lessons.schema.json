@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veliqo.local/schemas/lessons.schema.json",
+  "title": "Recurring agent lessons",
+  "description": "Versioned registry of recurring agent failures and verified mitigations. Bounded to keep it from growing without limit.",
+  "type": "object",
+  "required": ["schema_version", "lessons"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "enum": [1] },
+    "lessons": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["id", "failure", "mitigation", "evidence", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^L-[0-9]{3}$" },
+          "failure": { "type": "string", "minLength": 10 },
+          "mitigation": { "type": "string", "minLength": 10 },
+          "evidence": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["open", "mitigated", "retired"] },
+          "created": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "review_after": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "observations": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

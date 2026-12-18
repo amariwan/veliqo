@@ -1,0 +1,117 @@
+erDiagram
+  access_profiles {
+    INTEGER volume
+    BLOB file
+    INTEGER length
+    INTEGER mtime_s
+    INTEGER mtime_ns
+    INTEGER ctime_s
+    INTEGER ctime_ns
+    INTEGER first_seen
+    INTEGER last_seen
+    INTEGER last_read
+    INTEGER last_write
+    INTEGER reads
+    INTEGER writes
+    INTEGER sequential_reads
+    INTEGER random_reads
+    INTEGER read_bytes
+    INTEGER write_bytes
+  }
+  chunk_pages {
+    INTEGER volume
+    BLOB file
+    INTEGER page
+    BLOB payload
+  }
+  content_groups {
+    BLOB scope
+    INTEGER size
+    BLOB digest
+    INTEGER members
+  }
+  content_groups }o--|| content_plans : references
+  content_members {
+    BLOB scope
+    BLOB path
+    INTEGER size
+    BLOB stamp
+    BLOB digest
+  }
+  content_members }o--|| content_plans : references
+  content_merkle_nodes {
+    BLOB scope
+    BLOB path
+    BLOB leaf
+    BLOB left_path
+    BLOB right_path
+    BLOB hash
+  }
+  content_merkle_nodes }o--|| content_plans : references
+  content_merkle_roots {
+    BLOB scope
+    BLOB root_path
+    BLOB hash
+  }
+  content_merkle_roots }o--|| content_plans : references
+  content_plans {
+    BLOB scope
+    INTEGER revision
+    INTEGER members
+    INTEGER logical_bytes
+  }
+  dirty {
+    BLOB path
+  }
+  file_seen {
+    INTEGER volume
+    BLOB file
+    INTEGER last_seen
+  }
+  files {
+    INTEGER volume
+    BLOB file
+    INTEGER length
+    INTEGER mtime_s
+    INTEGER mtime_ns
+    INTEGER ctime_s
+    INTEGER ctime_ns
+    INTEGER generation
+    INTEGER chunk_params
+    BLOB chunks
+    BLOB whole_hash
+    INTEGER last_seen
+  }
+  meta {
+    TEXT key
+    INTEGER value
+  }
+  performance_runs {
+    INTEGER id
+    INTEGER volume
+    BLOB root
+    INTEGER observed
+    INTEGER format
+    INTEGER elapsed_ms
+    INTEGER freed_bytes
+    BLOB payload
+  }
+  tree {
+    BLOB path
+    INTEGER volume
+    BLOB file
+    INTEGER kind
+    INTEGER length
+    INTEGER mtime_s
+    INTEGER mtime_ns
+    INTEGER ctime_s
+    INTEGER ctime_ns
+    INTEGER generation
+    INTEGER last_seen
+  }
+  volumes {
+    INTEGER volume
+    BLOB identity
+    BLOB anchor
+    INTEGER last_seen
+  }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 194" role="img" aria-labelledby="title desc">
+<title id="title">SQLite read time</title>
+<desc id="desc">ns/op for each measured workload. Lower values use fewer resources or less time.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="system-ui, sans-serif" font-size="14" fill="#172554">
+<text x="20" y="28" font-size="19" font-weight="600">SQLite read time · ns/op</text>
+<text x="20" y="63">Prepare each</text>
+<rect x="205" y="48" width="460.0" height="20" rx="2" fill="#047857"/>
+<text x="671.0" y="63">3011.5</text>
+<text x="20" y="105">Cached</text>
+<rect x="205" y="90" width="168.6" height="20" rx="2" fill="#047857"/>
+<text x="379.6" y="105">1104.0</text>
+<text x="20" y="147">Held</text>
+<rect x="205" y="132" width="156.5" height="20" rx="2" fill="#047857"/>
+<text x="367.5" y="147">1024.5</text>
+</g></svg>
