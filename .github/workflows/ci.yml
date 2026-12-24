@@ -84,14 +84,14 @@ jobs:
         env:
           VELIQO_TEST_ROOT: ${{ runner.temp }}
           VELIQO_TEST_REQUIRE_FS: apfs
-        run: cargo test -p veliqo --all-features --locked
+        run: cargo xtask verify isolated -- cargo test -p veliqo --all-features --locked
       - name: Test Windows package and native NTFS capabilities
         if: matrix.os == 'windows-latest'
         env:
           VELIQO_TEST_REQUIRE_FS: ntfs
           VELIQO_TEST_ROOT: ${{ runner.temp }}
           VELIQO_NATIVE_VALIDATION_ROOT: ${{ runner.temp }}
-        run: cargo test -p veliqo --all-features --locked
+        run: cargo xtask verify isolated -- cargo test -p veliqo --all-features --locked
       - name: Check generated database schema
         if: runner.os == 'Linux'
         run: |

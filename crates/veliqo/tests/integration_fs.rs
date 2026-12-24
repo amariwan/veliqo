@@ -570,6 +570,15 @@ fn apfs_compressed_files_allow_native_edits_and_atomic_saves() {
         .filter(|skip| skip.reason_code == veliqo::ReasonCode::AccessBudget)
         .map(|skip| skip.count)
         .sum();
+    let unexpected_skips: Vec<_> = report
+        .skipped
+        .iter()
+        .filter(|skip| skip.reason_code != veliqo::ReasonCode::AccessBudget)
+        .collect();
+    assert!(
+        unexpected_skips.is_empty(),
+        "unexpected skip reasons before budget fallback: {unexpected_skips:?}"
+    );
     assert_eq!(
         report.actions.compressed_files + budget_skips,
         2,
