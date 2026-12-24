@@ -19,6 +19,8 @@ doc = false
 [dependencies]
 clap = { workspace = true }
 veliqo = { workspace = true }
+[dev-dependencies]
+serde_json.workspace = true
 [target.'cfg(unix)'.dependencies]
 libc = { workspace = true }
 [target.'cfg(windows)'.dependencies]
