@@ -122,6 +122,8 @@ jobs:
           RUSTUP_TOOLCHAIN: nightly-2026-12-15
         run: cargo xtask evidence capture --name miri --scope "Deterministic state transitions under Miri" -- cargo miri test -p veliqo-domain --lib opstate::tests --locked -- --skip transitions_are_monotonic
       - name: Capture parser fuzzing
+        env:
+          RUSTUP_TOOLCHAIN: nightly-2026-12-15
         run: |
           mkdir -p target/trust-fuzz
           cp -R fuzz/corpus/policy target/trust-fuzz/policy
