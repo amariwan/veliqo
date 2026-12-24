@@ -554,6 +554,10 @@ fn apfs_compressed_files_allow_native_edits_and_atomic_saves() {
         algorithm: veliqo::Algorithm::Lzfse,
         min_size: 1,
         use_cache: false,
+        // This fixture verifies native editing semantics, not the product's
+        // measured read-overhead policy. Keep timing variance from turning
+        // the intended compression setup into an AccessBudget skip.
+        max_read_overhead_percent: Some(1_000_000_000.0),
         ..Default::default()
     };
     // This fixture checks native editing, independent of host power state.
