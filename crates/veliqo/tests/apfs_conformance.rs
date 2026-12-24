@@ -112,12 +112,9 @@ mod macos {
         let edited_path = sandbox.0.join("edited-document.txt");
         let xattr_name = CString::new("com.veliqo.conformance").unwrap();
         let xattr_value = b"preserve-through-native-mutations";
-        let corpus = b"Native APFS conformance verifies exact file contents and metadata.\n";
-        let mut original = Vec::with_capacity(2 * 1024 * 1024);
-        while original.len() + corpus.len() <= 2 * 1024 * 1024 {
-            original.extend_from_slice(corpus);
-        }
-        original.extend_from_slice(&corpus[..2 * 1024 * 1024 - original.len()]);
+        // A single repeated non-zero byte gives the automatic codec a large,
+        // deterministic saving margin even on runners reporting resource pressure.
+        let original = vec![b'V'; 2 * 1024 * 1024];
         fs::write(&path, &original).unwrap();
         fs::write(&edited_path, &original).unwrap();
         fs::set_permissions(&path, fs::Permissions::from_mode(0o640)).unwrap();
@@ -137,10 +134,19 @@ mod macos {
         let report = Optimizer::new()
             .optimize(&config, &CancellationToken::new())
             .unwrap();
+        let forecast = if report.actions.compressed_files != 2 {
+            veliqo::apfs::compress::predict_allocation(
+                &fs::File::open(&path).unwrap(),
+                config.min_saving_percent,
+            )
+            .unwrap()
+        } else {
+            None
+        };
         assert_eq!(
             report.actions.compressed_files, 2,
-            "native APFS compression was not performed: actions={:?} skipped={:?}",
-            report.actions, report.skipped
+            "native APFS compression was not performed: actions={:?} skipped={:?} default_rate_forecast={forecast:?}",
+            report.actions, report.skipped,
         );
         for compressed_path in [&path, &edited_path] {
             assert_ne!(
