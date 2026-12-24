@@ -7,6 +7,8 @@ maintainability > performance**.
 ## Where the rules live
 
 - `INVARIANTS.md` - canonical safety and engineering invariants (`INV-*`).
+- [Code guidelines](docs/code-guidelines.md) - engineering rules (`GOV-*` through
+  `TEC-*`); read the sections relevant to the change.
 - `.agents/registry.toml` - index of skills with activation metadata.
 - `.agents/rules/` - core, safety, git/release and verification rules.
 - `.agents/workflows/` - feature, review, debugging, release, multi-agent.

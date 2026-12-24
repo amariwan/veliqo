@@ -500,6 +500,76 @@ fn auto_codec(
     ))
 }
 
+/// Read-only estimate of allocation savings using the automatic codec's
+/// bounded samples. It is not proof of physical space reclamation.
+#[derive(Debug, Clone, Copy)]
+pub struct AllocationForecast {
+    /// Codec selected from the sampled content.
+    pub algorithm: ResolvedAlgorithm,
+    /// Projected reduction in per-file allocated bytes.
+    pub predicted_savings_bytes: u64,
+}
+
+/// Estimate allocation before optimization without creating a temporary file.
+/// The estimate uses the same bounded samples and codec selection as Auto.
+pub fn predict_allocation(
+    file: &std::fs::File,
+    min_saving_percent: f64,
+) -> io::Result<Option<AllocationForecast>> {
+    use std::os::unix::fs::MetadataExt;
+    if !min_saving_percent.is_finite() || !(0.0..=100.0).contains(&min_saving_percent) {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "invalid saving percentage",
+        ));
+    }
+    let metadata = file.metadata()?;
+    if !metadata.is_file() || metadata.len() > u32::MAX as u64 / 2 {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "unsupported file",
+        ));
+    }
+    let fd: OwnedFd = file.try_clone()?.into();
+    let samples = codec_samples(&fd, metadata.len())?;
+    let sample_bytes: u64 = samples.iter().map(|b| b.len() as u64).sum();
+    if sample_bytes == 0 {
+        return Ok(None);
+    }
+    let measurements: Vec<_> = ResolvedAlgorithm::ALL
+        .into_iter()
+        .filter_map(|alg| measure_codec(alg, &samples, min_saving_percent / 100.0))
+        .collect();
+    let Some(algorithm) = select_codec(
+        &measurements,
+        sample_bytes,
+        metadata.len(),
+        Rates::default(),
+        10,
+    ) else {
+        return Ok(None);
+    };
+    let encoded = measurements
+        .iter()
+        .find(|m| m.algorithm == algorithm)
+        .expect("selected codec was measured")
+        .compressed_bytes as u128;
+    let projected = encoded
+        .saturating_mul(u128::from(metadata.len()))
+        .div_ceil(u128::from(sample_bytes))
+        .min(u128::from(u64::MAX)) as u64;
+    let blocks = metadata.len().div_ceil(BLOCK as u64);
+    let overhead = 20u64.saturating_add(blocks.saturating_mul(4));
+    let projected_alloc = allocated(projected.saturating_add(overhead));
+    Ok(Some(AllocationForecast {
+        algorithm,
+        predicted_savings_bytes: metadata
+            .blocks()
+            .saturating_mul(512)
+            .saturating_sub(projected_alloc),
+    }))
+}
+
 /// Whether three sample blocks spread over a large file show that compressing it is not worth it.
 /// Returns false for files of fewer than 16 blocks without reading them.
 fn sample_says_incompressible(

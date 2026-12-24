@@ -173,6 +173,7 @@ pub fn run(
         }
     }
     let st = scan::ScanStats::default();
+    let scan_start = Instant::now();
     let mut scan = pool.install(|| {
         scan::scan(
             &config.paths,
@@ -185,6 +186,24 @@ pub fn run(
             &st,
         )
     });
+    // Sample each distinct volume before execution, including nested mounts.
+    // A changed or unavailable volume identity invalidates the final sample.
+    let mut volume_samples = std::collections::BTreeMap::new();
+    let mut devices = std::collections::HashSet::new();
+    for path in config
+        .paths
+        .iter()
+        .cloned()
+        .chain(scan.files.iter().map(|file| scan.path(file)))
+    {
+        use std::os::unix::fs::MetadataExt;
+        if let Ok(metadata) = std::fs::symlink_metadata(&path)
+            && devices.insert(metadata.dev())
+            && let Ok(id) = crate::NativeBackend.volume_id(&path)
+        {
+            volume_samples.insert(id, (path.clone(), crate::volume_free_space(&path).ok()));
+        }
+    }
     let now = std::time::SystemTime::now();
     let mut access_error = None;
     let index = index_settings.and_then(|settings| {
@@ -290,7 +309,7 @@ pub fn run(
         let mut allowed = allowed.into_iter();
         scan.files.retain(|_| allowed.next().unwrap_or(false));
     }
-    let scan_ms = t0.elapsed().as_millis();
+    let scan_elapsed = scan_start.elapsed();
     progress.report(ProgressEvent::ScanCompleted {
         files: scan.files.len() as u64,
         bytes: scan
@@ -310,7 +329,7 @@ pub fn run(
             algorithm: map_algorithm(config.algorithm),
             dry_run: config.dry_run,
             min_saving: config.min_saving_percent / 100.0,
-            max_read_overhead_percent: config.max_read_overhead_percent,
+            max_read_overhead_percent: Some(config.max_read_overhead_percent.unwrap_or(5.0)),
             durable: config.durable,
         },
     };
@@ -576,10 +595,24 @@ pub fn run(
             free_before_bytes: free_before,
             free_after_bytes: free_after,
             freed_estimated_bytes: s.freed(),
-            ..Default::default()
+            volumes: volume_samples
+                .into_iter()
+                .map(|(volume_id, (path, free_before_bytes))| {
+                    let free_after_bytes = (crate::NativeBackend.volume_id(&path).ok().as_ref()
+                        == Some(&volume_id))
+                    .then(|| crate::volume_free_space(&path).ok())
+                    .flatten();
+                    domain::report::VolumeSpaceReport {
+                        volume_id,
+                        free_before_bytes,
+                        free_after_bytes,
+                    }
+                })
+                .collect(),
         },
         duration: core::DurationSummary {
-            scan_ms,
+            scan_ms: scan_elapsed.as_millis(),
+            scan_ns: scan_elapsed.as_nanos(),
             plan_ms,
             execute_ms,
             total_ms: t0.elapsed().as_millis(),

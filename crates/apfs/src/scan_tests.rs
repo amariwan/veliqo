@@ -16,6 +16,22 @@ fn scan_paths(paths: &[PathBuf]) -> Scan {
 }
 
 #[test]
+fn hard_links_are_not_candidates_for_replacement() {
+    let root = tempdir();
+    let first = root.join("first");
+    let second = root.join("second");
+    std::fs::write(&first, vec![b'a'; 32 * 1024]).unwrap();
+    std::fs::hard_link(&first, &second).unwrap();
+    let result = scan_paths(std::slice::from_ref(&root));
+    assert!(result.files.is_empty());
+    assert_eq!(
+        std::fs::read(&first).unwrap(),
+        std::fs::read(&second).unwrap()
+    );
+    std::fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
 fn scans_only_selected_files_and_deduplicates_overlapping_roots() {
     let root = std::fs::canonicalize(tempdir()).unwrap();
     let nested = root.join("nested");

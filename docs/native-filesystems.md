@@ -23,8 +23,11 @@ Linux uses `FIDEDUPERANGE` on Btrfs and XFS. The kernel compares data before
 sharing it. Veliqo checks descriptor and path identity, ownership, link count,
 alignment and bounds, and revalidates between bounded requests. A partial result
 reports only bytes accepted before cancellation, change or refusal. XFS must
-have reflink enabled. Other filesystems may reject the operation even when the
-filesystem type is a candidate. OpenZFS mutation is disabled.
+have reflink enabled. Linux mutations are disabled in release builds. Debug
+builds with `native-fs-validation` can exercise them only inside private named
+test fixtures under `VELIQO_NATIVE_VALIDATION_ROOT`. This path is for native
+validation, not a production opt-in. Other filesystems may reject the operation
+even when the filesystem type is a candidate. OpenZFS mutation is disabled.
 
 ## Compression trials
 
@@ -71,8 +74,9 @@ Run the integration suite on an explicitly disposable volume or directory.
 The tests create their own subdirectories and remove their own files.
 
 ```sh
-VELIQO_TEST_ROOT=/mnt/btrfs VELIQO_TEST_REQUIRE_FS=btrfs \
-  VELIQO_TEST_REQUIRE_DEDUPE=1 cargo test -p veliqo --test integration_fs --test native_backends
+VELIQO_TEST_ROOT=/mnt/btrfs VELIQO_NATIVE_VALIDATION_ROOT=/mnt/btrfs \
+  VELIQO_TEST_REQUIRE_FS=btrfs VELIQO_TEST_REQUIRE_DEDUPE=1 \
+  cargo test -p veliqo --features native-fs-validation --test integration_fs --test native_backends --locked
 ```
 
 For snapshot coverage, set `VELIQO_TEST_SUBVOL_ROOT` and
@@ -89,3 +93,8 @@ self-hosted Windows runner labelled `refs`, with repository variable
 workflow manually with `test_refs` enabled. Native Windows results require that
 runner or an equivalent native machine. Cross-compilation does not validate
 Windows filesystem behavior.
+
+Windows staging trials require the `native-fs-validation` feature, a debug
+build and `VELIQO_NATIVE_VALIDATION_ROOT`. Trials are confined to newly created
+scratch files beside the source in a named test directory under that root.
+Release builds cannot enable these trials. Existing file mutation remains disabled.

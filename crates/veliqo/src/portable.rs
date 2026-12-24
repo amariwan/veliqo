@@ -220,6 +220,7 @@ pub fn run(
     let tree = index
         .as_ref()
         .map(|index| index as &dyn veliqo_domain::fingerprint::TreeCache);
+    let scan_start = Instant::now();
     let mut scan = discovery::scan_with_tree(
         &config.paths,
         &excludes,
@@ -329,7 +330,7 @@ pub fn run(
                     .map(|file| (file.path.as_path(), file.stamp.id)),
             ),
     );
-    let scan_ms = start.elapsed().as_millis();
+    let scan_elapsed = scan_start.elapsed();
     progress.report(ProgressEvent::ScanCompleted {
         files: scan.files.len() as u64,
         bytes: scan.logical_bytes,
@@ -341,7 +342,11 @@ pub fn run(
         let cache = index
             .as_ref()
             .map(|cache| cache as &dyn veliqo_domain::fingerprint::ContentHashCache);
-        discovery::plan_bounded_with_hint_provider(
+        let budget = core::budget::Budget::new(
+            config.efficiency.hash_memory_bytes,
+            config.efficiency.hash_read_concurrency,
+        )?;
+        discovery::plan_bounded_with_hint_provider_and_budget(
             &scan,
             &NativeBackend,
             &|| cancel.is_cancelled(),
@@ -359,7 +364,8 @@ pub fn run(
                     }
                 }
             },
-        )
+            &budget,
+        )?
     } else {
         discovery::Plan::default()
     };
@@ -642,7 +648,8 @@ pub fn run(
             volumes,
         },
         duration: core::DurationSummary {
-            scan_ms,
+            scan_ms: scan_elapsed.as_millis(),
+            scan_ns: scan_elapsed.as_nanos(),
             plan_ms,
             execute_ms,
             total_ms: start.elapsed().as_millis(),

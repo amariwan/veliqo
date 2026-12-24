@@ -1,5 +1,6 @@
 //! Deterministic optimization policy.
 pub mod access;
+pub mod calibration;
 pub mod decision;
 pub mod efficiency;
 pub mod workload;

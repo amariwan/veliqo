@@ -218,8 +218,9 @@ without an end record is marked unfinished instead of being guessed at. The
 journal is the only source; history never changes or reopens the files it
 mentions.
 
-`--max-read-overhead 5` compares random and sequential reads of a staged APFS
-copy with the original before replacement. A dry run cannot measure this budget
+The default 5% read budget compares random and sequential reads of a staged APFS
+copy with the original before replacement. `--max-read-overhead` overrides it.
+A dry run cannot measure this budget
 and reports the candidate as unmeasured. The sample does not predict every
 application's latency. Protected workloads such as database files, VM images,
 cloud sync folders, `.git`, dependency trees and build directories are skipped
@@ -233,6 +234,9 @@ Explicit size, saving and read-budget options override the preset. The SDK
 offers `OptimizeConfig::default().with_profile(Profile::Adaptive)`; set other
 options after applying the profile. The default `custom` preserves existing
 settings. Profiles never bypass workload protection or integrity checks.
+
+`--hash-memory 8M` and `--hash-reads 4` set the hashing buffer and concurrent
+read limits. They do not bound total process memory or device throughput.
 
 Efficiency reports separate process, submitted payload and device counters.
 See [JSON reports](docs/json-report.md) for efficiency fields and measurement limits.

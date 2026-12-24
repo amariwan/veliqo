@@ -105,6 +105,12 @@ jobs:
             "$installer" -y --profile minimal --default-toolchain "$RUSTUP_TOOLCHAIN"
             echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           fi
+      - name: Remap build paths out of release binaries
+        shell: bash
+        run: |
+          rustflags="--remap-path-prefix=$GITHUB_WORKSPACE=/src --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=${RUSTUP_HOME:-$HOME/.rustup}=/rustup"
+          if [ -n "${RUSTFLAGS:-}" ]; then rustflags="$RUSTFLAGS $rustflags"; fi
+          printf 'RUSTFLAGS=%s\n' "$rustflags" >> "$GITHUB_ENV"
       - name: Install dist
         run: cargo install cargo-dist --version 0.33.1 --locked
       # Get the dist-manifest
@@ -222,6 +228,12 @@ jobs:
       - uses: ./.github/actions/setup-rust
         with:
           cache: "false"
+      - name: Remap build paths out of release binaries
+        shell: bash
+        run: |
+          rustflags="--remap-path-prefix=$GITHUB_WORKSPACE=/src --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=${RUSTUP_HOME:-$HOME/.rustup}=/rustup"
+          if [ -n "${RUSTFLAGS:-}" ]; then rustflags="$RUSTFLAGS $rustflags"; fi
+          printf 'RUSTFLAGS=%s\n' "$rustflags" >> "$GITHUB_ENV"
       - name: Install dependency checks
         uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:

@@ -2,6 +2,33 @@ use super::*;
 use crate::compress::tests::{scanned, scanned_dir, tempdir};
 use crate::replace::TouchedDirs;
 
+#[test]
+fn native_hashing_obeys_shared_buffer_and_read_limits() {
+    let root = tempdir();
+    let paths: Vec<_> = (0..4).map(|i| root.join(format!("file-{i}"))).collect();
+    for path in &paths {
+        std::fs::write(path, vec![42; 256 * 1024]).unwrap();
+    }
+    let scan = Scan {
+        dirs: scanned_dir(&paths[0]),
+        files: paths.iter().map(|path| scanned(path)).collect(),
+    };
+    let mut hashed = Hashed::default();
+    hashed.set_budget(64 * 1024, 1);
+    let digests: Vec<_> = scan
+        .files
+        .par_iter()
+        .map(|file| hash(&scan, file, Part::All, &hashed, None, None).unwrap())
+        .collect();
+    assert!(digests.iter().all(|digest| *digest == digests[0]));
+    let usage = hashed.budget.as_ref().unwrap().usage().unwrap();
+    assert_eq!(usage.peak_memory_bytes, 64 * 1024);
+    assert_eq!(usage.peak_reads, 1);
+    hashed.set_budget(1, 0);
+    assert!(hash(&scan, &scan.files[0], Part::All, &hashed, None, None).is_err());
+    std::fs::remove_dir_all(root).unwrap();
+}
+
 fn clone_over(
     source: &std::path::Path,
     source_id: Identity,

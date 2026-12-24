@@ -65,6 +65,16 @@ formal:
 crash-simulation:
     cargo xtask verify isolated -- cargo test -p veliqo-persistence --test journal_simulation --locked
 
+# Native process-crash recovery on a disposable APFS image.
+apfs-recovery:
+    bash scripts/verify_apfs_recovery.sh
+
+apfs-space:
+    bash scripts/verify_apfs_space.sh
+
+apfs-access-bench:
+    bash scripts/bench_apfs_volume.sh
+
 safety-kernel:
     cargo test -p veliqo-domain --features experimental-safety-kernel --lib --test safety_kernel_adversarial --locked
     cargo bench -p veliqo-domain --features experimental-safety-kernel --bench safety_kernel

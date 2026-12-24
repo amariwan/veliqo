@@ -3,6 +3,36 @@
 //! The arithmetic lives here, independent of any platform API, so it is
 //! tested on every host - including hosts that cannot run the native backend.
 
+/// Require a source and a new scratch file to be siblings in a named test
+/// fixture immediately under an explicitly selected validation root.
+#[cfg(any(target_os = "windows", test))]
+pub(super) fn fixture_paths(
+    root: &std::path::Path,
+    source: &std::path::Path,
+    scratch: &std::path::Path,
+) -> bool {
+    let (Ok(root), Ok(source), Some(parent)) = (
+        std::fs::canonicalize(root),
+        std::fs::canonicalize(source),
+        scratch.parent(),
+    ) else {
+        return false;
+    };
+    let Ok(parent) = std::fs::canonicalize(parent) else {
+        return false;
+    };
+    if source.parent() != Some(parent.as_path()) || scratch.file_name().is_none() {
+        return false;
+    }
+    let Some(name) = parent.file_name().and_then(|name| name.to_str()) else {
+        return false;
+    };
+    parent.parent() == Some(root.as_path())
+        && name.starts_with("veliqo-native-")
+        && std::fs::symlink_metadata(&parent)
+            .is_ok_and(|meta| meta.is_dir() && !meta.file_type().is_symlink())
+}
+
 /// One bounded native request.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Bounded {
@@ -35,10 +65,11 @@ pub fn clone_plan(total: u64, alignment: u64, max_request: u64) -> Option<CloneP
     // Every request stays a multiple of the alignment, so the plan never asks
     // the kernel to clone a partial cluster.
     let aligned = total / alignment * alignment;
+    let request_limit = max_request / alignment * alignment;
     let mut requests = Vec::new();
     let mut offset = 0;
     while offset < aligned {
-        let length = (aligned - offset).min(max_request);
+        let length = (aligned - offset).min(request_limit);
         requests.push(Bounded { offset, length });
         offset += length;
     }

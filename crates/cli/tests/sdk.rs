@@ -42,6 +42,16 @@ fn sdk_dry_run_reports_without_mutating() {
         .optimize(&cfg, &CancellationToken::new())
         .unwrap();
     assert!(report.dry_run);
+    assert!(report.scan.logical_bytes > 0);
+    assert!(report.duration.scan_ns > 0);
+    assert_eq!(report.duration.scan_ms, report.duration.scan_ns / 1_000_000);
+    let expected =
+        report.scan.logical_bytes as f64 / (report.duration.scan_ns as f64 / 1_000_000_000.0);
+    assert_eq!(
+        report.efficiency.scanned_logical_bytes_per_second,
+        Some(expected)
+    );
+    assert!(report.efficiency.optimization_bytes_per_second.is_none());
     assert_eq!(fs::read(&a).unwrap(), before_a);
     assert_eq!(fs::read(&b).unwrap(), before_b);
     // JSON schema is stable and parseable by basic checks.
@@ -50,6 +60,27 @@ fn sdk_dry_run_reports_without_mutating() {
     assert!(json.contains("\"tool\":\"veliqo\""));
 
     let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn empty_preview_reports_zero_scan_throughput() {
+    let dir = tempdir("empty-scan");
+    let config = OptimizeConfig {
+        paths: vec![dir.clone()],
+        dry_run: true,
+        use_cache: false,
+        ..Default::default()
+    };
+    let report = Optimizer::new()
+        .optimize(&config, &CancellationToken::new())
+        .unwrap();
+    assert_eq!(report.scan.logical_bytes, 0);
+    assert!(report.duration.scan_ns > 0);
+    assert_eq!(
+        report.efficiency.scanned_logical_bytes_per_second,
+        Some(0.0)
+    );
+    fs::remove_dir_all(dir).unwrap();
 }
 
 #[test]

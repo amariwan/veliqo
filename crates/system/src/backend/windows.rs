@@ -33,6 +33,19 @@ use windows_sys::Win32::{
     },
 };
 
+fn require_validation(source: &Path, scratch: &Path) -> io::Result<()> {
+    let allowed = cfg!(all(feature = "native-fs-validation", debug_assertions))
+        && std::env::var_os("VELIQO_NATIVE_VALIDATION_ROOT")
+            .is_some_and(|root| super::common::fixture_paths(Path::new(&root), source, scratch));
+    if !allowed {
+        return Err(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "native Windows mutation requires an explicit debug validation fixture",
+        ));
+    }
+    Ok(())
+}
+
 fn handle(file: &File) -> HANDLE {
     file.as_raw_handle() as HANDLE
 }
@@ -386,6 +399,7 @@ pub fn evaluate_ntfs_compression(
     max_bytes: u64,
     cancelled: &dyn Fn() -> bool,
 ) -> io::Result<crate::backend::CompressionEvaluation> {
+    require_validation(source_path, scratch_path)?;
     use std::os::windows::fs::MetadataExt;
     use windows_sys::Win32::Storage::FileSystem::{
         FILE_ATTRIBUTE_COMPRESSED, FILE_ATTRIBUTE_ENCRYPTED, FILE_ATTRIBUTE_REPARSE_POINT,
@@ -490,6 +504,7 @@ pub fn stage_block_clone(
     scratch_path: &Path,
     cancelled: &dyn Fn() -> bool,
 ) -> io::Result<File> {
+    require_validation(source_path, scratch_path)?;
     use std::os::windows::fs::MetadataExt;
     use windows_sys::Win32::Storage::FileSystem::{
         FILE_ATTRIBUTE_COMPRESSED, FILE_ATTRIBUTE_ENCRYPTED, FILE_ATTRIBUTE_INTEGRITY_STREAM,

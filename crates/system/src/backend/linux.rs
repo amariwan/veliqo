@@ -22,14 +22,52 @@ mod safety;
 mod secure_path;
 
 pub fn capabilities(path: &Path) -> io::Result<Capabilities> {
-    let path = CString::new(path.as_os_str().as_bytes())
+    let c_path = CString::new(path.as_os_str().as_bytes())
         .map_err(|_| io::Error::new(io::ErrorKind::InvalidInput, "path contains NUL"))?;
     let mut stat: libc::statfs = unsafe { std::mem::zeroed() };
     // statfs fills the structure on success.
-    if unsafe { libc::statfs(path.as_ptr(), &mut stat) } != 0 {
+    if unsafe { libc::statfs(c_path.as_ptr(), &mut stat) } != 0 {
         return Err(io::Error::last_os_error());
     }
-    Ok(capabilities_for_type(stat.f_type as u32))
+    let mut caps = capabilities_for_type(stat.f_type as u32);
+    if !validation_scope(path, false) {
+        caps.deduplication = Support::Unsupported;
+    }
+    Ok(caps)
+}
+
+// Native Linux mutations are not released until the native matrix is verified.
+// Debug validation builds may operate only inside their own named fixtures on
+// an explicitly designated test volume. Release builds cannot enable this path.
+fn validation_scope(path: &Path, fixture_required: bool) -> bool {
+    if !cfg!(all(feature = "native-fs-validation", debug_assertions)) {
+        return false;
+    }
+    let Some(root) = std::env::var_os("VELIQO_NATIVE_VALIDATION_ROOT") else {
+        return false;
+    };
+    validation_path(Path::new(&root), path, fixture_required)
+}
+
+fn validation_path(root: &Path, path: &Path, fixture_required: bool) -> bool {
+    let (Ok(root), Ok(path)) = (std::fs::canonicalize(root), std::fs::canonicalize(path)) else {
+        return false;
+    };
+    let Ok(relative) = path.strip_prefix(&root) else {
+        return false;
+    };
+    let Some(first) = relative.components().next() else {
+        return !fixture_required;
+    };
+    let name = first.as_os_str().to_string_lossy();
+    if !name.starts_with("veliqo-native-") && !name.starts_with("veliqo-integration-") {
+        return false;
+    }
+    std::fs::symlink_metadata(root.join(first.as_os_str())).is_ok_and(|metadata| {
+        metadata.is_dir()
+            && metadata.uid() == unsafe { libc::geteuid() }
+            && metadata.mode() & 0o077 == 0
+    })
 }
 
 /// Btrfs assigns distinct device IDs to subvolumes on the same filesystem.
@@ -132,6 +170,12 @@ pub fn evaluate_btrfs_compression(
     max_bytes: u64,
     cancelled: &dyn Fn() -> bool,
 ) -> io::Result<crate::backend::CompressionEvaluation> {
+    if !validation_scope(source_path, true) || !validation_scope(scratch_directory, true) {
+        return Err(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "native Linux validation requires an isolated test fixture",
+        ));
+    }
     const HARD_LIMIT: u64 = 256 << 20;
     let check_cancelled = || {
         if cancelled() {
@@ -222,7 +266,7 @@ pub fn volume_features(path: &Path) -> io::Result<VolumeFeatures> {
     let caps = capabilities(path)?;
     Ok(VolumeFeatures {
         block_clone: caps.deduplication,
-        compression: if caps.filesystem == "btrfs" {
+        compression: if caps.filesystem == "btrfs" && caps.deduplication == Support::Conditional {
             Support::Conditional
         } else {
             Support::Unsupported
@@ -352,6 +396,9 @@ fn file_alignment(file: &File) -> io::Result<Option<u64>> {
 }
 
 pub fn range_alignment(backend: &super::NativeBackend, path: &Path) -> io::Result<Option<u64>> {
+    if !validation_scope(path, true) {
+        return Ok(None);
+    }
     let (file, metadata) = backend.open_read_with_metadata(path)?;
     // Sharing is restricted to regular, single-link files owned by this user.
     if !metadata.is_file() || metadata.nlink() != 1 || metadata.uid() != unsafe { libc::geteuid() }
@@ -489,6 +536,9 @@ fn deduplicate_impl(
     cancelled: &dyn Fn() -> bool,
     whole_file: bool,
 ) -> io::Result<Deduplication> {
+    if !validation_scope(source.0, true) || !validation_scope(target.0, true) {
+        return Ok(Deduplication::Unsupported);
+    }
     if source.1.id.is_none()
         || target.1.id.is_none()
         || source.1.id == target.1.id

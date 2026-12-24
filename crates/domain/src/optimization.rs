@@ -101,6 +101,10 @@ pub struct EndurancePolicy {
 #[derive(Debug, Clone)]
 /// Options controlling efficiency analysis.
 pub struct EfficiencyOptions {
+    /// Maximum bytes reserved for concurrent hashing buffers.
+    pub hash_memory_bytes: u64,
+    /// Maximum number of concurrent file reads while hashing.
+    pub hash_read_concurrency: u64,
     /// Minimum time between compression attempts after a journaled mutation.
     pub cooldown_seconds: u64,
     /// Defer compression during low power mode or serious thermal pressure.
@@ -112,9 +116,14 @@ pub struct EfficiencyOptions {
     pub endurance: Option<EndurancePolicy>,
 }
 
+/// Minimum memory required by one hashing buffer.
+pub const MIN_HASH_MEMORY_BYTES: u64 = 64 * 1024;
+
 impl Default for EfficiencyOptions {
     fn default() -> Self {
         Self {
+            hash_memory_bytes: 8 * 1024 * 1024,
+            hash_read_concurrency: 4,
             cooldown_seconds: 24 * 60 * 60,
             defer_on_low_power_or_thermal: true,
             max_compression_payload_bytes: None,
@@ -164,7 +173,8 @@ pub struct OptimizeConfig {
     pub min_size: u64,
     /// Minimum percentage saving required by policy.
     pub min_saving_percent: f64,
-    /// Optional maximum measured read slowdown before an APFS replacement.
+    /// Maximum measured read slowdown before an APFS replacement. `None`
+    /// uses the native default budget.
     pub max_read_overhead_percent: Option<f64>,
     /// Pause compression when the sampled system is under resource pressure.
     pub pause_compression_on_pressure: bool,
@@ -208,7 +218,7 @@ impl Default for OptimizeConfig {
             algorithm: Algorithm::Auto,
             min_size: 16 * 1024,
             min_saving_percent: 10.0,
-            max_read_overhead_percent: None,
+            max_read_overhead_percent: Some(5.0),
             pause_compression_on_pressure: false,
             protect_hot_files: false,
             read_histories: BTreeMap::new(),
@@ -299,6 +309,11 @@ impl OptimizeConfig {
             return Err(invalid(
                 "endurance requires absolute paths and a threshold from 1 to 100",
             ));
+        }
+        if self.efficiency.hash_memory_bytes < MIN_HASH_MEMORY_BYTES
+            || self.efficiency.hash_read_concurrency == 0
+        {
+            return Err(invalid("hash budgets require at least 64 KiB and one read"));
         }
         if self.min_size == 0 {
             return Err(invalid("min_size must be greater than zero"));

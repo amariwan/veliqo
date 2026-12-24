@@ -456,6 +456,9 @@ impl<'a> Runner<'a> {
         recent: HashMap<String, u128>,
         now_ms: u128,
     ) -> Self {
+        self.stats
+            .hashed
+            .set_budget(options.hash_memory_bytes, options.hash_read_concurrency);
         self.efficiency = options;
         self.rates = Rates::for_resources(resources);
         self.recent = recent;

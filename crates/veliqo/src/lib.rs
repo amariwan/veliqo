@@ -370,9 +370,10 @@ impl Optimizer {
             .or(energy_deferral)
             .or(pressure)
             .map(str::to_owned);
-        if !config.dry_run {
-            measured.finish_ratios(report.inner.scan.logical_bytes);
-        }
+        measured.finish_ratios(
+            report.inner.scan.logical_bytes,
+            report.inner.duration.scan_ns,
+        );
         report.inner.efficiency = measured;
         Ok(report)
     }

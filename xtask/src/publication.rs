@@ -138,7 +138,14 @@ pub fn public(name: &str) -> bool {
             matches!(ext, "md" | "svg" | "mmd")
                 || matches!(
                     *file,
-                    "core-sdk-benchmarks.json" | "core-sdk-native-benchmarks.json"
+                    "core-sdk-benchmarks.json"
+                        | "core-sdk-native-benchmarks.json"
+                        | "scan-workloads.json"
+                        | "budgets.json"
+                        | "forecast.json"
+                        | "chunking.txt"
+                        | "native-access.txt"
+                        | "working-list-sources.sha256"
                 )
         }
         ["docs", "theme", _] => ext == "css",
@@ -334,8 +341,26 @@ pub fn inspect(name: &str, data: &[u8]) -> Vec<String> {
 pub fn sensitive(data: &[u8]) -> Vec<String> {
     patterns()
         .into_iter()
-        .filter_map(|(category, re)| re.is_match(data).then(|| category.to_owned()))
+        .filter_map(|(category, re)| {
+            let found = re.find_iter(data).any(|matched| {
+                category != "personal path" || !cargo_dist_example_path(data, matched.start())
+            });
+            found.then(|| category.to_owned())
+        })
         .collect()
+}
+
+fn cargo_dist_example_path(data: &[u8], start: usize) -> bool {
+    let line_start = data[..start]
+        .iter()
+        .rposition(|byte| *byte == b'\n')
+        .map_or(0, |index| index + 1);
+    let line_end = data[start..]
+        .iter()
+        .position(|byte| *byte == b'\n')
+        .map_or(data.len(), |index| start + index);
+    data[line_start..line_end]
+        .ends_with(b"# * early-bound: export PATH=\"/home/myuser/.myapp:$PATH\"")
 }
 
 #[derive(Clone, Serialize, Deserialize)]

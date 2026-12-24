@@ -17,11 +17,19 @@ Top-level fields:
 - `actions`: `cloned_files`, `cloned_bytes`, `dedupe_freed_bytes`, `compressed_files`, `compressed_before_bytes`, `compressed_after_bytes`, `incompressible_files`, `incompressible_bytes`.
 - `warnings`: `kept_changed_files`, `still_shared_files`, `still_shared_bytes`, `partial_groups`.
 - `skipped`: array of `{ reason_code, message, count }`.
-- `space`: `free_before_bytes`, `free_after_bytes`, `freed_estimated_bytes`, and `volumes` with per-volume observations.
-- `duration`: `scan_ms`, `plan_ms`, `execute_ms`, `total_ms`.
+- `space`: `free_before_bytes`, `free_after_bytes`, `freed_estimated_bytes`,
+  `physical_reclaimed_bytes`, and `volumes` with per-volume observations.
+- `duration`: `scan_ms`, `scan_ns`, `plan_ms`, `execute_ms`, `total_ms`.
 - `efficiency`: scoped CPU, payload, process and device write observations,
   allocation accounting, scheduling decisions, throughput and ratios. Missing
   observations are `null`; device host writes include other activity.
+
+`scan_ns` measures discovery and eligibility processing after initial setup;
+`scan_ms` is the same duration rounded down to whole milliseconds. Scan
+throughput uses `scan_ns`, including in previews. An empty scan with a positive
+duration reports zero bytes per second; a zero duration reports `null`.
+`total_ms` covers the run, while `efficiency.wall_seconds` measures the SDK's
+observation interval. Optimization throughput uses that wall interval.
 
 `duplicate_files` counts all members of duplicate content groups, including
 the retained source. `groups_and_singles` counts planned groups and any
@@ -35,6 +43,8 @@ APFS estimates savings from replaced and compressed blocks. Portable backends
 leave `freed_estimated_bytes` at zero because other filesystem activity can
 affect free-space deltas. `volumes` reports nullable before and after free
 space in bytes. Top-level free-space fields describe the first requested path.
+`physical_reclaimed_bytes` is `null` when the operation cannot establish
+attribution, including when snapshots or external clones may retain blocks.
 Unavailable allocation is counted in `storage_unknown_files` and omitted from
 `allocated_bytes`. Shared logical bytes are nullable and do not measure
 exclusive allocation or reclaimed space. See [native filesystems](native-filesystems.md).

@@ -133,6 +133,12 @@ struct Args {
     /// Number of worker threads for APFS and hashing
     #[arg(short = 'j', long)]
     threads: Option<usize>,
+    /// Maximum memory for hashing buffers (at least 64K)
+    #[arg(long, value_parser = parse_size)]
+    hash_memory: Option<u64>,
+    /// Maximum concurrent hashing reads
+    #[arg(long)]
+    hash_reads: Option<u64>,
     /// Request durable APFS compression writes
     #[arg(long)]
     durable: bool,
@@ -160,6 +166,14 @@ struct Args {
 }
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// Inspect allocated zero ranges without modifying a file
+    SparsePlan {
+        /// Regular file to inspect
+        path: PathBuf,
+        /// Maximum bytes to read
+        #[arg(long, default_value = "64M", value_parser = parse_size)]
+        max_read: u64,
+    },
     /// Refresh a persistent, read-only content candidate plan
     ContentPlan {
         /// Directory to index
@@ -728,6 +742,34 @@ fn main() {
 
 fn run_main() {
     let mut args = Args::parse();
+    if matches!(&args.command, Some(Command::SparsePlan { .. }))
+        && let Some(Command::SparsePlan { path, max_read }) = args.command.take()
+    {
+        let limits = veliqo::core::sparse::Limits {
+            max_read_bytes: max_read,
+            ..Default::default()
+        };
+        match veliqo::core::sparse::plan(&path, &veliqo::system::NativeBackend, limits, &|| false) {
+            Ok(plan) => {
+                println!(
+                    "{} candidate logical bytes in {} ranges; {} bytes read; complete={}; allocated={:?}",
+                    plan.candidate_bytes,
+                    plan.ranges.len(),
+                    plan.read_bytes,
+                    plan.complete,
+                    plan.allocated_bytes
+                );
+                for range in plan.ranges {
+                    println!("offset={} length={}", range.offset, range.length);
+                }
+            }
+            Err(error) => {
+                eprintln!("sparse plan unavailable: {error}");
+                std::process::exit(2);
+            }
+        }
+        return;
+    }
     if matches!(&args.command, Some(Command::ContentPlan { .. }))
         && let Some(Command::ContentPlan {
             root,
@@ -874,6 +916,12 @@ fn run_main() {
         config.efficiency.cooldown_seconds = seconds;
     }
     config.efficiency.max_compression_payload_bytes = args.max_compression_payload;
+    if let Some(bytes) = args.hash_memory {
+        config.efficiency.hash_memory_bytes = bytes;
+    }
+    if let Some(reads) = args.hash_reads {
+        config.efficiency.hash_read_concurrency = reads;
+    }
     if let (Some(smartctl), Some(device)) = (args.smartctl, args.endurance_device) {
         config.efficiency.endurance = Some(veliqo::domain::optimization::EndurancePolicy {
             smartctl,

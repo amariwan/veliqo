@@ -56,6 +56,66 @@ const ALL: Settings = Settings {
     max_read_overhead_percent: None,
 };
 
+#[test]
+fn replacement_refuses_acl_and_resource_fork() {
+    use std::os::fd::AsRawFd;
+    let dir = tempdir();
+    let acl_path = dir.join("acl");
+    let fork_path = dir.join("fork");
+    std::fs::write(&acl_path, b"acl data").unwrap();
+    std::fs::write(&fork_path, b"fork data").unwrap();
+    let status = std::process::Command::new("/bin/chmod")
+        .args(["+a", "everyone allow read"])
+        .arg(&acl_path)
+        .status()
+        .unwrap();
+    assert!(status.success());
+    let acl = sys::open(&acl_path, libc::O_RDONLY | libc::O_NOFOLLOW).unwrap();
+    assert!(sys::has_acl(acl.as_raw_fd()).unwrap());
+    assert!(crate::replace::Meta::read(&acl, &fresh(&acl_path)).is_err());
+    let fork = sys::open(&fork_path, libc::O_RDWR | libc::O_NOFOLLOW).unwrap();
+    sys::set_xattr(fork.as_raw_fd(), sys::XATTR_RESOURCE_FORK, b"fork", 0, 0).unwrap();
+    assert!(crate::replace::Meta::read(&fork, &fresh(&fork_path)).is_err());
+    assert_eq!(std::fs::read(&acl_path).unwrap(), b"acl data");
+    assert_eq!(std::fs::read(&fork_path).unwrap(), b"fork data");
+    drop((acl, fork));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn cancelled_materialization_preserves_original_and_removes_staging() {
+    use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+    let dir = tempdir();
+    let path = dir.join("file");
+    let data = text(3 * 1024 * 1024, 17);
+    std::fs::write(&path, &data).unwrap();
+    compress(&path);
+    let before = fresh(&path);
+    assert!(before.is_compressed());
+    let dirs = scanned_dir(&path);
+    let touched = TouchedDirs::new();
+    let dir_fd = crate::replace::DirFd::open(&dirs, 0, &touched).unwrap();
+    let checks = AtomicUsize::new(0);
+    let submitted = AtomicU64::new(0);
+    let result = compress::prepare_materialization_with_counter(
+        &dir_fd,
+        &before,
+        &ALL,
+        &|| checks.fetch_add(1, Ordering::SeqCst) >= 1,
+        &submitted,
+    );
+    assert_eq!(
+        result.err().unwrap().kind(),
+        std::io::ErrorKind::Interrupted
+    );
+    assert!(submitted.load(Ordering::SeqCst) > 0);
+    assert!(fresh(&path).is_compressed());
+    assert_eq!(std::fs::read(&path).unwrap(), data);
+    assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1);
+    drop(dir_fd);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 /// `scanned`, with the flags and clone attributes a real scan reports.
 fn fresh(path: &Path) -> File {
     let mut f = scanned(path);

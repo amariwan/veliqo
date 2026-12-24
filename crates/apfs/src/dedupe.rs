@@ -22,7 +22,7 @@ pub type Family = Vec<usize>;
 pub type ContentGroup = Vec<Family>;
 
 /// What comparing files has read so far.
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct Hashed {
     /// Number of files observed.
     pub files: AtomicU64,
@@ -33,6 +33,28 @@ pub struct Hashed {
     /// Full hashes reused after native identity validation.
     pub fingerprint_hits: AtomicU64,
     cache_hint_errors: AtomicU64,
+    budget: Option<veliqo_domain::budget::Budget>,
+}
+
+impl Default for Hashed {
+    fn default() -> Self {
+        Self {
+            files: AtomicU64::default(),
+            bytes: AtomicU64::default(),
+            errors: AtomicU64::default(),
+            fingerprint_hits: AtomicU64::default(),
+            cache_hint_errors: AtomicU64::default(),
+            budget: veliqo_domain::budget::Budget::new(8 * 1024 * 1024, 4).ok(),
+        }
+    }
+}
+
+impl Hashed {
+    pub(crate) fn set_budget(&mut self, memory: u64, reads: u64) {
+        self.budget = veliqo_domain::budget::Budget::new(memory, reads)
+            .ok()
+            .filter(|_| memory >= veliqo_domain::optimization::MIN_HASH_MEMORY_BYTES);
+    }
 }
 
 /// Which bytes of a file to hash.
@@ -97,11 +119,22 @@ fn hash(
         .map(|(start, end)| end - start)
         .max()
         .unwrap_or(0);
-    let mut buf = vec![0u8; longest.min(1 << 20) as usize];
+    let budget = hashed
+        .budget
+        .as_ref()
+        .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "invalid hashing budget"))?;
+    let buffer_size = longest.min(1 << 20).min(budget.memory_limit());
+    let _memory = if buffer_size == 0 {
+        None
+    } else {
+        Some(budget.reserve_memory(buffer_size, &|| false)?)
+    };
+    let mut buf = vec![0u8; buffer_size as usize];
     for (start, end) in ranges {
         let mut offset = start;
         while offset < end {
             let want = ((end - offset) as usize).min(buf.len());
+            let _read = budget.reserve_read(&|| false)?;
             let n = unsafe {
                 libc::pread(fd.as_raw_fd(), buf.as_mut_ptr().cast(), want, offset as i64)
             };

@@ -7,7 +7,7 @@ fn unavailable_and_zero_denominators_stay_unavailable() {
         submitted_payload_bytes: Some(0),
         ..Default::default()
     };
-    report.finish_ratios(10);
+    report.finish_ratios(10, 0);
     assert_eq!(report.accounted_bytes_per_cpu_second, Some(50.0));
     assert_eq!(report.accounted_bytes_per_submitted_byte, None);
     assert_eq!(report.accounted_bytes_per_package_joule, None);
@@ -23,8 +23,25 @@ fn unrepresentable_ratios_remain_unavailable() {
             wall_seconds: cost,
             ..Default::default()
         };
-        report.finish_ratios(u64::MAX);
+        report.finish_ratios(u64::MAX, 0);
         assert_eq!(report.accounted_bytes_per_cpu_second, None);
         assert_eq!(report.scanned_logical_bytes_per_second, None);
     }
+}
+
+#[test]
+fn scan_throughput_uses_discovery_time_even_for_short_or_empty_scans() {
+    let mut report = EfficiencyReport {
+        wall_seconds: 2.0,
+        optimized_logical_bytes: Some(1_000),
+        ..Default::default()
+    };
+    report.finish_ratios(1_000, 250_000);
+    assert_eq!(report.scanned_logical_bytes_per_second, Some(4_000_000.0));
+    assert_eq!(report.optimization_bytes_per_second, Some(500.0));
+
+    report.finish_ratios(0, 250_000);
+    assert_eq!(report.scanned_logical_bytes_per_second, Some(0.0));
+    report.finish_ratios(0, 0);
+    assert_eq!(report.scanned_logical_bytes_per_second, None);
 }

@@ -148,22 +148,29 @@ const TREE_BATCH: usize = 16 * 1024;
 struct Recorder<'a> {
     tree: &'a dyn TreeCache,
     batch: Vec<(PathBuf, TreeEntry)>,
+    failed: bool,
 }
 
 impl Recorder<'_> {
     fn push(&mut self, path: &Path, entry: TreeEntry) {
+        if self.failed {
+            return;
+        }
         self.batch.push((path.to_path_buf(), entry));
         if self.batch.len() >= TREE_BATCH {
             self.flush();
         }
     }
 
-    /// The tree is disposable: a failed write only costs a future rescan.
+    /// A failed write leaves an incomplete tree, which cannot be reused.
     fn flush(&mut self) {
         if self.batch.is_empty() {
             return;
         }
-        let _ = self.tree.record_many(&self.batch);
+        if self.tree.record_many(&self.batch).is_err() {
+            self.failed = true;
+            self.tree.invalidate();
+        }
         self.batch.clear();
     }
 }
@@ -193,7 +200,9 @@ pub fn scan_with_tree(
     let mut recorder = tree.map(|tree| Recorder {
         tree,
         batch: Vec::with_capacity(TREE_BATCH),
+        failed: false,
     });
+    let mut interrupted = false;
     for root in roots {
         let is_file = match fs::symlink_metadata(root) {
             Ok(meta) if backend.is_link(&meta) => continue,
@@ -220,6 +229,7 @@ pub fn scan_with_tree(
     }
     while let Some((path, hint)) = pending.pop() {
         if cancelled() {
+            interrupted = true;
             break;
         }
         match hint {
@@ -336,7 +346,9 @@ pub fn scan_with_tree(
     }
     if let Some(recorder) = recorder.as_mut() {
         recorder.flush();
-        let _ = recorder.tree.flush();
+        if interrupted || result.unreadable > 0 || recorder.tree.flush().is_err() {
+            recorder.tree.invalidate();
+        }
     }
     result.files.sort_by(|a, b| a.path.cmp(&b.path));
     result
@@ -456,7 +468,7 @@ fn visit_key_from_id(id: FileId, path: &Path) -> VisitKey {
 }
 
 /// Reusable read buffer size per hashing worker.
-pub const HASH_BUFFER_BYTES: usize = 64 * 1024;
+pub const HASH_BUFFER_BYTES: usize = veliqo_domain::optimization::MIN_HASH_MEMORY_BYTES as usize;
 /// Sample only larger files, where three small reads can avoid a full scan.
 const SAMPLE_MIN_BYTES: u64 = 256 * 1024;
 const SAMPLE_BYTES: usize = 4096;
@@ -512,6 +524,7 @@ fn hash_with_buffer(
     cancelled: &impl Fn() -> bool,
     buffer: &mut [u8],
     sample: bool,
+    budget: Option<&crate::budget::Budget>,
 ) -> io::Result<[u8; 32]> {
     let meta = fs::symlink_metadata(&entry.path)?;
     if backend.is_link(&meta)
@@ -541,7 +554,10 @@ fn hash_with_buffer(
                 return Err(io::Error::new(io::ErrorKind::Interrupted, "cancelled"));
             }
             file.seek(SeekFrom::Start(offset))?;
-            file.read_exact(&mut buffer[..width])?;
+            {
+                let _read = budget.map(|b| b.reserve_read(cancelled)).transpose()?;
+                file.read_exact(&mut buffer[..width])?;
+            }
             hasher.update(&buffer[..width]);
         }
     } else {
@@ -549,7 +565,10 @@ fn hash_with_buffer(
             if cancelled() {
                 return Err(io::Error::new(io::ErrorKind::Interrupted, "cancelled"));
             }
-            let count = file.read(buffer)?;
+            let count = {
+                let _read = budget.map(|b| b.reserve_read(cancelled)).transpose()?;
+                file.read(buffer)?
+            };
             if count == 0 {
                 break;
             }
@@ -579,7 +598,26 @@ pub fn hash_file(
             "empty hash buffer",
         ));
     }
-    let digest = hash_with_buffer(entry, backend, cancelled, buffer, false)?;
+    let digest = hash_with_buffer(entry, backend, cancelled, buffer, false, None)?;
+    if !identity_unchanged(entry, backend)? {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "file path changed while hashing",
+        ));
+    }
+    Ok(digest)
+}
+
+/// Hash one file with a buffer and read operations admitted by a shared budget.
+pub fn hash_file_budgeted(
+    entry: &FileEntry,
+    backend: &impl FilesystemBackend,
+    cancelled: &impl Fn() -> bool,
+    budget: &crate::budget::Budget,
+) -> io::Result<[u8; 32]> {
+    let _memory = budget.reserve_memory(HASH_BUFFER_BYTES as u64, cancelled)?;
+    let mut buffer = vec![0; HASH_BUFFER_BYTES];
+    let digest = hash_with_buffer(entry, backend, cancelled, &mut buffer, false, Some(budget))?;
     if !identity_unchanged(entry, backend)? {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
@@ -598,6 +636,7 @@ fn hash_indices(
     cancelled: &(impl Fn() -> bool + Sync),
     workers: usize,
     sample: bool,
+    budget: &crate::budget::Budget,
 ) -> (Vec<(usize, [u8; 32])>, u64) {
     if indices.is_empty() {
         return (Vec::new(), 0);
@@ -605,8 +644,15 @@ fn hash_indices(
     use std::sync::Mutex;
     use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 
-    let workers = workers.clamp(1, indices.len().max(1));
+    // Bound admitted buffers and simultaneous reads independently.
+    const MAX_WORKERS: usize = 128;
+    let buffer_slots =
+        (budget.memory_limit() / HASH_BUFFER_BYTES as u64).clamp(1, MAX_WORKERS as u64) as usize;
+    let workers = workers.clamp(1, indices.len().clamp(1, buffer_slots));
     if workers == 1 {
+        let Ok(_memory) = budget.reserve_memory(HASH_BUFFER_BYTES as u64, cancelled) else {
+            return (Vec::new(), 0);
+        };
         let mut buffer = vec![0; HASH_BUFFER_BYTES];
         let mut digests = Vec::new();
         let mut errors = 0;
@@ -614,7 +660,14 @@ fn hash_indices(
             if cancelled() {
                 break;
             }
-            match hash_with_buffer(&files[index], backend, cancelled, &mut buffer, sample) {
+            match hash_with_buffer(
+                &files[index],
+                backend,
+                cancelled,
+                &mut buffer,
+                sample,
+                Some(budget),
+            ) {
                 Ok(digest) => digests.push((index, digest)),
                 Err(_) => errors += 1,
             }
@@ -627,6 +680,9 @@ fn hash_indices(
     std::thread::scope(|scope| {
         for _ in 0..workers {
             scope.spawn(|| {
+                let Ok(_memory) = budget.reserve_memory(HASH_BUFFER_BYTES as u64, cancelled) else {
+                    return;
+                };
                 // Each worker owns one buffer and one result vector for its whole
                 // lifetime, so hashing never contends on a shared lock.
                 let mut buffer = vec![0; HASH_BUFFER_BYTES];
@@ -639,7 +695,14 @@ fn hash_indices(
                     if cancelled() {
                         break;
                     }
-                    match hash_with_buffer(&files[index], backend, cancelled, &mut buffer, sample) {
+                    match hash_with_buffer(
+                        &files[index],
+                        backend,
+                        cancelled,
+                        &mut buffer,
+                        sample,
+                        Some(budget),
+                    ) {
                         Ok(digest) => digests.push((index, digest)),
                         Err(_) => {
                             errors.fetch_add(1, Ordering::Relaxed);
@@ -697,7 +760,14 @@ pub fn plan_bounded(
     cancelled: &(impl Fn() -> bool + Sync),
     workers: usize,
 ) -> Plan {
-    plan_with_filter(scan, backend, cancelled, workers, true, None, None)
+    plan_with_filter(
+        scan,
+        backend,
+        cancelled,
+        Hashing::new(workers, true),
+        None,
+        None,
+    )
 }
 
 /// Plans with a durable content-hash cache: unchanged files are grouped from
@@ -712,7 +782,14 @@ pub fn plan_bounded_cached(
     workers: usize,
     cache: Option<&dyn ContentHashCache>,
 ) -> Plan {
-    plan_with_filter(scan, backend, cancelled, workers, true, cache, None)
+    plan_with_filter(
+        scan,
+        backend,
+        cancelled,
+        Hashing::new(workers, true),
+        cache,
+        None,
+    )
 }
 
 /// Plan using full-hash hints aligned with `scan.files`. Hints are revalidated
@@ -730,8 +807,7 @@ pub fn plan_bounded_with_hints(
         scan,
         backend,
         cancelled,
-        workers,
-        true,
+        Hashing::new(workers, true),
         cache,
         hints.map(Hints::Aligned),
     )
@@ -743,6 +819,23 @@ type HintProvider<'a> = dyn Fn(&[usize]) -> Option<CandidateHints> + 'a;
 enum Hints<'a> {
     Aligned(&'a [Option<[u8; 32]>]),
     Candidates(&'a HintProvider<'a>),
+}
+
+#[derive(Clone, Copy)]
+struct Hashing<'a> {
+    workers: usize,
+    sample: bool,
+    budget: Option<&'a crate::budget::Budget>,
+}
+
+impl Hashing<'_> {
+    fn new(workers: usize, sample: bool) -> Self {
+        Self {
+            workers,
+            sample,
+            budget: None,
+        }
+    }
 }
 
 /// Request stored hints only for the distinct files that can form a group.
@@ -760,11 +853,41 @@ pub fn plan_bounded_with_hint_provider(
         scan,
         backend,
         cancelled,
-        workers,
-        true,
+        Hashing::new(workers, true),
         cache,
         Some(Hints::Candidates(provider)),
     )
+}
+
+/// Plan with a caller supplied budget for hashing buffers and reads.
+/// The budget must admit at least one [`HASH_BUFFER_BYTES`] buffer.
+pub fn plan_bounded_with_hint_provider_and_budget(
+    scan: &Scan,
+    backend: &impl FilesystemBackend,
+    cancelled: &(impl Fn() -> bool + Sync),
+    workers: usize,
+    cache: Option<&dyn ContentHashCache>,
+    provider: &impl Fn(&[usize]) -> Option<Vec<Option<[u8; 32]>>>,
+    budget: &crate::budget::Budget,
+) -> io::Result<Plan> {
+    if budget.memory_limit() < HASH_BUFFER_BYTES as u64 {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "hash budget is smaller than one buffer",
+        ));
+    }
+    Ok(plan_with_filter(
+        scan,
+        backend,
+        cancelled,
+        Hashing {
+            workers,
+            sample: true,
+            budget: Some(budget),
+        },
+        cache,
+        Some(Hints::Candidates(provider)),
+    ))
 }
 
 /// Full hashing baseline for measuring the candidate filter on the same dataset.
@@ -774,7 +897,14 @@ pub fn plan_full_hash_bounded(
     cancelled: &(impl Fn() -> bool + Sync),
     workers: usize,
 ) -> Plan {
-    plan_with_filter(scan, backend, cancelled, workers, false, None, None)
+    plan_with_filter(
+        scan,
+        backend,
+        cancelled,
+        Hashing::new(workers, false),
+        None,
+        None,
+    )
 }
 
 /// Confirms that a file still has the identity observed by the scan.
@@ -844,11 +974,13 @@ fn plan_with_filter(
     scan: &Scan,
     backend: &impl FilesystemBackend,
     cancelled: &(impl Fn() -> bool + Sync),
-    workers: usize,
-    sample: bool,
+    hashing: Hashing<'_>,
     cache: Option<&dyn ContentHashCache>,
     hints: Option<Hints<'_>>,
 ) -> Plan {
+    let default_budget =
+        crate::budget::Budget::new(8 * 1024 * 1024, 4).expect("nonzero constant resource limits");
+    let budget = hashing.budget.unwrap_or(&default_budget);
     // Hard links of one inode already share their blocks; hashing or cloning
     // them again would be redundant work.
     let mut candidates = content_candidates(scan);
@@ -922,7 +1054,7 @@ fn plan_with_filter(
         candidates.retain(|index| !cached_indices.contains(index));
     }
     let mut sample_errors = 0;
-    if sample {
+    if hashing.sample {
         // A fresh file can match a cached file of the same size. Hash it in
         // full even when it is the only uncached member of its size group.
         let cached_sizes: HashSet<_> = cached
@@ -935,8 +1067,15 @@ fn plan_with_filter(
         let (large, mut small): (Vec<_>, Vec<_>) = uncached
             .into_iter()
             .partition(|&index| scan.files[index].stamp.length >= SAMPLE_MIN_BYTES);
-        let (samples, errors) =
-            hash_indices(&scan.files, &large, backend, cancelled, workers, true);
+        let (samples, errors) = hash_indices(
+            &scan.files,
+            &large,
+            backend,
+            cancelled,
+            hashing.workers,
+            true,
+            budget,
+        );
         sample_errors = errors;
         let mut buckets = BTreeMap::<(u64, [u8; 32]), Vec<usize>>::new();
         for (index, digest) in samples {
@@ -955,8 +1094,15 @@ fn plan_with_filter(
         small.extend(direct);
         candidates = small;
     }
-    let (fresh, errors) =
-        hash_indices(&scan.files, &candidates, backend, cancelled, workers, false);
+    let (fresh, errors) = hash_indices(
+        &scan.files,
+        &candidates,
+        backend,
+        cancelled,
+        hashing.workers,
+        false,
+        budget,
+    );
     if let Some(cache) = cache {
         let stored: Vec<_> = fresh
             .iter()

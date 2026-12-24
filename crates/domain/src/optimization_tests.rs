@@ -2,6 +2,10 @@ use super::{OptimizeConfig, Profile, ResourceSnapshot};
 
 #[test]
 fn profiles_apply_cost_limits_and_adaptive_pressure() {
+    assert_eq!(
+        OptimizeConfig::default().max_read_overhead_percent,
+        Some(5.0)
+    );
     let adaptive = OptimizeConfig::default().with_profile(Profile::Adaptive);
     assert_eq!(adaptive.max_read_overhead_percent, Some(5.0));
     assert_eq!(
@@ -35,5 +39,20 @@ fn read_budget_must_be_finite_and_nonnegative() {
         assert!(config.validate().is_err());
     }
     config.max_read_overhead_percent = Some(0.0);
+    assert!(config.validate().is_ok());
+}
+
+#[test]
+fn hashing_budgets_require_one_buffer_and_one_read() {
+    let mut config = OptimizeConfig {
+        paths: vec![".".into()],
+        ..OptimizeConfig::default()
+    };
+    config.efficiency.hash_memory_bytes = super::MIN_HASH_MEMORY_BYTES - 1;
+    assert!(config.validate().is_err());
+    config.efficiency.hash_memory_bytes = super::MIN_HASH_MEMORY_BYTES;
+    config.efficiency.hash_read_concurrency = 0;
+    assert!(config.validate().is_err());
+    config.efficiency.hash_read_concurrency = 1;
     assert!(config.validate().is_ok());
 }

@@ -221,16 +221,21 @@ pub struct SpaceReport {
     /// Estimated reduction from successful actions. Volume observations may
     /// differ because of snapshots, shared blocks and unrelated activity.
     pub freed_estimated_bytes: u64,
+    /// Physical space proven attributable to this run. Volume deltas and
+    /// per-file allocation changes alone cannot establish this value.
+    pub physical_reclaimed_bytes: Option<u64>,
     /// Volume-wide observations may include unrelated filesystem activity.
     #[serde(default)]
     pub volumes: Vec<VolumeSpaceReport>,
 }
 
 #[derive(Debug, Clone, Default, Serialize)]
-/// Elapsed run phase durations in milliseconds.
+/// Elapsed run phase durations.
 pub struct DurationReport {
     /// Elapsed discovery time in milliseconds.
     pub scan_ms: u128,
+    /// Elapsed discovery time in nanoseconds, including submillisecond scans.
+    pub scan_ns: u128,
     /// Elapsed planning time in milliseconds.
     pub plan_ms: u128,
     /// Elapsed execution time in milliseconds.

@@ -1,6 +1,8 @@
 //! Application coordination and report assembly.
+pub use veliqo_domain::budget;
 pub mod chunking;
 pub mod portable;
+pub mod sparse;
 use veliqo_domain::report;
 pub use veliqo_domain::report::RunReport;
 #[derive(Debug, Clone, Default)]
@@ -96,10 +98,12 @@ pub struct SpaceSummary {
     pub volumes: Vec<report::VolumeSpaceReport>,
 }
 #[derive(Debug, Clone, Default)]
-/// Elapsed time for each phase of a run, in milliseconds.
+/// Elapsed time for each phase of a run.
 pub struct DurationSummary {
     /// Elapsed discovery time in milliseconds.
     pub scan_ms: u128,
+    /// Elapsed discovery time in nanoseconds, including submillisecond scans.
+    pub scan_ns: u128,
     /// Elapsed planning time in milliseconds.
     pub plan_ms: u128,
     /// Elapsed execution time in milliseconds.
@@ -186,10 +190,12 @@ pub fn build_report(input: ReportInput) -> RunReport {
             free_before_bytes: input.space.free_before_bytes,
             free_after_bytes: input.space.free_after_bytes,
             freed_estimated_bytes: input.space.freed_estimated_bytes,
+            physical_reclaimed_bytes: None,
             volumes: input.space.volumes,
         },
         duration: report::DurationReport {
             scan_ms: input.duration.scan_ms,
+            scan_ns: input.duration.scan_ns,
             plan_ms: input.duration.plan_ms,
             execute_ms: input.duration.execute_ms,
             total_ms: input.duration.total_ms,

@@ -9,30 +9,31 @@ Generated from the built Clap command tree. Run `veliqo --help` for the installe
 ```mermaid
 flowchart TD
   root["veliqo"]
-  root --> cmd1["content-plan"]
-  root --> cmd2["runtime"]
-  cmd2 --> cmd3["enable"]
-  cmd2 --> cmd4["disable"]
-  cmd2 --> cmd5["status"]
-  cmd2 --> cmd6["jobs"]
-  cmd2 --> cmd7["pause"]
-  cmd2 --> cmd8["resume"]
-  cmd2 --> cmd9["reload"]
-  cmd2 --> cmd10["cancel"]
-  cmd2 --> cmd11["schedule"]
-  cmd2 --> cmd12["run-once"]
-  cmd2 --> cmd13["run"]
-  root --> cmd14["db"]
-  cmd14 --> cmd15["schema"]
-  cmd14 --> cmd16["tables"]
-  cmd14 --> cmd17["stats"]
-  cmd14 --> cmd18["queries"]
-  cmd14 --> cmd19["explain"]
-  cmd14 --> cmd20["profile"]
-  cmd14 --> cmd21["integrity"]
-  cmd14 --> cmd22["migrations"]
-  cmd14 --> cmd23["snapshot"]
-  cmd14 --> cmd24["export-schema"]
+  root --> cmd1["sparse-plan"]
+  root --> cmd2["content-plan"]
+  root --> cmd3["runtime"]
+  cmd3 --> cmd4["enable"]
+  cmd3 --> cmd5["disable"]
+  cmd3 --> cmd6["status"]
+  cmd3 --> cmd7["jobs"]
+  cmd3 --> cmd8["pause"]
+  cmd3 --> cmd9["resume"]
+  cmd3 --> cmd10["reload"]
+  cmd3 --> cmd11["cancel"]
+  cmd3 --> cmd12["schedule"]
+  cmd3 --> cmd13["run-once"]
+  cmd3 --> cmd14["run"]
+  root --> cmd15["db"]
+  cmd15 --> cmd16["schema"]
+  cmd15 --> cmd17["tables"]
+  cmd15 --> cmd18["stats"]
+  cmd15 --> cmd19["queries"]
+  cmd15 --> cmd20["explain"]
+  cmd15 --> cmd21["profile"]
+  cmd15 --> cmd22["integrity"]
+  cmd15 --> cmd23["migrations"]
+  cmd15 --> cmd24["snapshot"]
+  cmd15 --> cmd25["export-schema"]
 ```
 
 ## Help output
@@ -46,6 +47,7 @@ Usage: veliqo [OPTIONS] [PATHS]...
        veliqo [OPTIONS] [PATHS]... <COMMAND>
 
 Commands:
+  sparse-plan   Inspect allocated zero ranges without modifying a file
   content-plan  Refresh a persistent, read-only content candidate plan
   runtime       Manage the optional background runtime
   db            Inspect persistence databases (read-only)
@@ -101,6 +103,10 @@ Options:
           Exclude a file or directory name
   -j, --threads <THREADS>
           Number of worker threads for APFS and hashing
+      --hash-memory <HASH_MEMORY>
+          Maximum memory for hashing buffers (at least 64K)
+      --hash-reads <HASH_READS>
+          Maximum concurrent hashing reads
       --durable
           Request durable APFS compression writes
       --no-cache
@@ -121,6 +127,21 @@ Options:
           Print help
   -V, --version
           Print version
+```
+
+### `veliqo sparse-plan`
+
+```text
+Inspect allocated zero ranges without modifying a file
+
+Usage: veliqo sparse-plan [OPTIONS] <PATH>
+
+Arguments:
+  <PATH>  Regular file to inspect
+
+Options:
+      --max-read <MAX_READ>  Maximum bytes to read [default: 64M]
+  -h, --help                 Print help
 ```
 
 ### `veliqo content-plan`

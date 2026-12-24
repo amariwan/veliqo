@@ -361,11 +361,18 @@ impl FilesystemBackend for CountingBackend {
 struct MemoryTree {
     trusted: std::sync::atomic::AtomicBool,
     fail_after_visit: std::sync::atomic::AtomicBool,
+    fail_record: std::sync::atomic::AtomicBool,
+    fail_flush: std::sync::atomic::AtomicBool,
     entries: std::sync::Mutex<std::collections::BTreeMap<PathBuf, TreeEntry>>,
     dirty: std::sync::Mutex<std::collections::BTreeSet<PathBuf>>,
 }
 
 impl TreeCache for MemoryTree {
+    fn invalidate(&self) {
+        self.trusted
+            .store(false, std::sync::atomic::Ordering::Relaxed);
+    }
+
     fn trusted(&self) -> bool {
         self.trusted.load(std::sync::atomic::Ordering::Relaxed)
     }
@@ -387,12 +394,23 @@ impl TreeCache for MemoryTree {
     }
 
     fn record(&self, path: &Path, entry: &TreeEntry) -> io::Result<()> {
+        if self.fail_record.load(std::sync::atomic::Ordering::Relaxed) {
+            return Err(io::Error::other("injected tree write failure"));
+        }
         self.entries
             .lock()
             .unwrap()
             .insert(path.to_path_buf(), entry.clone());
         self.dirty.lock().unwrap().remove(path);
         Ok(())
+    }
+
+    fn flush(&self) -> io::Result<()> {
+        if self.fail_flush.load(std::sync::atomic::Ordering::Relaxed) {
+            Err(io::Error::other("injected tree flush failure"))
+        } else {
+            Ok(())
+        }
     }
 
     fn forget_subtree(&self, path: &Path) -> io::Result<u64> {
@@ -423,6 +441,57 @@ impl TreeCache for MemoryTree {
             }
         }
         Ok(true)
+    }
+}
+
+#[test]
+fn incomplete_tree_recording_loses_trust() {
+    use std::sync::atomic::Ordering;
+    let sandbox = sandbox::Sandbox::new().unwrap();
+    let root = fs::canonicalize(sandbox.path()).unwrap();
+    fs::write(root.join("file"), b"content").unwrap();
+    for failure in 0..3 {
+        let tree = MemoryTree::default();
+        tree.trusted.store(true, Ordering::Relaxed);
+        match failure {
+            0 => tree.fail_record.store(true, Ordering::Relaxed),
+            1 => tree.fail_flush.store(true, Ordering::Relaxed),
+            _ => {}
+        }
+        let scan = scan_with_tree(
+            std::slice::from_ref(&root),
+            &[],
+            0,
+            &MemoryBackend,
+            &|| failure == 2,
+            Some(&tree),
+        );
+        assert!(
+            !tree.trusted(),
+            "failure {failure} must invalidate the tree"
+        );
+        if failure != 2 {
+            assert_eq!(scan.files.len(), 1);
+        }
+        tree.fail_record.store(false, Ordering::Relaxed);
+        tree.fail_flush.store(false, Ordering::Relaxed);
+        let rebuilt = scan_with_tree(
+            std::slice::from_ref(&root),
+            &[],
+            0,
+            &MemoryBackend,
+            &|| false,
+            Some(&tree),
+        );
+        let plain = scan_with_tree(
+            std::slice::from_ref(&root),
+            &[],
+            0,
+            &MemoryBackend,
+            &|| false,
+            None,
+        );
+        assert_eq!(rebuilt.files, plain.files);
     }
 }
 

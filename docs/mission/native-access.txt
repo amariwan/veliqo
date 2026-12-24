@@ -1,0 +1,40 @@
+compressed round 1 open: p50=8625ns p95=10583ns p99=13708ns p99.9=22834ns
+compressed round 1 first byte: p50=333ns p95=625ns p99=709ns p99.9=1833ns
+compressed round 1 random 4KiB: p50=459ns p95=667ns p99=833ns p99.9=1125ns
+compressed round 1 sequential: 23480.5 MiB/s; allocated=1572864 bytes; mmap and grep OK
+control round 1 open: p50=7375ns p95=8208ns p99=9417ns p99.9=14792ns
+control round 1 first byte: p50=333ns p95=583ns p99=667ns p99.9=959ns
+control round 1 random 4KiB: p50=542ns p95=916ns p99=1291ns p99.9=1500ns
+control round 1 sequential: 21397.5 MiB/s; allocated=8392704 bytes; mmap and grep OK
+control round 2 open: p50=7250ns p95=7667ns p99=7834ns p99.9=9333ns
+control round 2 first byte: p50=375ns p95=625ns p99=709ns p99.9=1042ns
+control round 2 random 4KiB: p50=500ns p95=792ns p99=1000ns p99.9=1125ns
+control round 2 sequential: 22026.0 MiB/s; allocated=8392704 bytes; mmap and grep OK
+compressed round 2 open: p50=8292ns p95=8542ns p99=9291ns p99.9=16250ns
+compressed round 2 first byte: p50=292ns p95=584ns p99=750ns p99.9=1041ns
+compressed round 2 random 4KiB: p50=500ns p95=833ns p99=1083ns p99.9=1375ns
+compressed round 2 sequential: 23213.7 MiB/s; allocated=1572864 bytes; mmap and grep OK
+compressed round 3 open: p50=8375ns p95=8625ns p99=9708ns p99.9=17292ns
+compressed round 3 first byte: p50=292ns p95=625ns p99=709ns p99.9=1000ns
+compressed round 3 random 4KiB: p50=458ns p95=625ns p99=791ns p99.9=1042ns
+compressed round 3 sequential: 24681.9 MiB/s; allocated=1572864 bytes; mmap and grep OK
+control round 3 open: p50=7000ns p95=7167ns p99=7917ns p99.9=11000ns
+control round 3 first byte: p50=333ns p95=584ns p99=708ns p99.9=1000ns
+control round 3 random 4KiB: p50=500ns p95=792ns p99=1041ns p99.9=1209ns
+control round 3 sequential: 23934.2 MiB/s; allocated=8392704 bytes; mmap and grep OK
+gate open p95: compressed=8625ns control=7667ns passed=true
+gate first byte p95: compressed=625ns control=584ns passed=true
+gate random p95: compressed=667ns control=792ns passed=true
+gate sequential: compressed=340709ns control=363208ns passed=true
+gate grep: compressed=1635416ns control=1797916ns passed=true
+deoptimization: 94.339709ms, materialized_files=1
+materialized allocation=8392704 bytes
+after deoptimization warm-up open: p50=7084ns p95=7375ns p99=8125ns p99.9=11125ns
+after deoptimization warm-up first byte: p50=333ns p95=584ns p99=750ns p99.9=1000ns
+after deoptimization warm-up random 4KiB: p50=458ns p95=667ns p99=792ns p99.9=917ns
+after deoptimization warm-up sequential: 24387.1 MiB/s; allocated=8392704 bytes; mmap and grep OK
+after deoptimization open: p50=6959ns p95=8583ns p99=9375ns p99.9=16334ns
+after deoptimization first byte: p50=334ns p95=625ns p99=792ns p99.9=2792ns
+after deoptimization random 4KiB: p50=542ns p95=875ns p99=1083ns p99.9=1292ns
+after deoptimization sequential: 22464.0 MiB/s; allocated=8392704 bytes; mmap and grep OK
+native append and readback OK

@@ -1570,6 +1570,10 @@ impl ContentHashCache for ChunkIndex {
 }
 
 impl TreeCache for ChunkIndex {
+    fn invalidate(&self) {
+        self.mark_tree_history_lost();
+    }
+
     fn trusted(&self) -> bool {
         self.tree_trusted()
     }

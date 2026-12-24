@@ -37,6 +37,8 @@ fn main() -> std::io::Result<()> {
 ## Behavior and limits
 
 Rules are evaluated in priority order after mandatory protection checks. Access and cost estimates can be incomplete; they influence scheduling and do not authorize mutation.
+Scoring rounds estimated costs up and estimated savings down. Missing cost
+observations incur a policy penalty and are not treated as measured values.
 
 Portable, with no optional Cargo features. Parse errors and unsupported schema versions return I/O errors. Policy configuration lives in [the reference](docs/config.md).
 

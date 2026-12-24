@@ -1,0 +1,4 @@
+byte reference: matched=1031833 bytes; forced false candidates rejected=7976
+chunking: 64 MiB in 0.031s = 2046.4 MiB/s, 7152 chunks
+chunk sizes: mean=9383 p50=9254 p95=13942 p99=17142 (bytes)
+after a 64 KiB insertion: 7151 of 7159 chunk contents still match (99.9%)

@@ -27,3 +27,13 @@ concurrent writers and recovery idempotence. These tests establish process
 crash behavior on the tested filesystem; they do not simulate loss of power,
 controller caches or a kernel crash. Durable mode requests synchronization;
 actual durability depends on the storage stack.
+
+On macOS, `just apfs-recovery` creates a disposable APFS sparse image and runs
+the recovery integration tests on that mounted volume. The script checks the
+mount before running and detaches the image before removing its temporary
+directory. It retains the directory if attachment or detachment fails.
+The tests cover interruption after journal start, preparation and swap,
+recovery idempotence, content, mode, owner, group, link count, flags, creation,
+modification and added timestamps, and user extended attributes. Access time is
+excluded because reading can change it. This is not a full ACL, resource fork
+or hardware power loss matrix.

@@ -17,12 +17,31 @@ fn policy_rejects_private_and_traversal() {
     assert!(public("scripts/verify_linux_filesystems.sh"));
     assert!(public("veliqo-brand/horizontal-dark.svg"));
     assert!(!public("veliqo-brand/private.svg"));
+    for evidence in [
+        "scan-workloads.json",
+        "budgets.json",
+        "forecast.json",
+        "chunking.txt",
+        "native-access.txt",
+        "working-list-sources.sha256",
+    ] {
+        assert!(public(&format!("docs/mission/{evidence}")));
+    }
+    assert!(!public("docs/mission/private.json"));
 }
 #[test]
 fn detects_secrets_without_exposing_values() {
     let token = ["ghp_", &"a".repeat(30)].concat();
     assert_eq!(inspect("test", token.as_bytes()), ["GitHub token"]);
     assert!(inspect("test", b"ordinary text").is_empty());
+}
+
+#[test]
+fn release_scanner_allows_only_the_cargo_dist_example_path() {
+    let generated = b"    # * early-bound: export PATH=\"/home/myuser/.myapp:$PATH\"\n";
+    assert!(sensitive(generated).is_empty());
+    let personal = b"    export PATH=\"/home/alice/.myapp:$PATH\"\n";
+    assert_eq!(sensitive(personal), ["personal path"]);
 }
 #[test]
 fn indexed_snapshot_requires_matching_metadata_and_blobs() {

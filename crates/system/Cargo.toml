@@ -10,6 +10,7 @@ description = "Runtime filesystem detection and native backend integration for V
 
 [features]
 experimental-safety-kernel = ["veliqo-domain/experimental-safety-kernel", "veliqo-apfs/experimental-safety-kernel"]
+native-fs-validation = []
 
 [target.'cfg(target_os = "macos")'.dependencies]
 veliqo-apfs = { workspace = true }

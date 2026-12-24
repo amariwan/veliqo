@@ -353,6 +353,96 @@ fn native_reader_can_read_after_optimizer_exits() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
+#[derive(Debug, PartialEq, Eq)]
+struct PreservedMetadata {
+    mode: u32,
+    uid: u32,
+    gid: u32,
+    links: u64,
+    flags: u32,
+    created: veliqo_apfs::sys::Timespec,
+    modified: veliqo_apfs::sys::Timespec,
+    added: veliqo_apfs::sys::Timespec,
+    attributes: Vec<(std::ffi::CString, Vec<u8>)>,
+}
+
+fn preserved_metadata(path: &Path) -> PreservedMetadata {
+    use std::os::fd::AsRawFd;
+    use std::os::macos::fs::MetadataExt as MacMetadataExt;
+    use std::os::unix::fs::MetadataExt;
+
+    let file = std::fs::File::open(path).unwrap();
+    let metadata = file.metadata().unwrap();
+    let times = veliqo_apfs::sys::get_times(file.as_raw_fd()).unwrap();
+    let mut attributes = veliqo_apfs::sys::list_xattrs(file.as_raw_fd()).unwrap();
+    attributes.retain(|(name, _)| {
+        name.as_c_str() != veliqo_apfs::sys::XATTR_DECMPFS
+            && name.as_c_str() != veliqo_apfs::sys::XATTR_RESOURCE_FORK
+    });
+    attributes.sort_by(|a, b| a.0.as_bytes().cmp(b.0.as_bytes()));
+    PreservedMetadata {
+        mode: metadata.mode(),
+        uid: metadata.uid(),
+        gid: metadata.gid(),
+        links: metadata.nlink(),
+        flags: MacMetadataExt::st_flags(&metadata) & !libc::UF_COMPRESSED,
+        created: times.crtime,
+        modified: times.mtime,
+        added: times.addedtime,
+        attributes,
+    }
+}
+
+#[test]
+fn crash_boundaries_preserve_native_metadata_through_recovery() {
+    use std::os::fd::AsRawFd;
+    use std::os::unix::fs::PermissionsExt;
+
+    for (point, action) in [
+        ("after_start", Action::Retry),
+        ("after_prepare", Action::Retry),
+        ("after_swap", Action::Complete),
+    ] {
+        let (dir, target, journal_path, data) = fixture();
+        std::fs::set_permissions(&target, std::fs::Permissions::from_mode(0o640)).unwrap();
+        let fd = veliqo_apfs::sys::open(&target, libc::O_RDONLY).unwrap();
+        veliqo_apfs::sys::set_xattr(fd.as_raw_fd(), c"user.veliqo.test", b"preserved", 0, 0)
+            .unwrap();
+        veliqo_apfs::sys::fchflags(fd.as_raw_fd(), libc::UF_NODUMP).unwrap();
+        drop(fd);
+        let before = preserved_metadata(&target);
+
+        spawn(point, &dir, &journal_path, &target);
+        assert_eq!(
+            preserved_metadata(&target),
+            before,
+            "{point}: before recovery"
+        );
+        let journal = JsonlJournal::new(Some(journal_path.clone()));
+        let scan = fresh_scan(&dir);
+        let report = recover(&scan, &journal);
+        assert_eq!(report.findings[0].action, action, "{point}: {report:?}");
+        let rates = Rates {
+            bytes_per_worker_ms: 0,
+            ..Rates::default()
+        };
+        let (_, outcome) = apply_recovery_with_rates(&scan, &journal, rates);
+        assert_eq!(outcome.settled_completed.len(), 1, "{point}: {outcome:?}");
+        assert!(outcome.errors.is_empty(), "{point}: {outcome:?}");
+        assert_eq!(
+            preserved_metadata(&target),
+            before,
+            "{point}: after recovery"
+        );
+        assert_eq!(std::fs::read(&target).unwrap(), data, "{point}");
+        let (_, second) = apply_recovery_with_rates(&fresh_scan(&dir), &journal, rates);
+        assert!(second.settled_completed.is_empty() && second.errors.is_empty());
+        assert!(journal.scan().unwrap().in_flight().is_empty());
+        std::fs::remove_file(journal_path).unwrap();
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
 #[test]
 fn crash_during_journal_write_leaves_detectable_corruption() {
     let (dir, target, journal_path, data) = fixture();

@@ -230,6 +230,10 @@ impl TreeEntry {
 /// interval since it was recorded, and every mutation still revalidates the
 /// file through the native backend.
 pub trait TreeCache: Send + Sync {
+    /// Marks all cached tree observations unusable until a complete scan is certified.
+    /// A failed or interrupted recording must never be treated as a complete tree.
+    fn invalidate(&self);
+
     /// Whether this cache currently holds a tree that a change watcher kept
     /// up to date. When false every lookup must return `None`.
     fn trusted(&self) -> bool;

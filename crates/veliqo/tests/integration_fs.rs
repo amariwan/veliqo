@@ -39,6 +39,11 @@ fn temp_dir(name: &str) -> PathBuf {
         std::process::id()
     ));
     fs::create_dir(&dir).unwrap();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&dir, fs::Permissions::from_mode(0o700)).unwrap();
+    }
     dir
 }
 
@@ -103,7 +108,7 @@ fn real_filesystem_optimize_preserves_content() {
     } else {
         assert_eq!(report.actions.cloned_files, 0);
     }
-    if caps.filesystem == "btrfs" {
+    if caps.filesystem == "btrfs" && supported {
         // Kernel compare-and-share of identical files must succeed on Btrfs.
         assert!(
             report.actions.cloned_files > 0,

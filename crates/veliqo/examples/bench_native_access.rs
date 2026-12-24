@@ -36,7 +36,7 @@ mod macos {
         data
     }
 
-    fn distribution(label: &str, mut samples: Vec<u128>) {
+    fn distribution(label: &str, mut samples: Vec<u128>) -> u128 {
         samples.sort_unstable();
         let at = |percent: usize| samples[(samples.len() - 1) * percent / 1000];
         println!(
@@ -46,6 +46,67 @@ mod macos {
             at(990),
             at(999)
         );
+        at(950)
+    }
+
+    #[derive(Clone, Copy)]
+    struct Metrics {
+        open: u128,
+        first: u128,
+        random: u128,
+        sequential_ns: u128,
+        search_ns: u128,
+    }
+
+    fn check_regressions(compressed: &[Metrics], control: &[Metrics]) -> io::Result<()> {
+        fn median(values: impl Iterator<Item = u128>) -> u128 {
+            let mut values: Vec<_> = values.collect();
+            values.sort_unstable();
+            values[values.len() / 2]
+        }
+        for (name, compressed, control, slack) in [
+            (
+                "open p95",
+                median(compressed.iter().map(|m| m.open)),
+                median(control.iter().map(|m| m.open)),
+                2_000,
+            ),
+            (
+                "first byte p95",
+                median(compressed.iter().map(|m| m.first)),
+                median(control.iter().map(|m| m.first)),
+                1_000,
+            ),
+            (
+                "random p95",
+                median(compressed.iter().map(|m| m.random)),
+                median(control.iter().map(|m| m.random)),
+                1_000,
+            ),
+            (
+                "sequential",
+                median(compressed.iter().map(|m| m.sequential_ns)),
+                median(control.iter().map(|m| m.sequential_ns)),
+                50_000,
+            ),
+            (
+                "grep",
+                median(compressed.iter().map(|m| m.search_ns)),
+                median(control.iter().map(|m| m.search_ns)),
+                100_000,
+            ),
+        ] {
+            // Allow 5% plus a fixed floor for timer and filesystem noise.
+            let limit = control.saturating_mul(105) / 100;
+            let passed = compressed <= limit.saturating_add(slack);
+            println!("gate {name}: compressed={compressed}ns control={control}ns passed={passed}");
+            if !passed {
+                return Err(io::Error::other(format!(
+                    "native access regression: {name}"
+                )));
+            }
+        }
+        Ok(())
     }
 
     fn check_mapping(file: &File, expected: &[u8]) -> io::Result<()> {
@@ -76,7 +137,7 @@ mod macos {
         Ok(())
     }
 
-    fn access(label: &str, path: &Path, expected: &[u8]) -> io::Result<()> {
+    fn access(label: &str, path: &Path, expected: &[u8]) -> io::Result<Metrics> {
         let mut opens = Vec::new();
         let mut first = Vec::new();
         let mut random = Vec::new();
@@ -112,23 +173,43 @@ mod macos {
             return Err(io::Error::other("sequential read differs"));
         }
         check_mapping(&File::open(path)?, expected)?;
+        let search_start = Instant::now();
         let status = Command::new("grep")
             .args(["-F", "-q", "veliqo native access marker"])
             .arg(path)
             .stdout(Stdio::null())
             .status()?;
+        let search_ns = search_start.elapsed().as_nanos();
         if !status.success() {
             return Err(io::Error::other("native grep failed"));
         }
-        distribution(&format!("{label} open"), opens);
-        distribution(&format!("{label} first byte"), first);
-        distribution(&format!("{label} random 4KiB"), random);
+        let found = Command::new("find")
+            .arg(
+                path.parent()
+                    .ok_or_else(|| io::Error::other("missing parent"))?,
+            )
+            .args(["-name", "document.txt", "-type", "f", "-print"])
+            .output()?;
+        if !found.status.success()
+            || !String::from_utf8_lossy(&found.stdout).contains("document.txt")
+        {
+            return Err(io::Error::other("native filename search failed"));
+        }
+        let open = distribution(&format!("{label} open"), opens);
+        let first = distribution(&format!("{label} first byte"), first);
+        let random = distribution(&format!("{label} random 4KiB"), random);
         println!(
             "{label} sequential: {:.1} MiB/s; allocated={} bytes; mmap and grep OK",
             expected.len() as f64 / (1024.0 * 1024.0) / elapsed.as_secs_f64(),
             fs::metadata(path)?.blocks() * 512
         );
-        Ok(())
+        Ok(Metrics {
+            open,
+            first,
+            random,
+            sequential_ns: elapsed.as_nanos(),
+            search_ns,
+        })
     }
 
     pub fn run(root: &Path) -> io::Result<()> {
@@ -178,6 +259,8 @@ mod macos {
             "observed volume free bytes: before={free_before} after={free_after} delta={} (other volume activity may affect this)",
             i128::from(free_after) - i128::from(free_before)
         );
+        let mut compressed_metrics = Vec::new();
+        let mut control_metrics = Vec::new();
         for round in 0..3 {
             let cases = if round % 2 == 0 {
                 [("compressed", &path), ("control", &control)]
@@ -185,9 +268,15 @@ mod macos {
                 [("control", &control), ("compressed", &path)]
             };
             for (label, file) in cases {
-                access(&format!("{label} round {}", round + 1), file, &data)?;
+                let metrics = access(&format!("{label} round {}", round + 1), file, &data)?;
+                if label == "compressed" {
+                    compressed_metrics.push(metrics);
+                } else {
+                    control_metrics.push(metrics);
+                }
             }
         }
+        check_regressions(&compressed_metrics, &control_metrics)?;
         let deoptimize = OptimizeConfig {
             paths: vec![directory],
             deoptimize: true,

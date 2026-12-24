@@ -48,3 +48,36 @@ fn saturated_costs_do_not_wrap() {
     );
     assert!(result.net_bytes < 0);
 }
+
+#[test]
+fn upper_bounds_round_fractional_costs_up() {
+    assert_eq!(Observation::projected(1, 1).upper(), 2);
+    assert_eq!(Observation::projected(100, 1).upper(), 101);
+    assert_eq!(Observation::projected(u64::MAX, 100).upper(), u64::MAX);
+    assert_eq!(Observation::measured(1).upper(), 1);
+    assert_eq!(scaled(1, 1, 100), 1);
+    assert_eq!(scaled(0, 1, 100), 0);
+    assert_eq!(scaled(u64::MAX, u64::MAX, 1), u64::MAX);
+}
+
+#[test]
+fn a_sub_unit_worker_cost_reduces_the_net_score() {
+    let costs = Costs {
+        reclaimable_bytes: Some(Observation::measured(100)),
+        worker_ns: Some(Observation::projected(1, 1)),
+        ..Default::default()
+    };
+    let with_worker = score(&costs, Rates::default());
+    let without_worker = score(
+        &Costs {
+            worker_ns: Some(Observation::measured(0)),
+            ..costs
+        },
+        Rates::default(),
+    );
+    assert_eq!(
+        with_worker.cost_upper_bound,
+        without_worker.cost_upper_bound + 1
+    );
+    assert_eq!(with_worker.net_bytes, without_worker.net_bytes - 1);
+}

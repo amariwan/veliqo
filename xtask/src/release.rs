@@ -331,11 +331,14 @@ fn capture(args: &[String]) -> Result<()> {
         return fail("invalid evidence name");
     }
     let scope = option(args, "--scope").ok_or("capture requires --scope")?;
-    let directory = PathBuf::from(option(args, "--output").unwrap_or("target/trust-evidence"));
     let boundary = args
         .iter()
         .position(|a| a == "--")
         .ok_or("capture requires -- COMMAND")?;
+    // Options after `--` belong to the captured command. In particular, many
+    // verification commands accept their own `--output` path.
+    let directory =
+        PathBuf::from(option(&args[..boundary], "--output").unwrap_or("target/trust-evidence"));
     let command = &args[boundary + 1..];
     if command.is_empty() {
         return fail("capture requires a command");
@@ -429,7 +432,7 @@ fn inspect_member(name: &str, data: &[u8]) -> Result<()> {
     if !safe_archive_name(name)
         || !matches!(
             name.trim_end_matches('/').rsplit('/').next(),
-            Some("veliqo" | "veliqo.exe" | "README.md" | "LICENSE")
+            Some("veliqo" | "veliqo.exe" | "README.md" | "CHANGELOG.md" | "LICENSE")
         )
     {
         return fail(format!("unexpected distribution member: {name}"));

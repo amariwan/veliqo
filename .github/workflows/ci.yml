@@ -5,6 +5,11 @@ on:
   pull_request:
   merge_group:
   workflow_dispatch:
+    inputs:
+      test_refs:
+        description: Run native ReFS tests on the configured validation runner
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -83,12 +88,39 @@ jobs:
         if: runner.os == 'Windows'
         env:
           VELIQO_TEST_REQUIRE_FS: ntfs
-        run: cargo test -p veliqo --test native_backends --locked
+          VELIQO_TEST_ROOT: ${{ runner.temp }}
+          VELIQO_NATIVE_VALIDATION_ROOT: ${{ runner.temp }}
+        run: cargo test -p veliqo --features native-fs-validation --test native_backends --locked
+      - name: Gate native APFS access regressions
+        if: runner.os == 'macOS'
+        run: bash scripts/bench_apfs_volume.sh
       - name: Clippy
         run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
       - name: Benchmarks (compile)
         if: runner.os == 'Linux'
         run: cargo bench -p veliqo-core --bench planning --no-run --locked
+
+  refs-native:
+    if: github.event_name == 'workflow_dispatch' && inputs.test_refs && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: [self-hosted, Windows, refs]
+    timeout-minutes: 60
+    env:
+      VELIQO_TEST_ROOT: ${{ vars.VELIQO_REFS_TEST_ROOT }}
+      VELIQO_NATIVE_VALIDATION_ROOT: ${{ vars.VELIQO_REFS_TEST_ROOT }}
+      VELIQO_TEST_REQUIRE_FS: refs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+      - name: Require configured test root
+        shell: pwsh
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:VELIQO_TEST_ROOT) -or !(Test-Path -LiteralPath $env:VELIQO_TEST_ROOT -PathType Container)) {
+            throw 'Configure VELIQO_REFS_TEST_ROOT as a disposable ReFS directory'
+          }
+      - name: Test native ReFS staging
+        run: cargo test -p veliqo --features native-fs-validation --test native_backends --locked
 
   msrv:
     runs-on: ubuntu-latest
@@ -187,13 +219,14 @@ jobs:
       - name: Integration tests on native filesystem
         env:
           VELIQO_TEST_ROOT: /mnt/veliqo
+          VELIQO_NATIVE_VALIDATION_ROOT: /mnt/veliqo
           VELIQO_TEST_REQUIRE_FS: ${{ matrix.filesystem }}
           REQUIRE_DEDUPE: ${{ matrix.require_dedupe }}
         run: |
           if [ "$REQUIRE_DEDUPE" = "1" ]; then
             export VELIQO_TEST_REQUIRE_DEDUPE=1
           fi
-          cargo test -p veliqo --test integration_fs --test native_backends --locked
+          cargo test -p veliqo --features native-fs-validation --test integration_fs --test native_backends --locked
       - name: Create Btrfs snapshot fixture
         if: matrix.filesystem == 'btrfs'
         run: |
@@ -214,9 +247,9 @@ jobs:
       - name: Test privileged Btrfs extent accounting
         if: matrix.filesystem == 'btrfs'
         run: |
-          binary=$(cargo test -p veliqo --test native_backends --no-run --locked --message-format=json | jq -r 'select(.reason == "compiler-artifact" and .target.name == "native_backends" and .executable != null) | .executable' | tail -1)
+          binary=$(cargo test -p veliqo --features native-fs-validation --test native_backends --no-run --locked --message-format=json | jq -r 'select(.reason == "compiler-artifact" and .target.name == "native_backends" and .executable != null) | .executable' | tail -1)
           test -n "$binary"
-          sudo env VELIQO_TEST_ROOT=/mnt/veliqo VELIQO_TEST_REQUIRE_FS=btrfs VELIQO_TEST_REQUIRE_BTRFS_DISK_ACCOUNTING=1 VELIQO_TEST_SUBVOL_ROOT="$VELIQO_TEST_SUBVOL_ROOT" VELIQO_TEST_SNAPSHOT_ROOT="$VELIQO_TEST_SNAPSHOT_ROOT" "$binary" btrfs_ --nocapture
+          sudo env VELIQO_TEST_ROOT=/mnt/veliqo VELIQO_NATIVE_VALIDATION_ROOT=/mnt/veliqo VELIQO_TEST_REQUIRE_FS=btrfs VELIQO_TEST_REQUIRE_BTRFS_DISK_ACCOUNTING=1 VELIQO_TEST_SUBVOL_ROOT="$VELIQO_TEST_SUBVOL_ROOT" VELIQO_TEST_SNAPSHOT_ROOT="$VELIQO_TEST_SNAPSHOT_ROOT" "$binary" btrfs_ --nocapture
       - name: Unmount
         if: always()
         run: |

@@ -11,6 +11,7 @@ description = "Universal storage optimization engine with safe deduplication and
 
 [features]
 experimental-safety-kernel = ["veliqo-domain/experimental-safety-kernel", "veliqo-system/experimental-safety-kernel", "veliqo-apfs/experimental-safety-kernel"]
+native-fs-validation = ["veliqo-system/native-fs-validation"]
 
 [dependencies]
 notify = { workspace = true }
@@ -68,6 +69,18 @@ path = "examples/bench_incremental.rs"
 [[example]]
 name = "bench_index"
 path = "examples/bench_index.rs"
+
+[[example]]
+name = "bench_scan_workloads"
+path = "examples/bench_scan_workloads.rs"
+
+[[example]]
+name = "bench_budgets"
+path = "examples/bench_budgets.rs"
+
+[[example]]
+name = "bench_forecast"
+path = "examples/bench_forecast.rs"
 
 [[example]]
 name = "bench_native_access"

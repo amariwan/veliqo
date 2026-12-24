@@ -76,6 +76,25 @@ fn filesystem_magic_maps_conservatively() {
 }
 
 #[test]
+fn validation_scope_requires_a_private_fixture_inside_the_root() {
+    use std::os::unix::fs::PermissionsExt;
+    let root = Sandbox::new();
+    let fixture = root.0.join("veliqo-native-fixture");
+    let other = root.0.join("other");
+    fs::create_dir(&fixture).unwrap();
+    fs::create_dir(&other).unwrap();
+    fs::set_permissions(&fixture, fs::Permissions::from_mode(0o700)).unwrap();
+    fs::write(fixture.join("file"), b"test").unwrap();
+    std::os::unix::fs::symlink(&other, fixture.join("escape")).unwrap();
+    assert!(validation_path(&root.0, &root.0, false));
+    assert!(!validation_path(&root.0, &root.0, true));
+    assert!(validation_path(&root.0, &fixture.join("file"), true));
+    assert!(!validation_path(&root.0, &fixture.join("escape"), true));
+    fs::set_permissions(&fixture, fs::Permissions::from_mode(0o755)).unwrap();
+    assert!(!validation_path(&root.0, &fixture.join("file"), true));
+}
+
+#[test]
 fn kernel_request_matches_linux_abi() {
     assert_eq!(std::mem::size_of::<Request>(), 56);
     assert_eq!(std::mem::offset_of!(Request, dest_fd), 24);

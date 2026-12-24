@@ -96,6 +96,25 @@ fn changes_invalidate_only_the_named_subtrees() {
 }
 
 #[test]
+fn an_interrupted_rebuild_cannot_be_certified_by_later_changes() {
+    let dir = temp_dir();
+    let index = ChunkIndex::open(&IndexConfig::new(dir.join("index.sqlite")), 1).unwrap();
+    let root = dir.join("root");
+    index.record(&root, &entry(1, true)).unwrap();
+    index.set_tree_trusted(true);
+    index.invalidate();
+    index
+        .record(&root.join("partial"), &entry(2, false))
+        .unwrap();
+    assert!(!index.trusted());
+    assert!(index.reconcile(&[]).unwrap().full_rescan);
+    assert!(!index.trusted());
+    assert_eq!(index.stats().unwrap().tree_entries, 0);
+    drop(index);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
 fn paths_outside_every_root_are_dropped() {
     let roots = vec![PathBuf::from("/data")];
     assert_eq!(

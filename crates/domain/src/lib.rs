@@ -1,6 +1,7 @@
 //! Platform independent Veliqo types, reports and filesystem contracts.
 
 #![forbid(unsafe_code)]
+pub mod budget;
 pub mod efficiency;
 pub mod opstate;
 /// Versioned run reports and stable reason codes.

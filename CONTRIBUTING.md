@@ -4,6 +4,10 @@ Build with the Rust toolchain declared in [Cargo.toml](Cargo.toml). Use a
 throwaway directory or disposable filesystem for native mutation tests. Keep
 user files and unrelated workspace changes intact.
 
+Read the [code guidelines](docs/code-guidelines.md) and
+[project invariants](INVARIANTS.md) before changing code. Record approved MUST
+exceptions in the [exception register](docs/code-exceptions.md).
+
 ## Development
 
 ~~~sh

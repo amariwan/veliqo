@@ -25,7 +25,14 @@ impl Sandbox {
                 NEXT.fetch_add(1, Ordering::Relaxed)
             ));
             match fs::create_dir(&path) {
-                Ok(()) => return Self(path),
+                Ok(()) => {
+                    #[cfg(unix)]
+                    {
+                        use std::os::unix::fs::PermissionsExt;
+                        fs::set_permissions(&path, fs::Permissions::from_mode(0o700)).unwrap();
+                    }
+                    return Self(path);
+                }
                 Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
                 Err(error) => panic!("cannot create test directory: {error}"),
             }
@@ -39,6 +46,12 @@ impl Drop for Sandbox {
             eprintln!("cannot remove test directory {:?}: {error}", self.0);
         }
     }
+}
+
+#[cfg(target_os = "windows")]
+fn windows_validation_requested() -> bool {
+    cfg!(all(feature = "native-fs-validation", debug_assertions))
+        && std::env::var_os("VELIQO_NATIVE_VALIDATION_ROOT").is_some()
 }
 
 // Used only by the Linux/Windows-gated tests below.
@@ -82,14 +95,60 @@ fn volume_capabilities_match_required_native_filesystem() {
     #[cfg(target_os = "linux")]
     {
         if caps.filesystem == "btrfs" || caps.filesystem == "xfs" {
-            assert_eq!(caps.deduplication, Support::Conditional);
-            assert_eq!(features.block_clone, Support::Conditional);
+            let validation = cfg!(all(feature = "native-fs-validation", debug_assertions))
+                && std::env::var_os("VELIQO_NATIVE_VALIDATION_ROOT").is_some();
+            let expected = if validation {
+                Support::Conditional
+            } else {
+                Support::Unsupported
+            };
+            assert_eq!(caps.deduplication, expected);
+            assert_eq!(features.block_clone, expected);
         } else {
             assert_eq!(caps.deduplication, Support::Unsupported);
         }
     }
     #[cfg(not(any(target_os = "linux", target_os = "windows")))]
     let _ = (features, Support::Unsupported);
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn sparse_plan_reads_only_allocated_zero_ranges() {
+    use std::io::Write;
+    use veliqo::core::sparse::{self, Limits};
+    use veliqo::domain::filesystem::StorageExtent;
+
+    let sandbox = Sandbox::new();
+    let path = sandbox.0.join("sparse");
+    let mut file = fs::File::create(&path).unwrap();
+    let mut content = vec![0_u8; 3 * 4096];
+    content[4096..8192].fill(0x71);
+    file.write_all(&content).unwrap();
+    file.sync_all().unwrap();
+    let extents = NativeBackend.storage_extents(&file).unwrap();
+    if extents.is_none() {
+        assert!(std::env::var_os("VELIQO_TEST_REQUIRE_FS").is_none());
+        return;
+    }
+    let plan = sparse::plan(&path, &NativeBackend, Limits::default(), &|| false).unwrap();
+    assert!(plan.complete);
+    assert!(plan.allocated_bytes.is_some());
+    assert_eq!(plan.candidate_bytes, 8192);
+    assert!(plan.ranges.iter().all(|range| {
+        let start = range.offset as usize;
+        let end = start + range.length as usize;
+        content[start..end].iter().all(|byte| *byte == 0)
+    }));
+    let mapped: Vec<StorageExtent> = extents.unwrap();
+    assert!(
+        plan.ranges
+            .iter()
+            .all(|range| mapped.iter().any(|extent| !extent.shared
+                && range.offset >= extent.offset
+                && range.offset + range.length <= extent.offset + extent.length))
+    );
+    assert_eq!(fs::read(&path).unwrap(), content);
 }
 
 #[cfg(target_os = "linux")]
@@ -318,7 +377,8 @@ fn btrfs_compression_process_exit_keeps_source() {
     }
 
     let sandbox = Sandbox::new();
-    if NativeBackend.capabilities(&sandbox.0).unwrap().filesystem != "btrfs" {
+    let caps = NativeBackend.capabilities(&sandbox.0).unwrap();
+    if caps.filesystem != "btrfs" || caps.deduplication != Support::Conditional {
         return;
     }
     let source = sandbox.0.join("source");
@@ -350,7 +410,7 @@ fn btrfs_compression_trial_preserves_shared_source() {
     let content = vec![b'a'; 1024 * 1024];
     fs::write(&source, &content).unwrap();
     fs::write(&target, &content).unwrap();
-    if caps.filesystem != "btrfs" {
+    if caps.filesystem != "btrfs" || caps.deduplication != Support::Conditional {
         assert_eq!(
             NativeBackend
                 .evaluate_btrfs_compression(&source, &sandbox.0, 2 << 20, &|| false)
@@ -611,6 +671,9 @@ fn windows_links_and_sparse_files_are_handled_conservatively() {
 #[cfg(target_os = "windows")]
 #[test]
 fn windows_ntfs_compression_trial_is_isolated_and_cancellable() {
+    if !windows_validation_requested() {
+        return;
+    }
     use std::{io::ErrorKind, sync::atomic::AtomicBool};
     let sandbox = Sandbox::new();
     if NativeBackend
@@ -743,6 +806,9 @@ fn windows_ntfs_storage_usage_matches_native_compressed_size() {
 #[cfg(target_os = "windows")]
 #[test]
 fn windows_compression_denies_concurrent_writers() {
+    if !windows_validation_requested() {
+        return;
+    }
     let sandbox = Sandbox::new();
     if NativeBackend
         .volume_features(&sandbox.0)
@@ -774,6 +840,9 @@ fn windows_compression_denies_concurrent_writers() {
 #[cfg(target_os = "windows")]
 #[test]
 fn windows_refs_staging_is_deleted_on_close() {
+    if !windows_validation_requested() {
+        return;
+    }
     use std::io::Read;
     let sandbox = Sandbox::new();
     let caps = NativeBackend.capabilities(&sandbox.0).unwrap();
@@ -813,6 +882,9 @@ fn windows_refs_staging_is_deleted_on_close() {
 #[cfg(target_os = "windows")]
 #[test]
 fn windows_refs_staging_is_deleted_on_process_exit() {
+    if !windows_validation_requested() {
+        return;
+    }
     const CHILD: &str = "VELIQO_TEST_STAGE_CHILD";
     if let Some(source) = std::env::var_os(CHILD) {
         let source = PathBuf::from(source);

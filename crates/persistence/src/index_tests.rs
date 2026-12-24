@@ -367,6 +367,7 @@ fn damaged_owned_index_is_rebuilt_beside_the_original() {
         .join(path.file_name().unwrap());
     let index = ChunkIndex::open(&config, 1).unwrap();
     assert_eq!(index.recovered_from(), Some(canonical.as_path()));
+    assert!(!index.tree_trusted());
     assert!(index.load_chunks(&key()).unwrap().is_none());
     drop(index);
     assert_eq!(std::fs::read(&path).unwrap(), damaged);

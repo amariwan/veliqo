@@ -66,7 +66,7 @@ pub struct EfficiencyReport {
     pub accounted_bytes_per_process_disk_written_byte: Option<f64>,
     /// Process attribution divided by Veliqo payload; not device write amplification.
     pub process_disk_bytes_per_submitted_byte: Option<f64>,
-    /// Logical scan throughput in bytes per second.
+    /// Logical scan throughput in bytes per second of discovery time.
     pub scanned_logical_bytes_per_second: Option<f64>,
     /// Logical bytes of files actually changed by successful actions.
     pub optimized_logical_bytes: Option<u64>,
@@ -87,7 +87,7 @@ fn ratio(bytes: Option<u64>, cost: Option<f64>) -> Option<f64> {
 
 impl EfficiencyReport {
     /// Finalize ratio fields from the accumulated counters.
-    pub fn finish_ratios(&mut self, scanned_logical_bytes: u64) {
+    pub fn finish_ratios(&mut self, scanned_logical_bytes: u64, scan_ns: u128) {
         self.accounted_bytes_per_cpu_second =
             ratio(self.accounted_reduction_bytes, self.process_cpu_seconds);
         self.accounted_bytes_per_package_joule =
@@ -104,8 +104,10 @@ impl EfficiencyReport {
             self.process_disk_written_bytes,
             self.submitted_payload_bytes.map(|n| n as f64),
         );
-        self.scanned_logical_bytes_per_second =
-            ratio(Some(scanned_logical_bytes), Some(self.wall_seconds));
+        self.scanned_logical_bytes_per_second = ratio(
+            Some(scanned_logical_bytes),
+            Some(scan_ns as f64 / 1_000_000_000.0),
+        );
         self.optimization_bytes_per_second =
             ratio(self.optimized_logical_bytes, Some(self.wall_seconds));
     }

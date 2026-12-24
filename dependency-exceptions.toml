@@ -19,12 +19,12 @@ reason = "criterion is the newest release and its benchmark dependency chain sti
 
 [[duplicate]]
 package = "windows-link"
-upstream = "notify 9.0.0 -> windows-sys 0.61.2 (windows-link 0.2); loom 0.7.3 -> generator 0.8.11/windows-result 0.4.1 (windows-link 0.2); direct windows-sys 0.101 (windows-link 0.101)"
+upstream = "notify 9.0.1 -> windows-sys 0.61.2 (windows-link 0.2); loom 0.7.3 -> generator 0.8.11/windows-result 0.4.1 (windows-link 0.2); direct windows-sys 0.101 (windows-link 0.101)"
 reason = "windows-sys 0.61 and 0.101 have incompatible generated bindings. notify and loom are the newest releases and each pins its own windows-sys generation. Windows-only code; the duplicate is a link-time shim, not a runtime dependency."
 
 [[duplicate]]
 package = "windows-sys"
-upstream = "notify 9.0.0 and its mio 1.2.6 dependency use windows-sys 0.61; loom 0.7.3 -> tracing-subscriber 0.3.24 -> nu-ansi-term 0.50.3 uses windows-sys 0.61; criterion 0.8.2 -> walkdir 2.5.1 -> same-file/winapi-util use windows-sys 0.61; Veliqo's own Windows backends use windows-sys 0.101"
+upstream = "notify 9.0.1 and its mio 1.2.6 dependency use windows-sys 0.61; loom 0.7.3 -> tracing-subscriber 0.3.24 -> nu-ansi-term 0.50.3 uses windows-sys 0.61; criterion 0.8.2 -> walkdir 2.5.1 -> same-file/winapi-util use windows-sys 0.61; Veliqo's own Windows backends use windows-sys 0.101"
 reason = "The 0.61 consumers are the newest upstream releases and cannot be moved to the 0.101 API. Veliqo's direct Windows code uses 0.101. Windows-only; no runtime duplication on macOS or Linux."
 
 [[legacy]]

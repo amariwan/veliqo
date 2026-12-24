@@ -16,6 +16,8 @@ Start with the [Trust Center](../TRUST.md) for safety and release evidence.
 - [Inspect a database](architecture/sql-persistence.md): understand the index and its SQL.
 - [Recover an interrupted operation](crash-consistency.md): inspect journal states and retained artifacts.
 - [Contribute](../CONTRIBUTING.md): run the workspace and documentation checks.
+- [Code guidelines](code-guidelines.md): apply engineering rules and record
+  [exceptions](code-exceptions.md).
 
 ## Look up a fact
 
@@ -30,6 +32,7 @@ Start with the [Trust Center](../TRUST.md) for safety and release evidence.
 
 - [Workspace architecture](architecture/workspace.md) and [runtime](architecture/runtime.md)
 - [Content index](architecture/content-index.md) and [visual execution paths](diagrams/README.md)
+- [SwiftUI SDK plan](architecture/swiftui-sdk-plan.md) and [working list evidence](mission/working-list-evidence.md)
 - [Safety contract](security/safety-contract.md) and [native filesystems](native-filesystems.md)
 - [Measured performance](diagrams/performance/README.md), [incremental planning](diagrams/performance/incremental.md) and [microbenchmarks](diagrams/performance/micro.md)
 - [Architecture decisions](adr/0001-workspace-refactor.md)

@@ -35,9 +35,10 @@ impl Observation {
     }
 
     fn upper(self) -> u64 {
-        (u128::from(self.value) * u128::from(100 + u16::from(self.uncertainty_percent.min(100)))
-            / 100)
-            .min(u128::from(u64::MAX)) as u64
+        // Costs are upper bounds: fractional units must round up.
+        let numerator =
+            u128::from(self.value) * u128::from(100 + u16::from(self.uncertainty_percent.min(100)));
+        u64::try_from(numerator.div_ceil(100)).unwrap_or(u64::MAX)
     }
 }
 
@@ -131,7 +132,9 @@ pub struct Score {
 }
 
 fn scaled(value: u64, rate: u64, divisor: u64) -> u64 {
-    (u128::from(value) * u128::from(rate) / u128::from(divisor)).min(u128::from(u64::MAX)) as u64
+    // Keep even sub-unit costs in the conservative score.
+    let numerator = u128::from(value) * u128::from(rate);
+    u64::try_from(numerator.div_ceil(u128::from(divisor))).unwrap_or(u64::MAX)
 }
 
 /// Score only attributable costs. Missing observations incur a policy penalty;

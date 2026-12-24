@@ -328,7 +328,11 @@ impl FilesystemBackend for NativeBackend {
         }
     }
     fn supports_direct_deduplication(&self) -> bool {
-        cfg!(target_os = "linux")
+        cfg!(all(
+            target_os = "linux",
+            feature = "native-fs-validation",
+            debug_assertions
+        ))
     }
     fn dedupe_range_alignment(&self, path: &Path) -> io::Result<Option<u64>> {
         #[cfg(target_os = "linux")]
