@@ -38,10 +38,26 @@ fn detects_secrets_without_exposing_values() {
 
 #[test]
 fn release_scanner_allows_only_the_cargo_dist_example_path() {
-    let generated = b"    # * early-bound: export PATH=\"/home/myuser/.myapp:$PATH\"\n";
-    assert!(sensitive(generated).is_empty());
-    let personal = b"    export PATH=\"/home/alice/.myapp:$PATH\"\n";
-    assert_eq!(sensitive(personal), ["personal path"]);
+    let generated = [
+        b"    # * early-bound: export PATH=\"/home/".as_slice(),
+        b"myuser/.myapp:$PATH\"\n",
+    ]
+    .concat();
+    assert!(sensitive(&generated).is_empty());
+    let personal = [
+        b"    export PATH=\"/home/".as_slice(),
+        b"alice/.myapp:$PATH\"\n",
+    ]
+    .concat();
+    assert_eq!(sensitive(&personal), ["personal path"]);
+    assert!(inspect("xtask/src/publication.rs", include_bytes!("publication.rs")).is_empty());
+    assert!(
+        inspect(
+            "xtask/src/publication_tests.rs",
+            include_bytes!("publication_tests.rs")
+        )
+        .is_empty()
+    );
 }
 #[test]
 fn indexed_snapshot_requires_matching_metadata_and_blobs() {
