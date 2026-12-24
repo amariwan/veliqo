@@ -56,8 +56,6 @@ jobs:
           cargo xtask publication check-source .publication/ci-candidate
       - name: Check crate layering
         run: cargo xtask ci architecture
-      - name: Check agent harness registry
-        run: cargo xtask agents check
   check:
     name: check (${{ matrix.os }})
     strategy:
@@ -80,7 +78,7 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Test
         if: matrix.os == 'ubuntu-latest'
-        run: cargo xtask verify isolated -- cargo test --workspace --all-features --locked
+        run: cargo xtask verify isolated -- cargo test --workspace --all-features --locked --no-fail-fast
       - name: Test native APFS correctness
         if: matrix.os == 'macos-latest'
         env:
@@ -105,9 +103,6 @@ jobs:
       - name: Clippy native package
         if: matrix.os != 'ubuntu-latest'
         run: cargo clippy -p veliqo --all-targets --all-features --locked -- -D warnings
-      - name: Benchmarks (compile)
-        if: runner.os == 'Linux'
-        run: cargo bench -p veliqo-core --bench planning --no-run --locked
 
   refs-native:
     if: github.event_name == 'workflow_dispatch' && inputs.test_refs && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)

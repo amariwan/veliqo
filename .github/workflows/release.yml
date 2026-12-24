@@ -242,7 +242,7 @@ jobs:
             cargo-deny@0.22.3
       - name: Verify native integrity and supply chain
         run: |
-          cargo xtask evidence capture --name release-apfs --scope "Release native workspace tests" --require-apfs -- cargo xtask verify isolated -- cargo test --workspace --all-features --locked
+          cargo xtask evidence capture --name release-apfs --scope "Release native workspace tests" --require-apfs -- cargo xtask verify isolated -- cargo test --workspace --all-features --locked --no-fail-fast
           cargo xtask evidence capture --name release-audit --scope "Release dependency advisories" -- cargo audit --deny warnings
           cargo xtask evidence capture --name release-deny --scope "Release dependency policy" -- cargo deny check
           cargo xtask evidence capture --name release-repro --scope "Unsigned CLI build reproducibility" --artifact target/trust-evidence/repro.json -- cargo xtask release repro --output target/trust-evidence/repro.json
