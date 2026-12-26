@@ -5,9 +5,10 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+repository.workspace = true
+documentation.workspace = true
 include.workspace = true
 description = "Command-line interface for Veliqo storage optimization"
-repository = "https://github.com/amariwan/veliqo"
 
 [features]
 experimental-safety-kernel = ["veliqo/experimental-safety-kernel"]
