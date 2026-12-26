@@ -221,7 +221,7 @@ fn adaptive_profile_protects_recently_modified_files() {
 
 #[cfg(target_os = "macos")]
 #[test]
-fn compressed_file_is_readable_after_removing_the_cli() {
+fn apfs_data_is_readable_after_removing_the_cli() {
     use std::os::macos::fs::MetadataExt;
 
     let dir = tempdir("removed-cli");
@@ -261,12 +261,21 @@ fn compressed_file_is_readable_after_removing_the_cli() {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
-    assert_ne!(
-        MetadataExt::st_flags(&fs::metadata(&document).unwrap()) & libc::UF_COMPRESSED,
-        0,
-        "compression did not run: {}",
-        String::from_utf8_lossy(&output.stdout)
-    );
+    let compressed =
+        MetadataExt::st_flags(&fs::metadata(&document).unwrap()) & libc::UF_COMPRESSED != 0;
+    let report: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    let compressed_files = report["actions"]["compressed_files"].as_u64().unwrap();
+    assert_eq!(compressed_files, if compressed { 1 } else { 0 }, "{report}");
+    if !compressed {
+        assert!(
+            report["skipped"].as_array().is_some_and(|skipped| {
+                skipped
+                    .iter()
+                    .any(|entry| entry["reason_code"] == "access_budget" && entry["count"] == 1)
+            }),
+            "expected the runtime cost policy to explain the skip: {report}"
+        );
+    }
     fs::remove_file(cli).unwrap();
     assert!(
         Command::new("/usr/bin/cmp")

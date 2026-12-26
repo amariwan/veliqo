@@ -79,6 +79,9 @@ fn volume_capabilities_match_required_native_filesystem() {
             caps.filesystem,
             expected.to_string_lossy().to_ascii_lowercase()
         );
+        if expected == "apfs" {
+            assert_eq!(caps.compression, Support::Native);
+        }
     }
     #[cfg(target_os = "windows")]
     {

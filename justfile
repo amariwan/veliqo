@@ -29,12 +29,15 @@ docs-generate:
 docs-check:
     cargo xtask docs readiness --check-if-present
     cargo xtask docs check
-    cargo xtask docs markdown
     cargo xtask docs examples
     cargo xtask docs package
     RUSTDOCFLAGS="-D warnings -D missing-docs" cargo doc --workspace --all-features --no-deps --locked
     cargo test --workspace --all-features --doc --locked
     cargo xtask docs site
+
+# Optional contributor-only style check; it is not a release gate.
+docs-markdown:
+    cargo xtask docs markdown
 
 docs-site:
     cargo xtask docs site

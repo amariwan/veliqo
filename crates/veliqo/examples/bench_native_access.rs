@@ -17,22 +17,21 @@ mod macos {
     use veliqo::{CancellationToken, OptimizeConfig, Optimizer};
 
     fn payload() -> Vec<u8> {
-        let words = [
-            "alpha ",
-            "storage ",
-            "native ",
-            "filesystem ",
-            "return ",
-            "document ",
-        ];
-        let mut state = 0x5eed_u64;
-        let mut data = b"veliqo native access marker\n".to_vec();
-        while data.len() < 8 * 1024 * 1024 {
-            state ^= state << 13;
-            state ^= state >> 7;
-            state ^= state << 17;
-            data.extend_from_slice(words[(state % words.len() as u64) as usize].as_bytes());
+        const TARGET_BYTES: usize = 8 * 1024 * 1024;
+        const DOCUMENT: &[u8] = b"veliqo native access marker\n\
+            Veliqo checks native document storage while preserving every byte.\n\
+            A typical text document contains repeated words, paragraphs and metadata.\n\
+            This fixed corpus keeps the APFS benchmark deterministic and compressible.\n\
+            Native reads, memory mapping and search must return the original content.\n\
+            The optimizer must preserve the document through compression and restoration.\n\
+            Changes made outside Veliqo must remain readable after optimization.\n\
+            The benchmark uses disposable files and never reads user documents.\n\
+            ";
+        let mut data = Vec::with_capacity(TARGET_BYTES);
+        while data.len() + DOCUMENT.len() <= TARGET_BYTES {
+            data.extend_from_slice(DOCUMENT);
         }
+        data.extend_from_slice(&DOCUMENT[..TARGET_BYTES - data.len()]);
         data
     }
 
@@ -236,17 +235,40 @@ mod macos {
             use_cache: false,
             ..Default::default()
         };
+        println!(
+            "compression input: logical_bytes={} allocated_bytes={} min_saving_percent={:.1}",
+            data.len(),
+            before,
+            config.min_saving_percent
+        );
+        match veliqo::apfs::compress::predict_allocation(
+            &File::open(&path)?,
+            config.min_saving_percent,
+        )? {
+            Some(forecast) => println!(
+                "auto codec forecast: algorithm={:?} projected_savings_bytes={} estimated_allocated_after_bytes={}",
+                forecast.algorithm,
+                forecast.predicted_savings_bytes,
+                before.saturating_sub(forecast.predicted_savings_bytes)
+            ),
+            None => println!(
+                "auto codec forecast: no codec passed sample saving and decode/cost checks"
+            ),
+        }
         let start = Instant::now();
         let report = Optimizer::new().optimize(&config, &CancellationToken::new())?;
         println!(
-            "optimization: {:?}, compressed_files={}",
+            "optimization: {:?}, compressed_files={} incompressible_files={} incompressible_bytes={} allocated_after_bytes={}",
             start.elapsed(),
-            report.actions.compressed_files
+            report.actions.compressed_files,
+            report.actions.incompressible_files,
+            report.actions.incompressible_bytes,
+            report.actions.compressed_after_bytes
         );
         if report.actions.compressed_files != 1 {
             return Err(io::Error::other(format!(
-                "compression was skipped: {:?}",
-                report.skipped
+                "compression outcome was not applied: incompressible_files={} skipped={:?}",
+                report.actions.incompressible_files, report.skipped
             )));
         }
         let after = fs::metadata(&path)?.blocks() * 512;

@@ -6,6 +6,8 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+repository.workspace = true
+documentation.workspace = true
 include.workspace = true
 description = "Portable discovery, hashing, planning, and report assembly for Veliqo"
 

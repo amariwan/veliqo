@@ -19,6 +19,8 @@ version = "0.0.1"
 edition = "2024"
 rust-version = "1.91"
 license = "ISC"
+repository = "https://github.com/amariwan/veliqo"
+documentation = "https://docs.rs/veliqo"
 include = ["/Cargo.toml", "/README.md", "/LICENSE", "/build.rs", "/src/**", "/tests/**", "/examples/**", "/benches/**", "/test_support/**", "/sql/**", "/docs/**"]
 
 [workspace.dependencies]

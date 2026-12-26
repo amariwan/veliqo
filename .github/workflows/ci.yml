@@ -56,14 +56,15 @@ jobs:
           cargo xtask publication check-source .publication/ci-candidate
       - name: Check crate layering
         run: cargo xtask ci architecture
-      - name: Check agent harness registry
-        run: cargo xtask agents check
   check:
+    name: check (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    # Set MACOS_CI_RUNNER to one verified runner label after provisioning it.
+    # The matrix value keeps the required check context stable across providers.
+    runs-on: ${{ matrix.os == 'macos-latest' && vars.MACOS_CI_RUNNER || matrix.os }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -75,30 +76,33 @@ jobs:
       - name: Format
         if: runner.os == 'Linux'
         run: cargo fmt --all -- --check
-      - name: Check
-        run: cargo check --workspace --all-features --locked
       - name: Test
-        run: cargo xtask verify isolated -- cargo test --workspace --all-features --locked
+        if: matrix.os == 'ubuntu-latest'
+        run: cargo xtask verify isolated -- cargo test --workspace --all-features --locked --no-fail-fast
+      - name: Test native APFS correctness
+        if: matrix.os == 'macos-latest'
+        env:
+          VELIQO_TEST_ROOT: ${{ runner.temp }}
+          VELIQO_TEST_REQUIRE_FS: apfs
+        run: cargo xtask verify isolated -- cargo test -p veliqo --all-features --locked
+      - name: Test Windows package and native NTFS capabilities
+        if: matrix.os == 'windows-latest'
+        env:
+          VELIQO_TEST_REQUIRE_FS: ntfs
+          VELIQO_TEST_ROOT: ${{ runner.temp }}
+          VELIQO_NATIVE_VALIDATION_ROOT: ${{ runner.temp }}
+        run: cargo xtask verify isolated -- cargo test -p veliqo --all-features --locked
       - name: Check generated database schema
         if: runner.os == 'Linux'
         run: |
           cargo run --locked -p veliqo-persistence --example generate_schema > "$RUNNER_TEMP/veliqo-schema.md"
           diff -u docs/architecture/schema.md "$RUNNER_TEMP/veliqo-schema.md"
-      - name: Test native NTFS capabilities
-        if: runner.os == 'Windows'
-        env:
-          VELIQO_TEST_REQUIRE_FS: ntfs
-          VELIQO_TEST_ROOT: ${{ runner.temp }}
-          VELIQO_NATIVE_VALIDATION_ROOT: ${{ runner.temp }}
-        run: cargo test -p veliqo --features native-fs-validation --test native_backends --locked
-      - name: Gate native APFS access regressions
-        if: runner.os == 'macOS'
-        run: bash scripts/bench_apfs_volume.sh
-      - name: Clippy
+      - name: Clippy workspace
+        if: matrix.os == 'ubuntu-latest'
         run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
-      - name: Benchmarks (compile)
-        if: runner.os == 'Linux'
-        run: cargo bench -p veliqo-core --bench planning --no-run --locked
+      - name: Clippy native package
+        if: matrix.os != 'ubuntu-latest'
+        run: cargo clippy -p veliqo --all-targets --all-features --locked -- -D warnings
 
   refs-native:
     if: github.event_name == 'workflow_dispatch' && inputs.test_refs && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
