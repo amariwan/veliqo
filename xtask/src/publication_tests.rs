@@ -65,6 +65,46 @@ fn index_classification_distinguishes_public_and_internal() {
 }
 
 #[test]
+fn manifest_binding_reads_sealed_snapshot() {
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::write(dir.path().join("a.txt"), b"hello").unwrap();
+    let entry = Entry {
+        path: "a.txt".into(),
+        mode: "100644".into(),
+        bytes: 5,
+        sha256: sha256(b"hello"),
+    };
+    let source = digest(std::slice::from_ref(&entry));
+    let manifest = Manifest {
+        schema: 2,
+        release: "v0.0.1".into(),
+        policy: "test".into(),
+        file_count: 1,
+        bytes: 5,
+        source_sha256: source.clone(),
+        revision: Some("rev".into()),
+        files: vec![entry],
+        excluded: vec![],
+        note: "test".into(),
+    };
+    let bytes = serde_json::to_vec_pretty(&manifest).unwrap();
+    std::fs::write(dir.path().join("RELEASE_MANIFEST.json"), &bytes).unwrap();
+    std::fs::write(
+        dir.path().join(".release-candidate"),
+        format!("{source}\n{}\n", sha256(&bytes)),
+    )
+    .unwrap();
+    assert_eq!(
+        manifest_binding_at(dir.path()).unwrap(),
+        Some((source.clone(), sha256(&bytes)))
+    );
+    std::fs::write(dir.path().join("a.txt"), b"changed").unwrap();
+    assert!(manifest_binding_at(dir.path()).is_err());
+    let plain = tempfile::tempdir().unwrap();
+    assert_eq!(manifest_binding_at(plain.path()).unwrap(), None);
+}
+
+#[test]
 fn detects_secrets_without_exposing_values() {
     let token = ["ghp_", &"a".repeat(30)].concat();
     assert_eq!(inspect("test", token.as_bytes()), ["GitHub token"]);
@@ -86,13 +126,11 @@ fn release_scanner_allows_only_the_cargo_dist_example_path() {
     .concat();
     assert_eq!(sensitive(&personal), ["personal path"]);
     assert!(inspect("xtask/src/publication.rs", include_bytes!("publication.rs")).is_empty());
-    assert!(
-        inspect(
-            "xtask/src/publication_tests.rs",
-            include_bytes!("publication_tests.rs")
-        )
-        .is_empty()
-    );
+    assert!(inspect(
+        "xtask/src/publication_tests.rs",
+        include_bytes!("publication_tests.rs")
+    )
+    .is_empty());
 }
 #[test]
 fn indexed_snapshot_requires_matching_metadata_and_blobs() {
@@ -130,13 +168,11 @@ fn indexed_snapshot_requires_matching_metadata_and_blobs() {
     assert!(validate_index_snapshot(&indexed, &generated).is_ok());
     indexed.get_mut("Cargo.toml").unwrap().2 = 8;
     assert!(validate_index_snapshot(&indexed, &generated).is_err());
-    assert!(
-        validate_index_snapshot(
-            &indexed,
-            &BTreeMap::from([(".release-candidate".into(), b"invalid".to_vec()),])
-        )
-        .is_err()
-    );
+    assert!(validate_index_snapshot(
+        &indexed,
+        &BTreeMap::from([(".release-candidate".into(), b"invalid".to_vec()),])
+    )
+    .is_err());
 }
 #[test]
 fn public_logs_remove_host_paths() {

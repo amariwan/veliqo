@@ -489,6 +489,24 @@ pub(crate) fn collect() -> Result<(Vec<Entry>, Vec<serde_json::Value>)> {
     Ok((files, excluded))
 }
 
+/// When running inside a sealed candidate snapshot, return the manifest
+/// source digest and the hash of the manifest bytes themselves. Evidence
+/// captured there binds to those values, not to a recomputed worktree
+/// digest, so a record can never claim a different source than the seal.
+pub fn manifest_binding() -> Result<Option<(String, String)>> {
+    manifest_binding_at(&root())
+}
+
+pub fn manifest_binding_at(root: &Path) -> Result<Option<(String, String)>> {
+    if !root.join(".release-candidate").is_file() {
+        return Ok(None);
+    }
+    verify_snapshot(root)?;
+    let (bytes, _) = read_at(root, "RELEASE_MANIFEST.json")?;
+    let manifest: Manifest = serde_json::from_slice(&bytes)?;
+    Ok(Some((manifest.source_sha256, sha256(&bytes))))
+}
+
 pub fn source_digest() -> Result<String> {
     let mut h = Sha256::new();
     for name in names()?.into_iter().filter(|n| {

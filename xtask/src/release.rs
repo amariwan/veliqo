@@ -597,7 +597,11 @@ fn capture(args: &[String]) -> Result<()> {
     }
     std::fs::create_dir_all(&directory)?;
     let revision = git_revision()?;
-    let source = publication::source_digest()?;
+    let binding = publication::manifest_binding()?;
+    let source = match &binding {
+        Some((digest, _)) => digest.clone(),
+        None => publication::source_digest()?,
+    };
     let started = utc();
     let clock = Instant::now();
     let log = directory.join(format!("{name}.log"));
@@ -608,7 +612,10 @@ fn capture(args: &[String]) -> Result<()> {
         .stderr(Stdio::from(stream))
         .status();
     let code = status.ok().and_then(|s| s.code()).unwrap_or(127);
-    let unchanged = publication::source_digest()? == source && git_revision()? == revision;
+    let unchanged = match publication::manifest_binding()? {
+        Some((digest, _)) => digest == source,
+        None => publication::source_digest()? == source,
+    } && git_revision()? == revision;
     let mut artifacts = serde_json::Map::new();
     let mut errors = Vec::new();
     for pair in args[..boundary].windows(2).filter(|p| p[0] == "--artifact") {
@@ -641,7 +648,9 @@ fn capture(args: &[String]) -> Result<()> {
         "schema": 1, "name": name, "scope": scope, "command": command, "started_utc": started,
         "finished_utc": utc(), "duration_seconds": clock.elapsed().as_secs_f64(), "exit_code": code,
         "status": if passed { "verified" } else { "failed" }, "artifacts": artifacts, "artifact_errors": errors,
-        "source_sha256": source, "source_unchanged": unchanged, "revision": revision,
+        "source_sha256": source,
+        "manifest_sha256": binding.as_ref().map(|(_, hash)| hash.clone()),
+        "source_unchanged": unchanged, "revision": revision,
         "worktree_dirty": !text("git", &["status", "--porcelain"])?.trim().is_empty(),
         "platform": std::env::consts::OS, "architecture": std::env::consts::ARCH,
         "native_apfs": native_apfs, "rustc": text("rustc", &["--version"])?.trim(),

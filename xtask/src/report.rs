@@ -46,6 +46,9 @@ fn gate_status(
     let Ok(document) = json(path) else {
         return "NOT VERIFIED";
     };
+    if document.get("results").is_none() {
+        return current_gate_status(gate, &document, digest, revision, manifest_hash, path);
+    }
     let Some(results) = document["results"].as_array() else {
         return "NOT VERIFIED";
     };
@@ -130,6 +133,101 @@ fn gate_status(
     }
 }
 
+/// Current capture format: the record itself is the single result, with
+/// an artifacts map instead of a legacy single-artifact field. Binding
+/// rules mirror the legacy branch; status vocabulary is verified/failed.
+fn current_gate_status(
+    gate: &Value,
+    document: &Value,
+    digest: &str,
+    revision: &str,
+    manifest_hash: Option<&str>,
+    path: &Path,
+) -> &'static str {
+    if document["source_sha256"] != digest
+        || document["name"] != gate["id"]
+        || document["source_unchanged"] != true
+        || document["revision"] != revision
+        || manifest_hash.is_some_and(|hash| document["manifest_sha256"] != hash)
+        || gate["argv"].is_null()
+        || document["command"] != gate["argv"]
+    {
+        return "NOT VERIFIED";
+    }
+    let Some(name) = document["name"].as_str().filter(|n| {
+        !n.is_empty()
+            && n.bytes()
+                .all(|c| c.is_ascii_alphanumeric() || b"-_".contains(&c))
+    }) else {
+        return "NOT VERIFIED";
+    };
+    let Some(parent) = path.parent() else {
+        return "NOT VERIFIED";
+    };
+    let Ok((log, _)) = publication::read_at(parent, &format!("{name}.log")) else {
+        return "NOT VERIFIED";
+    };
+    if document["log_sha256"] != sha256(&log) {
+        return "NOT VERIFIED";
+    }
+    let Some(artifacts) = document["artifacts"].as_object() else {
+        return "NOT VERIFIED";
+    };
+    if !crate::trust::required(name)
+        .iter()
+        .all(|required| artifacts.contains_key(*required))
+    {
+        return "NOT VERIFIED";
+    }
+    if let Some(artifact_path) = gate["artifact"].as_str() {
+        let Ok(bytes) = std::fs::read(artifact_path) else {
+            return "NOT VERIFIED";
+        };
+        let Some(file_name) = Path::new(artifact_path)
+            .file_name()
+            .and_then(|v| v.to_str())
+        else {
+            return "NOT VERIFIED";
+        };
+        if artifacts.get(file_name) != Some(&json!(sha256(&bytes))) {
+            return "NOT VERIFIED";
+        }
+        if gate["id"] == "planning-benchmark" {
+            let Ok(measurement) = serde_json::from_slice::<Value>(&bytes) else {
+                return "NOT VERIFIED";
+            };
+            if measurement["source_sha256"] != digest
+                || measurement["revision"] != revision
+                || measurement["source_unchanged"] != true
+                || measurement["sample"]["plans_equal"] != true
+                || !measurement["results"].as_array().is_some_and(|rows| {
+                    rows.len() == 2
+                        && rows.iter().all(|row| {
+                            row["speedup"]
+                                .as_f64()
+                                .is_some_and(|n| n.is_finite() && n > 0.0)
+                        })
+                })
+            {
+                return "NOT VERIFIED";
+            }
+        }
+        let expected_file = match gate["id"].as_str() {
+            Some("mutants-opstate") => Some("crates/domain/src/opstate.rs"),
+            Some("mutants-core") => Some("crates/core/src/chunking.rs"),
+            _ => None,
+        };
+        if expected_file.is_some_and(|file| !mutation_outcomes_valid(&bytes, file)) {
+            return "NOT VERIFIED";
+        }
+    }
+    if document["status"] == "verified" && document["exit_code"] == 0 {
+        "PASS"
+    } else {
+        "FAIL"
+    }
+}
+
 fn coverage_criterion(gate: &Value, status: &str) -> &'static str {
     if status != "PASS" {
         return "NOT VERIFIED";
@@ -194,6 +292,7 @@ pub fn generate(args: &[String]) -> Result<()> {
                             .as_array()
                             .and_then(|r| r.first())
                             .cloned()
+                            .or_else(|| document.get("name").map(|_| document.clone()))
                     })
             })
             .flatten();
