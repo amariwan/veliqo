@@ -32,7 +32,7 @@ Start with the [Trust Center](../TRUST.md) for safety and release evidence.
 
 - [Workspace architecture](architecture/workspace.md) and [runtime](architecture/runtime.md)
 - [Content index](architecture/content-index.md) and [visual execution paths](diagrams/README.md)
-- [SwiftUI SDK plan](architecture/swiftui-sdk-plan.md) and [working list evidence](mission/working-list-evidence.md)
+- [Roadmap v0.0.1 to v0.1.0](../ROADMAP.md), [SwiftUI SDK plan](architecture/swiftui-sdk-plan.md) and [working list evidence](mission/working-list-evidence.md)
 - [Safety contract](security/safety-contract.md) and [native filesystems](native-filesystems.md)
 - [Measured performance](diagrams/performance/README.md), [incremental planning](diagrams/performance/incremental.md) and [microbenchmarks](diagrams/performance/micro.md)
 - [Architecture decisions](adr/0001-workspace-refactor.md)
