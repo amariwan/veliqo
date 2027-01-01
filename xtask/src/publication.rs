@@ -24,6 +24,8 @@ const ROOT_FILES: &[&str] = &[
     "Cargo.lock",
     "LICENSE",
     "README.md",
+    "CHANGELOG.md",
+    "ROADMAP.md",
     "CONTRIBUTING.md",
     "SECURITY.md",
     "TRUST.md",
@@ -78,6 +80,7 @@ pub fn public(name: &str) -> bool {
     let ext = path.extension().and_then(|v| v.to_str()).unwrap_or("");
     match parts.as_slice() {
         [".github", "workflows" | "ISSUE_TEMPLATE", _] => matches!(ext, "yml" | "yaml"),
+        [".github", "actions", _, _] => matches!(ext, "yml" | "yaml"),
         ["crates", krate, file] => {
             CRATES.contains(krate)
                 && matches!(*file, "Cargo.toml" | "README.md" | "LICENSE" | "build.rs")
@@ -140,6 +143,7 @@ pub fn public(name: &str) -> bool {
                     *file,
                     "core-sdk-benchmarks.json"
                         | "core-sdk-native-benchmarks.json"
+                        | "core-sdk-resource-benchmarks.json"
                         | "scan-workloads.json"
                         | "budgets.json"
                         | "forecast.json"
@@ -170,6 +174,7 @@ pub fn public(name: &str) -> bool {
                 *file,
                 "vce-01.2.json"
                     | "vce-01.3-benchmark.json"
+                    | "vce-01.3-mutations.json"
                     | "core-sdk.toml"
                     | "core-sdk-missions.toml"
                     | "core-sdk.md"
@@ -178,6 +183,18 @@ pub fn public(name: &str) -> bool {
         }
         _ => false,
     }
+}
+
+/// Tracked in the public repository but deliberately never included in
+/// release archives: agent tooling and superseded verification history.
+/// Repository contents and crate-archive contents are different sets;
+/// every tracked file must belong to exactly one of them.
+pub fn internal(name: &str) -> bool {
+    let parts: Vec<_> = name.split('/').collect();
+    parts
+        .iter()
+        .any(|p| matches!(*p, ".agents" | ".codex" | "AGENTS.md" | "CLAUDE.md"))
+        || (parts.first() == Some(&"verification") && parts.get(1) == Some(&"history"))
 }
 
 /// Open each component relative to a descriptor and reject symlinks, including races.
@@ -963,6 +980,7 @@ pub fn run(args: &[String]) -> Result<()> {
         "check-index" => {
             let raw = output("git", &["ls-files", "--stage", "-z"])?;
             let mut count = 0;
+            let mut internal_count = 0;
             let mut problems = Vec::new();
             let mut indexed = BTreeMap::new();
             let mut generated = BTreeMap::new();
@@ -974,12 +992,18 @@ pub fn run(args: &[String]) -> Result<()> {
                     name,
                     "RELEASE_MANIFEST.json" | ".release-candidate" | ".release-lock"
                 );
-                if fields.len() != 3
-                    || !matches!(fields[0], "100644" | "100755")
-                    || fields[2] != "0"
-                    || !(public(name) || metadata && fields[0] == "100644")
+                let regular = fields.len() == 3
+                    && matches!(fields[0], "100644" | "100755")
+                    && fields[2] == "0";
+                if !regular
+                    || !(public(name) || internal(name) || metadata && fields[0] == "100644")
                 {
-                    problems.push(format!("{name}: not an approved regular index entry"));
+                    problems.push(format!("{name}: unclassified index entry"));
+                    continue;
+                }
+                if internal(name) && !metadata {
+                    internal_count += 1;
+                    count += 1;
                     continue;
                 }
                 let blob = output("git", &["cat-file", "blob", fields[1]])?.stdout;
@@ -1007,7 +1031,9 @@ pub fn run(args: &[String]) -> Result<()> {
                 return fail("empty index");
             }
             validate_index_snapshot(&indexed, &generated)?;
-            println!("Checked {count} index entries");
+            println!(
+                "Checked {count} index entries ({internal_count} internal, excluded from publication)"
+            );
             Ok(())
         }
         "build" => build(Path::new(

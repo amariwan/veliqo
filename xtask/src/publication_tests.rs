@@ -30,6 +30,41 @@ fn policy_rejects_private_and_traversal() {
     assert!(!public("docs/mission/private.json"));
 }
 #[test]
+fn index_classification_distinguishes_public_and_internal() {
+    // Internal: tracked in the public repository, never in release archives.
+    for name in [
+        ".agents/skills/testing/SKILL.md",
+        ".agents/evals/fixtures/task-crate/src/lib.rs",
+        ".codex/config.toml",
+        "AGENTS.md",
+        "crates/apfs/AGENTS.md",
+        "crates/engine/AGENTS.md",
+        "verification/history/vce-01.2-schema4/vce-01.2.json",
+        "verification/history/vce-01.2-schema4/manifest.json",
+    ] {
+        assert!(internal(name), "{name}");
+        assert!(!public(name), "{name}");
+    }
+    // Public corrections from the index review.
+    for name in [
+        "CHANGELOG.md",
+        "ROADMAP.md",
+        ".github/actions/setup-rust/action.yml",
+        "docs/mission/core-sdk-resource-benchmarks.json",
+        "verification/vce-01.3-mutations.json",
+        "verification/core-sdk-missions.toml",
+    ] {
+        assert!(public(name), "{name}");
+        assert!(!internal(name), "{name}");
+    }
+    // Unclassified files stay review-required in both senses.
+    for name in [".env", "random/thing.txt", "verification/unknown.json"] {
+        assert!(!public(name), "{name}");
+        assert!(!internal(name), "{name}");
+    }
+}
+
+#[test]
 fn detects_secrets_without_exposing_values() {
     let token = ["ghp_", &"a".repeat(30)].concat();
     assert_eq!(inspect("test", token.as_bytes()), ["GitHub token"]);
