@@ -97,6 +97,11 @@ jobs:
         run: |
           cargo run --locked -p veliqo-persistence --example generate_schema > "$RUNNER_TEMP/veliqo-schema.md"
           diff -u docs/architecture/schema.md "$RUNNER_TEMP/veliqo-schema.md"
+      - name: Validate documentation examples and rustdoc
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          cargo xtask docs examples
+          RUSTDOCFLAGS="-D warnings -D missing-docs" cargo doc --workspace --all-features --no-deps --locked
       - name: Clippy workspace
         if: matrix.os == 'ubuntu-latest'
         run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
