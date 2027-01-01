@@ -25,6 +25,26 @@ fn repository_name(manifest: &[u8]) -> Result<String> {
     Ok(name.to_owned())
 }
 
+fn uses_workspace_repository(manifest: &[u8]) -> Result<bool> {
+    let source = std::str::from_utf8(manifest)?;
+    Ok(Regex::new(r"(?m)^repository\s*\.\s*workspace\s*=\s*true\s*\r?$")?.is_match(source))
+}
+
+fn workspace_repository_url(manifest: &[u8]) -> Result<String> {
+    let manifest: toml::Value = toml::from_str(std::str::from_utf8(manifest)?)?;
+    let url = manifest
+        .get("workspace")
+        .and_then(|workspace| workspace.get("package"))
+        .and_then(|package| package.get("repository"))
+        .and_then(toml::Value::as_str)
+        .ok_or("workspace package has no repository URL")?;
+    let name = url
+        .strip_prefix("https://github.com/")
+        .ok_or("workspace repository must be on GitHub.com")?;
+    repository_url(name, "https://github.com")?;
+    Ok(url.to_owned())
+}
+
 fn configure(original: &[u8], url: &str) -> Result<Vec<u8>> {
     let source = std::str::from_utf8(original)?;
     let package = Regex::new(r"(?m)^\[package\]\r?\n")?
@@ -35,6 +55,12 @@ fn configure(original: &[u8], url: &str) -> Result<Vec<u8>> {
         if &existing[1] != url {
             return fail("package repository differs from the release repository");
         }
+        return Ok(original.to_vec());
+    }
+    // Workspace inheritance already declares the repository; injecting a
+    // second `repository = ...` string would be a TOML dotted-key conflict.
+    // `run` verifies the workspace value matches the release repository.
+    if uses_workspace_repository(original)? {
         return Ok(original.to_vec());
     }
     if Regex::new(r"(?m)^repository\s*=")?.is_match(source) {
@@ -97,12 +123,28 @@ pub fn run(args: &[String]) -> Result<()> {
     let (original, _) = crate::publication::read_at(&root(), "crates/cli/Cargo.toml")?;
     let name = match std::env::var("GITHUB_REPOSITORY") {
         Ok(name) => name,
-        Err(_) => repository_name(&original)?,
+        Err(_) => match repository_name(&original) {
+            Ok(name) => name,
+            Err(_) => {
+                // `repository.workspace = true` resolves via the root manifest.
+                let (workspace, _) = crate::publication::read_at(&root(), "Cargo.toml")?;
+                let url = workspace_repository_url(&workspace)?;
+                url.strip_prefix("https://github.com/")
+                    .ok_or("workspace repository must be on GitHub.com")?
+                    .to_owned()
+            }
+        },
     };
     let url = repository_url(
         &name,
         &std::env::var("GITHUB_SERVER_URL").unwrap_or_else(|_| "https://github.com".into()),
     )?;
+    if uses_workspace_repository(&original)? {
+        let (workspace, _) = crate::publication::read_at(&root(), "Cargo.toml")?;
+        if workspace_repository_url(&workspace)? != url {
+            return fail("package repository differs from the release repository");
+        }
+    }
     // Check every path component using the same no-follow reader used for publication.
     let configured = configure(&original, &url)?;
     if configured == original {
