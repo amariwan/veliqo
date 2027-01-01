@@ -235,7 +235,7 @@ jobs:
           if [ -n "${RUSTFLAGS:-}" ]; then rustflags="$RUSTFLAGS $rustflags"; fi
           printf 'RUSTFLAGS=%s\n' "$rustflags" >> "$GITHUB_ENV"
       - name: Install dependency checks
-        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         with:
           tool: |
             cargo-audit@0.23.0
@@ -268,7 +268,7 @@ jobs:
         with:
           cache: "false"
       - name: Install cargo-cyclonedx
-        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         with:
           tool: cargo-cyclonedx@0.5.10
       - run: cargo xtask verify sbom --output target/trust-release/veliqo.cdx.json
