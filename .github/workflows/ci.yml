@@ -168,13 +168,8 @@ jobs:
           tool: |
             cargo-audit@0.23.0
             cargo-deny@0.22.3
-            cargo-machete@0.10.1
       - name: Dependency advisories, licenses and sources
         run: cargo xtask security check
-      - name: Duplicate and legacy dependencies
-        run: cargo xtask deps duplicates
-      - name: Unused dependencies
-        run: cargo xtask deps unused
 
   filesystem-integration:
     # Exercise kernel compare-and-share on real filesystems.

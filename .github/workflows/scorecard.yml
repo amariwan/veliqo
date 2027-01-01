@@ -5,6 +5,7 @@ on:
   schedule:
     - cron: "31 5 * * 3"
   branch_protection_rule:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

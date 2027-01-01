@@ -61,10 +61,15 @@ jobs:
             cargo-audit@0.23.0
             cargo-deny@0.22.3
             cargo-cyclonedx@0.5.10
+            cargo-machete@0.10.1
       - name: Capture dependency advisories
         run: cargo xtask evidence capture --name audit --scope "RustSec dependency advisories" -- cargo audit --deny warnings
       - name: Capture license and source policy
         run: cargo xtask evidence capture --name deny --scope "Dependency license, source and advisory policy" -- cargo deny check
+      - name: Capture duplicate dependencies
+        run: cargo xtask evidence capture --name duplicates --scope "Duplicate and legacy dependency graph" -- cargo xtask deps duplicates
+      - name: Capture unused dependencies
+        run: cargo xtask evidence capture --name unused --scope "Unused dependencies per workspace" -- cargo xtask deps unused
       - name: Check dependency freshness and MSRV floor
         run: cargo xtask deps check
       - name: Capture deterministic journal crash simulation
@@ -116,7 +121,7 @@ jobs:
           name: trust-adversarial
           path: target/trust-evidence/
 
-  formal-and-mutation:
+  formal:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 180
@@ -129,10 +134,6 @@ jobs:
         run: |
           cargo install kani-verifier --version 0.68.0 --locked
           cargo kani setup
-      - name: Install cargo-mutants
-        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-        with:
-          tool: cargo-mutants@27.1.0
       - name: Install a JVM for the TLA+ model checker
         run: |
           if ! command -v java >/dev/null; then
@@ -151,6 +152,27 @@ jobs:
           cargo xtask evidence capture --name kani-safety --scope "Experimental safety kernel proofs" -- cargo kani -p veliqo-domain --features experimental-safety-kernel
           cargo xtask evidence capture --name kani-core --scope "Chunker bounds and feed-split independence" -- cargo kani -p veliqo-core
           cargo xtask evidence capture --name kani-persistence --scope "Incompressible cache record round-trip" -- cargo kani -p veliqo-persistence --harness cache_records_round_trip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: trust-formal
+          path: target/trust-evidence/
+
+  mutation:
+    # Manual-only: mutation testing gates major release qualification runs,
+    # not the weekly scheduled evidence cycle.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+      - name: Install cargo-mutants
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-mutants@27.1.0
       - name: Capture mutation testing
         run: |
           cargo xtask evidence capture --name mutants --scope "Operation state mutations" -- cargo mutants --package veliqo-domain --features experimental-safety-kernel --file crates/domain/src/opstate.rs --exclude-re 'proofs::' --timeout 120 --no-shuffle --output target/trust-mutants
@@ -158,10 +180,11 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
-          name: trust-formal
+          name: trust-mutation
           path: |
             target/trust-evidence/
             target/trust-mutants/mutants.out/
+            target/trust-mutants-core/mutants.out/
 
   benchmark:
     needs: [native]
@@ -186,8 +209,8 @@ jobs:
           path: target/trust-evidence/
 
   trust-site:
-    if: always() && needs.native.result == 'success' && needs.dependencies.result == 'success' && needs.adversarial.result == 'success' && needs.formal-and-mutation.result == 'success' && needs.benchmark.result == 'success'
-    needs: [native, dependencies, adversarial, formal-and-mutation, benchmark]
+    if: always() && needs.native.result == 'success' && needs.dependencies.result == 'success' && needs.adversarial.result == 'success' && needs.formal.result == 'success' && needs.benchmark.result == 'success'
+    needs: [native, dependencies, adversarial, formal, benchmark]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
