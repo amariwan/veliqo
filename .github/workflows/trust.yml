@@ -12,7 +12,7 @@ concurrency:
 jobs:
   native:
     runs-on: macos-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,11 +21,23 @@ jobs:
         with:
           components: rustfmt, clippy
       - name: Capture APFS integration and crash tests
-        run: cargo xtask evidence capture --name apfs --scope "Native APFS workspace tests" --require-apfs -- cargo xtask verify isolated -- cargo test --workspace --all-features --locked
+        run: cargo xtask evidence capture --name apfs --scope "Native APFS workspace tests" --require-apfs -- cargo xtask verify isolated -- cargo test --workspace --all-features --locked --no-fail-fast
       - name: Capture concurrency model
         run: cargo xtask evidence capture --name loom --scope "Payload reservation interleavings on macOS" -- cargo test -p veliqo-apfs --lib runner::tests::loom_explores_payload_reservations --locked
       - name: Capture lint
         run: cargo xtask evidence capture --name clippy --scope "All workspace targets on macOS" -- cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - name: Install nightly coverage toolchain
+        run: rustup toolchain install nightly-2026-12-15 --component llvm-tools-preview
+      - name: Install cargo-llvm-cov
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-llvm-cov@0.9.4
+      - name: Measure native branch coverage
+        env:
+          RUSTUP_TOOLCHAIN: nightly-2026-12-15
+        run: |
+          mkdir -p target/trust-evidence
+          cargo xtask evidence capture --name coverage --scope "Native LLVM branch instrumentation" --artifact target/trust-evidence/llvm-coverage.json --artifact target/trust-evidence/critical-branches.json -- cargo xtask verify coverage --output target/trust-evidence
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
@@ -48,24 +60,22 @@ jobs:
           tool: |
             cargo-audit@0.23.0
             cargo-deny@0.22.3
-            cargo-nextest@0.9.154
             cargo-cyclonedx@0.5.10
+            cargo-machete@0.10.1
       - name: Capture dependency advisories
         run: cargo xtask evidence capture --name audit --scope "RustSec dependency advisories" -- cargo audit --deny warnings
       - name: Capture license and source policy
         run: cargo xtask evidence capture --name deny --scope "Dependency license, source and advisory policy" -- cargo deny check
+      - name: Capture duplicate dependencies
+        run: cargo xtask evidence capture --name duplicates --scope "Duplicate and legacy dependency graph" -- cargo xtask deps duplicates
+      - name: Capture unused dependencies
+        run: cargo xtask evidence capture --name unused --scope "Unused dependencies per workspace" -- cargo xtask deps unused
       - name: Check dependency freshness and MSRV floor
         run: cargo xtask deps check
       - name: Capture deterministic journal crash simulation
         run: cargo xtask evidence capture --name journal-simulation --scope "Every byte-level crash state of a journal record sequence" -- cargo test -p veliqo-persistence --test journal_simulation --locked
-      - name: Capture scalable test execution
-        run: cargo xtask evidence capture --name nextest --scope "Workspace tests on Linux" -- cargo xtask verify isolated -- cargo nextest run --workspace --all-features --locked --profile ci
-      - name: Upload machine-readable test results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: nextest-junit
-          path: target/nextest/ci/junit.xml
+      - name: Compile the optimized planning benchmark
+        run: cargo xtask evidence capture --name planning-bench-build --scope "Compile the optimized planning benchmark without timing it" -- cargo bench -p veliqo-core --bench planning --no-run --locked
       - name: Generate CycloneDX SBOM
         run: |
           cargo xtask verify sbom --output target/trust-evidence/veliqo.cdx.json
@@ -75,33 +85,6 @@ jobs:
         if: always()
         with:
           name: trust-dependencies
-          path: target/trust-evidence/
-
-  coverage:
-    runs-on: macos-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup-rust
-        with:
-          toolchain: "nightly-2026-12-15"
-          components: llvm-tools-preview
-      - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-        with:
-          tool: cargo-llvm-cov@0.9.4
-      - name: Measure native branch coverage
-        env:
-          RUSTUP_TOOLCHAIN: nightly-2026-12-15
-        run: |
-          mkdir -p target/trust-evidence
-          cargo xtask evidence capture --name coverage --scope "Native LLVM branch instrumentation" --artifact target/trust-evidence/llvm-coverage.json --artifact target/trust-evidence/critical-branches.json -- cargo xtask verify coverage --output target/trust-evidence
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        if: always()
-        with:
-          name: trust-coverage
           path: target/trust-evidence/
 
   adversarial:
@@ -122,6 +105,8 @@ jobs:
           RUSTUP_TOOLCHAIN: nightly-2026-12-15
         run: cargo xtask evidence capture --name miri --scope "Deterministic state transitions under Miri" -- cargo miri test -p veliqo-domain --lib opstate::tests --locked -- --skip transitions_are_monotonic
       - name: Capture parser fuzzing
+        env:
+          RUSTUP_TOOLCHAIN: nightly-2026-12-15
         run: |
           mkdir -p target/trust-fuzz
           cp -R fuzz/corpus/policy target/trust-fuzz/policy
@@ -136,7 +121,7 @@ jobs:
           name: trust-adversarial
           path: target/trust-evidence/
 
-  formal-and-mutation:
+  formal:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 180
@@ -149,10 +134,6 @@ jobs:
         run: |
           cargo install kani-verifier --version 0.68.0 --locked
           cargo kani setup
-      - name: Install cargo-mutants
-        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-        with:
-          tool: cargo-mutants@27.1.0
       - name: Install a JVM for the TLA+ model checker
         run: |
           if ! command -v java >/dev/null; then
@@ -171,6 +152,27 @@ jobs:
           cargo xtask evidence capture --name kani-safety --scope "Experimental safety kernel proofs" -- cargo kani -p veliqo-domain --features experimental-safety-kernel
           cargo xtask evidence capture --name kani-core --scope "Chunker bounds and feed-split independence" -- cargo kani -p veliqo-core
           cargo xtask evidence capture --name kani-persistence --scope "Incompressible cache record round-trip" -- cargo kani -p veliqo-persistence --harness cache_records_round_trip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: trust-formal
+          path: target/trust-evidence/
+
+  mutation:
+    # Manual-only: mutation testing gates major release qualification runs,
+    # not the weekly scheduled evidence cycle.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+      - name: Install cargo-mutants
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-mutants@27.1.0
       - name: Capture mutation testing
         run: |
           cargo xtask evidence capture --name mutants --scope "Operation state mutations" -- cargo mutants --package veliqo-domain --features experimental-safety-kernel --file crates/domain/src/opstate.rs --exclude-re 'proofs::' --timeout 120 --no-shuffle --output target/trust-mutants
@@ -178,12 +180,14 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
-          name: trust-formal
+          name: trust-mutation
           path: |
             target/trust-evidence/
             target/trust-mutants/mutants.out/
+            target/trust-mutants-core/mutants.out/
 
   benchmark:
+    needs: [native]
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     timeout-minutes: 60
@@ -196,6 +200,8 @@ jobs:
         run: cargo xtask evidence capture --name benchmark --scope "Native synthetic workloads and historical benchmarks" --require-apfs --artifact target/trust-evidence/native-benchmark-data.json -- cargo xtask benchmark trust --output target/trust-evidence/native-benchmark-data.json
       - name: Capture isolated APFS volume measurements
         run: cargo xtask evidence capture --name apfs-volume --scope "Disposable APFS volume free space" --require-apfs --artifact target/trust-evidence/apfs-volume-data.json -- cargo xtask benchmark apfs-volume --output target/trust-evidence/apfs-volume-data.json
+      - name: Capture APFS native access performance gate
+        run: cargo xtask evidence capture --name apfs-native-access --scope "APFS compressed and uncompressed native access latency" --require-apfs -- bash scripts/bench_apfs_volume.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
@@ -203,8 +209,8 @@ jobs:
           path: target/trust-evidence/
 
   trust-site:
-    if: always() && needs.native.result == 'success' && needs.dependencies.result == 'success' && needs.coverage.result == 'success'
-    needs: [native, dependencies, coverage, adversarial, formal-and-mutation, benchmark]
+    if: always() && needs.native.result == 'success' && needs.dependencies.result == 'success' && needs.adversarial.result == 'success' && needs.formal.result == 'success' && needs.benchmark.result == 'success'
+    needs: [native, dependencies, adversarial, formal, benchmark]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

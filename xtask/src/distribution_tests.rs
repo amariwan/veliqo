@@ -63,3 +63,29 @@ fn validates_repository_and_preserves_manifest() -> Result<()> {
     );
     Ok(())
 }
+
+#[test]
+fn workspace_repository_is_not_reinjected() -> Result<()> {
+    // Regression: injecting `repository = "..."` next to
+    // `repository.workspace = true` makes cargo metadata fail with
+    // "cannot extend value of type string with a dotted key".
+    let inherited = b"[package]\nname = \"cli\"\nrepository.workspace = true\n";
+    assert!(uses_workspace_repository(inherited)?);
+    assert_eq!(
+        configure(inherited, "https://github.com/owner/repo")?,
+        inherited
+    );
+    assert_eq!(
+        workspace_repository_url(
+            b"[workspace.package]\nrepository = \"https://github.com/owner/repo\"\n"
+        )?,
+        "https://github.com/owner/repo"
+    );
+    assert!(
+        workspace_repository_url(
+            b"[workspace.package]\nrepository = \"https://example.com/owner/repo\"\n"
+        )
+        .is_err()
+    );
+    Ok(())
+}

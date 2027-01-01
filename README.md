@@ -280,7 +280,7 @@ unsupported and change nothing.
 | macOS with APFS roots           | Yes                                         | APFS clones                                                         | APFS decmpfs                                | macOS tests on APFS                                |
 | macOS with other or mixed roots | Yes                                         | Read-only fallback                                                  | Read-only fallback                          | Portable tests                                     |
 | Linux                           | Yes                                         | Btrfs and XFS candidates through `FIDEDUPERANGE`; OpenZFS read-only | Btrfs scratch evaluation, mutation disabled | Disposable Btrfs and reflink-enabled XFS volumes   |
-| Windows                         | Yes                                         | ReFS data-only staging when supported, replacement disabled         | NTFS scratch evaluation, mutation disabled  | NTFS CI configured; dedicated ReFS runner optional |
+| Windows                         | Yes                                         | ReFS scratch staging is unverified and outside release support; replacement disabled | NTFS scratch evaluation, mutation disabled | NTFS CI; no ReFS runner configured                 |
 | Other filesystems               | Yes, where standard file APIs are available | Read-only                                                           | Read-only                                   | No native mutation support                         |
 
 Linux checks the filesystem at runtime. Btrfs and XFS are candidates, and the
@@ -303,6 +303,8 @@ Windows discovers features per volume. ReFS staging uses a new delete-on-close
 file and verifies its contents. NTFS compression trials also use an exclusive
 scratch file. Neither operation replaces the source or a user file. Windows
 deduplication and compression mutation remain disabled in the optimizer.
+ReFS staging is not part of v0.0.1 supported functionality until native tests
+pass on a dedicated ReFS runner.
 See [native filesystems](docs/native-filesystems.md) for safety limits and
 native test instructions.
 

@@ -5,13 +5,15 @@ env:
   RUSTUP_TOOLCHAIN: "1.100.1"
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 on:
   pull_request:
     paths:
       - dist-workspace.toml
       - release/**
       - crates/cli/Cargo.toml
+      - xtask/src/distribution.rs
+      - xtask/src/distribution_tests.rs
       - .github/workflows/release.yml
   push:
     tags:
@@ -43,9 +45,27 @@ jobs:
         run: cargo xtask release check --tag "$RELEASE_TAG" --check-tag-only
       - name: Check checked out Git tree before release planning
         run: cargo xtask publication check
+      - name: Verify packaged crates for external SDK consumers
+        run: cargo xtask release package-verify
       - name: Install dist
         shell: bash
-        run: cargo install cargo-dist --version 0.33.1 --locked
+        run: |
+          case "$(uname -m)" in
+            x86_64) target=x86_64-unknown-linux-gnu ;;
+            aarch64) target=aarch64-unknown-linux-gnu ;;
+            *) echo "unsupported runner architecture: $(uname -m)" >&2; exit 1 ;;
+          esac
+          asset="cargo-dist-${target}.tar.xz"
+          version="0.33.1"
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          curl --proto '=https' --tlsv1.2 -fsSLO "https://github.com/axodotdev/cargo-dist/releases/download/v${version}/${asset}"
+          curl --proto '=https' --tlsv1.2 -fsSLO "https://github.com/axodotdev/cargo-dist/releases/download/v${version}/${asset}.sha256"
+          sha256sum -c "${asset}.sha256"
+          tar -xJf "${asset}" -C "$tmp"
+          mkdir -p ~/.cargo/bin
+          install -m 0755 "$tmp/cargo-dist-${target}/dist" ~/.cargo/bin/dist
+          dist --version
       - name: Cache dist
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -242,7 +262,7 @@ jobs:
             cargo-deny@0.22.3
       - name: Verify native integrity and supply chain
         run: |
-          cargo xtask evidence capture --name release-apfs --scope "Release native workspace tests" --require-apfs -- cargo xtask verify isolated -- cargo test --workspace --all-features --locked
+          cargo xtask evidence capture --name release-apfs --scope "Release native workspace tests" --require-apfs -- cargo xtask verify isolated -- cargo test --workspace --all-features --locked --no-fail-fast
           cargo xtask evidence capture --name release-audit --scope "Release dependency advisories" -- cargo audit --deny warnings
           cargo xtask evidence capture --name release-deny --scope "Release dependency policy" -- cargo deny check
           cargo xtask evidence capture --name release-repro --scope "Unsigned CLI build reproducibility" --artifact target/trust-evidence/repro.json -- cargo xtask release repro --output target/trust-evidence/repro.json

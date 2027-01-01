@@ -145,6 +145,69 @@ fn access_budget_checks_both_read_patterns() {
 }
 
 #[test]
+fn compressed_files_allow_native_edits_and_atomic_saves() {
+    use std::io::Write;
+
+    let dir = tempdir();
+    let edited = dir.join("edited.txt");
+    let saved = dir.join("saved.txt");
+    let data = b"A native document that can be edited without Veliqo.\n".repeat(16_384);
+    std::fs::write(&edited, &data).unwrap();
+    std::fs::write(&saved, &data).unwrap();
+
+    let settings = Settings {
+        algorithm: Algorithm::Lzfse,
+        dry_run: false,
+        min_saving: 0.0,
+        durable: false,
+        max_read_overhead_percent: Some(1_000_000_000.0),
+    };
+    // This test checks native file compatibility, not the optimizer's
+    // host-dependent resource-cost policy.
+    let rates = Rates {
+        bytes_per_worker_ms: 0,
+        bytes_per_cpu_ms: 0,
+        bytes_per_joule: 0,
+        write_cost_percent: 0,
+        bytes_per_read_ms: 0,
+        bytes_per_extent: 0,
+        temporary_cost_percent: 0,
+        unknown_cost_percent: 0,
+    };
+    assert!(compress_file_with_rates(&edited, &settings, rates).unwrap());
+    assert!(compress_file_with_rates(&saved, &settings, rates).unwrap());
+    for path in [&edited, &saved] {
+        assert_ne!(
+            std::os::macos::fs::MetadataExt::st_flags(&std::fs::metadata(path).unwrap())
+                & libc::UF_COMPRESSED,
+            0
+        );
+    }
+
+    let mut writer = std::fs::OpenOptions::new()
+        .append(true)
+        .open(&edited)
+        .unwrap();
+    writer.write_all(b"native edit\n").unwrap();
+    writer.sync_all().unwrap();
+    drop(writer);
+    let mut expected = data.clone();
+    expected.extend_from_slice(b"native edit\n");
+    assert_eq!(std::fs::read(&edited).unwrap(), expected);
+
+    let temporary = dir.join("editor-save.tmp");
+    let replacement = b"an editor saved a new document\n";
+    let mut writer = std::fs::File::create(&temporary).unwrap();
+    writer.write_all(replacement).unwrap();
+    writer.sync_all().unwrap();
+    drop(writer);
+    std::fs::rename(&temporary, &saved).unwrap();
+    assert_eq!(std::fs::read(&saved).unwrap(), replacement);
+    assert_eq!(std::fs::read(&edited).unwrap(), expected);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
 fn access_budget_measures_before_replacement() {
     let dir = tempdir();
     let path = dir.join("file");

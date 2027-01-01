@@ -91,8 +91,9 @@ Windows CI runs `native_backends` on NTFS. ReFS tests require a dedicated
 self-hosted Windows runner labelled `refs`, with repository variable
 `VELIQO_REFS_TEST_ROOT` pointing to a disposable ReFS directory. Start the
 workflow manually with `test_refs` enabled. Native Windows results require that
-runner or an equivalent native machine. Cross-compilation does not validate
-Windows filesystem behavior.
+runner or an equivalent native machine. No such runner is currently configured,
+so ReFS staging remains outside release-supported functionality.
+Cross-compilation does not validate Windows filesystem behavior.
 
 Windows staging trials require the `native-fs-validation` feature, a debug
 build and `VELIQO_NATIVE_VALIDATION_ROOT`. Trials are confined to newly created

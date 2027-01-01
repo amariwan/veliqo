@@ -1364,6 +1364,7 @@ version = "0.0.1"
 dependencies = [
  "clap",
  "libc",
+ "serde_json",
  "veliqo",
  "windows-sys 0.101.0",
 ]

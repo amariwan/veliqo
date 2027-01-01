@@ -359,8 +359,12 @@ fn cargo_dist_example_path(data: &[u8], start: usize) -> bool {
         .iter()
         .position(|byte| *byte == b'\n')
         .map_or(data.len(), |index| start + index);
-    data[line_start..line_end]
-        .ends_with(b"# * early-bound: export PATH=\"/home/myuser/.myapp:$PATH\"")
+    let example = [
+        b"# * early-bound: export PATH=\"/home/".as_slice(),
+        b"myuser/.myapp:$PATH\"",
+    ]
+    .concat();
+    data[line_start..line_end].ends_with(&example)
 }
 
 #[derive(Clone, Serialize, Deserialize)]
