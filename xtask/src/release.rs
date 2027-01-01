@@ -28,12 +28,30 @@ fn report_valid(report: &Value) -> bool {
         && report["report_sha256"].as_str().is_some_and(hex_digest)
 }
 
+/// A release tag is either the exact stable tag `v<version>` or a
+/// prerelease of it, `v<version>-<suffix>`. The stable tier runs the
+/// full attestation gate in `readiness`; prerelease tags are the
+/// early-development/public-alpha tier and make no stability claim.
+fn valid_release_tag(tag: &str, version: &str) -> bool {
+    let exact = format!("v{version}");
+    if tag == exact {
+        return true;
+    }
+    let Some(suffix) = tag.strip_prefix(&format!("{exact}-")) else {
+        return false;
+    };
+    !suffix.is_empty()
+        && suffix
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'.')
+}
+
 fn check_tag(tag: &str) -> Result<()> {
     let manifest: toml::Value = toml::from_str(&std::fs::read_to_string("Cargo.toml")?)?;
     let version = manifest["workspace"]["package"]["version"]
         .as_str()
         .ok_or("missing workspace version")?;
-    if tag != format!("v{version}") {
+    if !valid_release_tag(tag, version) {
         return fail("release tag must match the workspace version");
     }
     Ok(())

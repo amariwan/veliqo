@@ -23,6 +23,20 @@ fn capture_options_stop_before_the_command_separator() {
 }
 
 #[test]
+fn release_tags_distinguish_stable_and_prerelease_tiers() {
+    // Exact tag: stable tier, full attestation gate applies.
+    assert!(valid_release_tag("v0.0.1", "0.0.1"));
+    // Prerelease tags: early-development/public-alpha tier.
+    assert!(valid_release_tag("v0.0.1-alpha.1", "0.0.1"));
+    assert!(valid_release_tag("v0.0.1-rc.2", "0.0.1"));
+    assert!(!valid_release_tag("v0.0.1-", "0.0.1"));
+    assert!(!valid_release_tag("v0.0.2", "0.0.1"));
+    assert!(!valid_release_tag("v0.0.1-alpha_1", "0.0.1"));
+    assert!(!valid_release_tag("v0.0.1 ", "0.0.1"));
+    assert!(!valid_release_tag("0.0.1", "0.0.1"));
+}
+
+#[test]
 fn rejects_unsafe_archive_paths() {
     for name in ["../secret", "/etc/passwd", "C:\\file", "a/../b"] {
         assert!(!safe_archive_name(name));
