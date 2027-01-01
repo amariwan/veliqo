@@ -45,8 +45,12 @@ jobs:
         run: cargo xtask release check --tag "$RELEASE_TAG" --check-tag-only
       - name: Check checked out Git tree before release planning
         run: cargo xtask publication check
-      - name: Verify packaged crates for external SDK consumers
+      - name: Verify publication dependency order
+        run: cargo xtask release order-check
+      - name: Verify package archives for all publishable crates
         run: cargo xtask release package-verify
+      - name: Verify external SDK package consumer
+        run: cargo xtask release consumer
       - name: Install dist
         shell: bash
         run: |
