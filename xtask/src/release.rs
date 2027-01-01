@@ -285,6 +285,236 @@ fn package_verify() -> Result<()> {
     Ok(())
 }
 
+/// Portable SDK workflow compiled and executed by an external consumer.
+///
+/// It intentionally uses only the public facade and the same dry-run
+/// duplicate-detection path as `tests/portable_run.rs`, so a packaged SDK is
+/// proven usable from a project that has no path dependency on this workspace.
+const CONSUMER_SOURCE: &str = r#"use std::fs;
+use std::time::{SystemTime, UNIX_EPOCH};
+use veliqo::{CancellationToken, OptimizeConfig, Optimizer};
+
+fn main() {
+    let mut dir = std::env::temp_dir();
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_nanos();
+    dir.push(format!(
+        "veliqo-external-consumer-{}-{nanos}",
+        std::process::id()
+    ));
+    fs::create_dir_all(&dir).expect("create consumer fixture directory");
+
+    let payload = vec![42u8; 32 * 1024];
+    fs::write(dir.join("a.bin"), &payload).expect("write first fixture");
+    fs::write(dir.join("b.bin"), &payload).expect("write second fixture");
+
+    let config = OptimizeConfig {
+        paths: vec![dir.clone()],
+        dry_run: true,
+        dedupe: true,
+        compress: false,
+        min_size: 1,
+        ..Default::default()
+    };
+    let report = Optimizer::new()
+        .optimize(&config, &CancellationToken::new())
+        .expect("external consumer optimize");
+    assert!(report.report().dry_run, "dry run must not mutate files");
+    assert_eq!(report.report().plan.duplicate_files, 2);
+    assert_eq!(fs::read(dir.join("a.bin")).expect("read first fixture"), payload);
+    assert_eq!(fs::read(dir.join("b.bin")).expect("read second fixture"), payload);
+
+    let _ = fs::remove_dir_all(&dir);
+    println!(
+        "VELIQO_CONSUMER_OK duplicate_files={}",
+        report.report().plan.duplicate_files
+    );
+}
+"#;
+
+/// Build the external consumer manifest: depend on the SDK by its published
+/// version while redirecting every internal Veliqo dependency to the exact
+/// extracted package archives under test.
+fn consumer_manifest(version: &str, patches: &[(String, PathBuf)]) -> Result<String> {
+    let mut manifest = format!(
+        "[package]\nname = \"veliqo-external-consumer\"\nversion = \"0.0.0\"\nedition = \"2024\"\n\n[dependencies]\nveliqo = \"{version}\"\n\n[patch.crates-io]\n"
+    );
+    for (name, path) in patches {
+        manifest.push_str(&format!(
+            "{} = {{ path = {} }}\n",
+            serde_json::to_string(name)?,
+            serde_json::to_string(path)?
+        ));
+    }
+    Ok(manifest)
+}
+
+/// Verify the published package set from outside the workspace.
+///
+/// Every publishable crate is packaged, the `.crate` archives are extracted,
+/// and a throwaway project consumes the `veliqo` SDK through those archives
+/// only. This catches missing packaged files, broken rewritten manifests and
+/// feature/API regressions that in-workspace path tests cannot.
+fn consumer_check() -> Result<()> {
+    // `package-verify` performs the full per-archive build; here we only need
+    // the archives themselves and package quickly without a second verify.
+    let status = Command::new("cargo")
+        .args([
+            "package",
+            "--workspace",
+            "--no-verify",
+            "--allow-dirty",
+            "--locked",
+        ])
+        .current_dir(root())
+        .status()?;
+    if !status.success() {
+        return fail("packaging crates for the external consumer failed");
+    }
+
+    // The nine publishable crates are workspace members with `publish` unset;
+    // private members such as `xtask` carry an empty publish list.
+    let metadata = metadata()?;
+    let members: std::collections::BTreeSet<&str> = metadata["workspace_members"]
+        .as_array()
+        .ok_or("missing workspace members")?
+        .iter()
+        .filter_map(|id| id.as_str())
+        .collect();
+    let expected: std::collections::BTreeSet<String> = metadata["packages"]
+        .as_array()
+        .ok_or("missing packages")?
+        .iter()
+        .filter(|package| {
+            package["id"]
+                .as_str()
+                .is_some_and(|id| members.contains(id))
+        })
+        .filter(|package| {
+            // Null/absent => publish to the default registry; an empty list is
+            // how `publish = false` appears in cargo metadata.
+            match package.get("publish") {
+                None | Some(Value::Null) => true,
+                Some(Value::Array(registries)) => !registries.is_empty(),
+                Some(_) => true,
+            }
+        })
+        .filter_map(|package| package["name"].as_str().map(str::to_owned))
+        .collect();
+    if expected.is_empty() {
+        return fail("no publishable workspace crates found");
+    }
+
+    let package_dir = root().join("target").join("package");
+    let work = tempfile::tempdir()?;
+    let extracted_root = work.path().join("archives");
+    std::fs::create_dir_all(&extracted_root)?;
+
+    for entry in std::fs::read_dir(&package_dir)? {
+        let path = entry?.path();
+        let is_veliqo_crate = path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .is_some_and(|name| name.starts_with("veliqo-") && name.ends_with(".crate"));
+        if !is_veliqo_crate {
+            continue;
+        }
+        let file = std::fs::File::open(&path)?;
+        let decoder = flate2::read::GzDecoder::new(file);
+        let mut archive = tar::Archive::new(decoder);
+        for member in archive.entries()? {
+            let mut member = member?;
+            if !member.unpack_in(&extracted_root)? {
+                return fail(format!("unsafe path in package archive {}", path.display()));
+            }
+        }
+    }
+
+    let mut patches: Vec<(String, PathBuf)> = Vec::new();
+    let mut packaged: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+    let mut sdk_version = None;
+    for entry in std::fs::read_dir(&extracted_root)? {
+        let directory = entry?.path();
+        if !directory.is_dir() {
+            continue;
+        }
+        let manifest_path = directory.join("Cargo.toml");
+        if !manifest_path.is_file() {
+            continue;
+        }
+        let manifest: toml::Value = toml::from_str(&std::fs::read_to_string(&manifest_path)?)?;
+        let Some(package) = manifest.get("package") else {
+            continue;
+        };
+        let Some(name) = package.get("name").and_then(|v| v.as_str()) else {
+            continue;
+        };
+        if !name.starts_with("veliqo") {
+            continue;
+        }
+        let version = package
+            .get("version")
+            .and_then(|v| v.as_str())
+            .ok_or("packaged crate is missing its version")?
+            .to_owned();
+        if name == "veliqo" {
+            sdk_version = Some(version);
+        }
+        packaged.insert(name.to_owned());
+        patches.push((name.to_owned(), directory));
+    }
+
+    if packaged != expected {
+        let missing: Vec<_> = expected.difference(&packaged).collect();
+        let extra: Vec<_> = packaged.difference(&expected).collect();
+        return fail(format!(
+            "packaged crate set does not match publishable workspace set; missing={missing:?} extra={extra:?}"
+        ));
+    }
+    let version = sdk_version.ok_or("veliqo SDK archive was not packaged")?;
+
+    let consumer = work.path().join("consumer");
+    std::fs::create_dir_all(consumer.join("src"))?;
+    std::fs::write(
+        consumer.join("Cargo.toml"),
+        consumer_manifest(&version, &patches)?,
+    )?;
+    std::fs::write(consumer.join("src").join("main.rs"), CONSUMER_SOURCE)?;
+
+    // Keep consumer build artifacts in a dedicated, cacheable target directory
+    // so the isolated external build never shares fingerprints with the
+    // workspace target, while CI can still cache it between runs.
+    let consumer_target = root().join("target").join("package-consumer");
+    std::fs::create_dir_all(&consumer_target)?;
+    let cache_dir = work.path().join("cache");
+    let output = Command::new("cargo")
+        .args(["run", "--quiet"])
+        .current_dir(&consumer)
+        .env("CARGO_TARGET_DIR", &consumer_target)
+        .env("VELIQO_CACHE_DIR", &cache_dir)
+        .output()?;
+    if !output.status.success() {
+        return fail(format!(
+            "external SDK consumer failed:\n--- stdout ---\n{}\n--- stderr ---\n{}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        ));
+    }
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    if !stdout.contains("VELIQO_CONSUMER_OK") {
+        return fail(format!(
+            "external SDK consumer finished without the success marker:\n{stdout}"
+        ));
+    }
+    println!(
+        "External SDK consumer verified against {} packaged crates (veliqo {version})",
+        patches.len()
+    );
+    Ok(())
+}
+
 fn hash_file(path: &Path) -> Result<String> {
     let mut file = std::fs::File::open(path)?;
     let mut hash = Sha256::new();
@@ -975,6 +1205,7 @@ pub fn run(args: &[String]) -> Result<()> {
         "plan" => crate::util::run("dist", &["plan", "--allow-dirty", "--output-format=json"]),
         "install-test" => install_test(),
         "package-verify" => package_verify(),
+        "consumer" => consumer_check(),
         other => fail(format!("unknown release command: {other}")),
     }
 }
