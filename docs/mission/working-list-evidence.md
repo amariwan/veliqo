@@ -24,7 +24,7 @@ linked below; rerun them after relevant code changes.
 
 ## Reproduce
 
-Run the workspace gates from [the project instructions](../../AGENTS.md). On
+Run the workspace gates from [the contribution guide](../../CONTRIBUTING.md). On
 macOS, use `bash scripts/verify_apfs_recovery.sh`,
 `bash scripts/verify_apfs_space.sh` and `bash scripts/bench_apfs_volume.sh`.
 The scripts create and detach disposable images. The snapshot check is optional

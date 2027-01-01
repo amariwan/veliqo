@@ -126,11 +126,13 @@ fn release_scanner_allows_only_the_cargo_dist_example_path() {
     .concat();
     assert_eq!(sensitive(&personal), ["personal path"]);
     assert!(inspect("xtask/src/publication.rs", include_bytes!("publication.rs")).is_empty());
-    assert!(inspect(
-        "xtask/src/publication_tests.rs",
-        include_bytes!("publication_tests.rs")
-    )
-    .is_empty());
+    assert!(
+        inspect(
+            "xtask/src/publication_tests.rs",
+            include_bytes!("publication_tests.rs")
+        )
+        .is_empty()
+    );
 }
 #[test]
 fn indexed_snapshot_requires_matching_metadata_and_blobs() {
@@ -168,11 +170,13 @@ fn indexed_snapshot_requires_matching_metadata_and_blobs() {
     assert!(validate_index_snapshot(&indexed, &generated).is_ok());
     indexed.get_mut("Cargo.toml").unwrap().2 = 8;
     assert!(validate_index_snapshot(&indexed, &generated).is_err());
-    assert!(validate_index_snapshot(
-        &indexed,
-        &BTreeMap::from([(".release-candidate".into(), b"invalid".to_vec()),])
-    )
-    .is_err());
+    assert!(
+        validate_index_snapshot(
+            &indexed,
+            &BTreeMap::from([(".release-candidate".into(), b"invalid".to_vec()),])
+        )
+        .is_err()
+    );
 }
 #[test]
 fn public_logs_remove_host_paths() {

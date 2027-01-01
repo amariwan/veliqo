@@ -3,7 +3,7 @@
 Jede Version wird erst abgeschlossen, wenn ihr Exit-Gate erfüllt ist.
 Nicht nativ nachgewiesene Fähigkeiten bleiben deaktiviert oder
 experimentell; Sicherheits- und Kompatibilitätsregressionen blockieren
-Releases unabhängig vom Speichergewinn ([Vision](VISION.md) §24,
+Releases unabhängig vom Speichergewinn (Vision §24,
 [Release-Engineering](docs/RELEASING.md)).
 
 Statusbegriffe folgen dem [Trust Center](TRUST.md): **Verified**
@@ -123,7 +123,7 @@ Speicherersparnis.
 
 - Scan-, Optimierungs- und Zugriffsleistung getrennt messen.
   Ist-Stand: Warmer Scan ≈3,25× schneller als Baseline — unter dem
-  Zielkorridor 10–100× ([Vision](VISION.md) §22); diese Lücke ist
+  Zielkorridor 10–100× (Vision §22); diese Lücke ist
   als offener Befund zu führen, nicht wegzudokumentieren.
 - Ressourcenbudgets (CPU, RAM, I/O) sind implementiert und begrenzt
   belegt; sie begrenzen nicht Gesamt-RSS, OS-Cache oder
@@ -190,7 +190,7 @@ Belastungstests.
 
 Exit-Gate: Beschädigte interne Zustände werden erkannt und ohne
 Freigabe falscher Reparaturen wiederhergestellt; Belastungs- und
-Langzeitergebnisse mit Grenzen dokumentiert ([Vision](VISION.md) §11).
+Langzeitergebnisse mit Grenzen dokumentiert (Vision §11).
 
 ## v0.0.9 — Release Qualification
 
